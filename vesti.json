@@ -1,29 +1,35 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "time": "07:30",
-  "headline": "Zlato se oporavilo do oko 3.570 dolara posle pada ispod 3.500, a evro stoji kod 1,0960 uz deset dana pada zaredom.",
-  "summary": "Zlato je posle kratkog proboja ispod 3.500 dolara napravilo oštar oporavak i u tankom prazničnom trgovanju drži se oko 3.565 do 3.575 dolara, iako tržište gotovo sigurno očekuje podizanje kamate Fed-a u decembru. EUR/USD je u četvrtak zatvoren na 1,0969 i ostaje u silaznom trendu, dok indeks dolara stoji blizu najvišeg nivoa u 22 meseca. Danas je skraćena sesija u SAD, a pažnju nose inflacija u Francuskoj i Španiji i indeks ekonomskog sentimenta evrozone.",
+  "headline": "Zlato se vratilo blizu 3.687 dolara posle odbijanja sa dna od 15 meseci, a evro je pao na 1,0935 dok dolar jača pred inflaciju u Nemačkoj.",
+  "summary": "Zlato je jutros oko 3.686,70 dolara, uz kupovinu na padu i slabiji dolar, ali ga čeka zona otpora 3.679 do 3.694 dolara i nedelja sa ključnim podacima o tržištu rada SAD. EUR/USD je petak zatvorio na 1,0935, uz pad od 0,31%, a indeks dolara je na 104,01, blizu najvišeg nivoa u 19 meseci. Danas su u fokusu preliminarna inflacija Nemačke u 14:00 i dva nastupa predsednice ECB-a Lagard.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato napravilo oporavak u obliku slova V",
-          "text": "Posle pada do oko 3.426 dolara, spot zlato se vratilo i poraslo 0,54%, na 3.572,95 dolara. Indeks dolara je istovremeno pao 0,14%, na 103,71. Podrška je na 3.417 i 3.331 dolar, a otpor na 3.675 i 3.786 dolara.",
-          "source": "ATFX",
-          "url": "https://www.atfxcapital.com/en/analysis/market-news/20261126-daily-market-highlight"
-        },
-        {
-          "title": "Praznični blagi pad, jutros oko 3.575 dolara",
-          "text": "Tokom Dana zahvalnosti spot zlato je izgubilo 0,63%, odnosno 22,50 dolara, na oko 3.565,50 dolara po unci. Jutros se blago podiglo na oko 3.574,63 dolara. Tržište daje 99,4% verovatnoće da Fed u decembru podigne kamatu za 25 baznih poena.",
+          "title": "Zlato povratilo 3.600, jutros oko 3.687 dolara",
+          "text": "Posle odbijanja sa dna od 15 meseci, blizu 3.426 dolara, zlato se jutros kreće oko 3.686,70 dolara. Kao razloge oporavka izvor navodi kupovinu na nižim cenama i slabiji dolar. RSI je oko 66 do 68, što se približava zoni prekupljenosti.",
           "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-dips-holiday-trading-recession-fears"
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/wall-street-bullish-gold-above-3600"
         },
         {
-          "title": "Očekivanja oko Fed-a koče dalji rast",
-          "text": "Zlato se u azijskoj sesiji kreće oko 3.565 dolara, a dalji rast ograničavaju očekivanja pooštravanja Fed-a posle bazne PCE inflacije od 3,3% i BDP-a revidiranog na 4,3%. Ključni nivoi su 3.500 i 3.400 dolara naniže, odnosno 3.600 i 3.700 dolara naviše.",
-          "source": "TraderFactor",
-          "url": "https://traderfactor.com/forex-market-today-gold-oil-black-friday-trading/"
+          "title": "Otpor 3.679 do 3.694, podrška 3.583 do 3.600",
+          "text": "Zatvaranje iznad 3.694 dolara otvorilo bi put ka zoni 3.760 do 3.785 dolara. Naniže, podrške su na 3.583 do 3.600, 3.500 do 3.520 i 3.440 do 3.460 dolara. Pad ispod 3.650 dolara vratio bi fokus na niže podrške.",
+          "source": "Mitrade",
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/wall-street-bullish-gold-above-3600"
+        },
+        {
+          "title": "Analitičari podeljeni, mali investitori skloniji padu",
+          "text": "U Kitco anketi među 15 analitičara sa Volstrita, 40% očekuje rast zlata, 33% pad, a 27% kretanje u stranu. Među 159 malih investitora 43% očekuje pad, a 36% rast.",
+          "source": "Mitrade",
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/wall-street-bullish-gold-above-3600"
+        },
+        {
+          "title": "Podizanje kamate Fed-a u decembru potpuno uračunato",
+          "text": "Tržište u potpunosti računa sa podizanjem kamate Fed-a za 25 baznih poena na sastanku 9. decembra. Za izveštaj o zaposlenosti u petak očekuje se 90.000 novih radnih mesta, posle 165.000, uz nezaposlenost od 4,1%.",
+          "source": "Newsquawk",
+          "url": "https://www.newsquawk.com/headlines/week-in-focus-nov-30th-dec-4th-2026-highlights-include-us-nfp-ism-pmis-nvda-hearings-and-the-spanish-election"
         }
       ]
     },
@@ -31,97 +37,80 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro zatvoren na 1,0969, bez proboja 1,1000",
-          "text": "EUR/USD je u četvrtak zatvoren na 1,0969, uz pad od 0,05%, posle dnevnog maksimuma blizu 1,0990. Tržište vidi 90 do 93% šanse da ECB 17. decembra podigne kamatu na 2,75%, a oko 97% za podizanje Fed-a 9. decembra. Podrška je na 1,0954 do 1,0939, otpor na 1,0987 do 1,1005.",
+          "title": "Evro zatvorio petak na 1,0935",
+          "text": "EUR/USD je u petak pao 0,31% i zatvoren je na 1,0935. Indeks dolara je porastao 0,33%, na 104,01, blizu najvišeg nivoa u 19 meseci. Podrška je na 1,0915 do 1,0896, a otpor na 1,0970 do 1,1006.",
           "source": "Vibiznews",
-          "url": "https://vibiznews.com/index.php/2026/11/27/rekomendasi-forex-eur-usd-27-november-2026-dipengaruhi-dolar-as-dan-data-ekonomi/"
+          "url": "https://vibiznews.com/index.php/2026/11/30/rekomendasi-forex-eur-usd-30-november-2026-mewaspadai-pergerakan-dolar-as-dan-data-inflasi/"
         },
         {
-          "title": "Deset dana pada zaredom za evro",
-          "text": "EUR/USD je pao deset dana zaredom, a od kraja avgusta evro je izgubio 800 pipsa. Četvrtak je zbog praznika u SAD protekao gotovo bez trgovanja i bez važnih podataka.",
-          "source": "FX.co",
-          "url": "https://www.fx.co/en/analysis/464927"
+          "title": "Slabiji podaci iz evrozone, ECB i dalje ka podizanju",
+          "text": "Indeks ekonomskog sentimenta evrozone za novembar pao je na 95,8, ispod prognoze od 97,2, a inflacija u Francuskoj iznosi 3,2% naspram očekivanih 3,6%. Tržište ipak vidi 90 do 93% šanse da ECB 17. decembra podigne kamatu na 2,75%. U novembru je evro izgubio oko 1,7 do 2%, posle vrha od 1,1267 početkom meseca.",
+          "source": "Vibiznews",
+          "url": "https://vibiznews.com/index.php/2026/11/30/rekomendasi-forex-eur-usd-30-november-2026-mewaspadai-pergerakan-dolar-as-dan-data-inflasi/"
         },
         {
-          "title": "Očekivani raspon danas 1,0902 do 1,1040",
-          "text": "Prosečna volatilnost poslednjih pet dana iznosi 69 pipsa, pa se za petak očekuje kretanje između 1,0902 i 1,1040. Prva podrška je 1,0925, a prvi otpor 1,0986. CCI indikator je ušao duboko u zonu preprodatosti, ispod -250.",
-          "source": "FX.co",
-          "url": "https://www.fx.co/en/analysis/464953"
-        },
-        {
-          "title": "Dolar blizu najvišeg nivoa u 22 meseca",
-          "text": "EUR/USD se kreće oko 1,0960, dok je indeks dolara blizu 103,81, najvišeg nivoa u poslednja 22 meseca. Kamata Fed-a je 3,75 do 4,00%, a depozitna kamata ECB-a 2,50%.",
-          "source": "IC Markets",
-          "url": "https://www.icmarkets.com.au/blog/europe-fundamental-forecast-27-november-2026-ic-markets/"
+          "title": "Nemačka inflacija danas u 14:00",
+          "text": "Preliminarna inflacija Nemačke za novembar izlazi danas u 14:00, a u oktobru je iznosila 2,8%, uz baznu od 2,1%. Rezultat od 3,0% ili više tumačio bi se kao viši od očekivanja, a ispod 2,8% kao slabiji. Inflacija evrozone izlazi sutra u 11:00, uz konsenzus od 3,9% posle 4,0% u oktobru.",
+          "source": "Admirals",
+          "url": "https://admiralmarkets.com/analytics/traders-blog/germany-inflation-november-2026-preview"
         }
       ]
     }
   ],
   "calendar": [
     {
-      "time": "08:45",
+      "time": "08:00",
       "cur": "EUR",
-      "event": "Francuska, preliminarna inflacija (nov)",
-      "impact": "srednji",
-      "note": "Prethodno 3,4%"
-    },
-    {
-      "time": "09:00",
-      "cur": "EUR",
-      "event": "Španija, preliminarna inflacija (nov)",
-      "impact": "srednji",
-      "note": "Prethodno 4,9%"
-    },
-    {
-      "time": "09:55",
-      "cur": "EUR",
-      "event": "Nemačka, stopa nezaposlenosti (nov)",
-      "impact": "srednji",
-      "note": ""
-    },
-    {
-      "time": "10:00",
-      "cur": "EUR",
-      "event": "ECB, inflaciona očekivanja potrošača",
+      "event": "Nemačka, maloprodaja (okt, m/m)",
       "impact": "nizak",
-      "note": ""
+      "note": "Prognoza 1,5% · prethodno -2,0%"
     },
     {
       "time": "11:00",
       "cur": "EUR",
-      "event": "Evrozona, indeks ekonomskog sentimenta (nov)",
-      "impact": "srednji",
-      "note": "Prognoza 97,2 · prethodno 96,9"
+      "event": "Italija, preliminarna inflacija (nov, m/m)",
+      "impact": "nizak",
+      "note": "Prognoza -0,2% · prethodno 0,9%"
     },
     {
-      "time": "14:30",
-      "cur": "USD",
-      "event": "SAD, preliminarni trgovinski bilans robe (okt)",
-      "impact": "nizak",
+      "time": "14:00",
+      "cur": "EUR",
+      "event": "Nemačka, preliminarna inflacija (nov)",
+      "impact": "visok",
+      "note": "Prethodno 2,8% g/g"
+    },
+    {
+      "time": "15:30",
+      "cur": "EUR",
+      "event": "Govor predsednice ECB-a Lagard",
+      "impact": "srednji",
       "note": ""
     },
     {
-      "time": "19:00",
+      "time": "15:45",
       "cur": "USD",
-      "event": "Skraćena sesija u SAD posle Dana zahvalnosti",
+      "event": "SAD, Čikago PMI (nov)",
       "impact": "nizak",
-      "note": "Slaba likvidnost tokom celog dana"
+      "note": "Prognoza 54,2 · prethodno 55,3"
+    },
+    {
+      "time": "17:30",
+      "cur": "EUR",
+      "event": "Govor predsednice ECB-a Lagard",
+      "impact": "srednji",
+      "note": ""
     }
   ],
-  "ahead": "U ponedeljak 30. novembra izlazi preliminarna inflacija Nemačke, a u petak 4. decembra izveštaj o zaposlenosti u SAD. Ključni događaji ostaju odluke Fed-a 9. decembra i ECB-a 17. decembra.",
+  "ahead": "U utorak izlaze inflacija evrozone i ISM indeks prerađivačke industrije SAD (očekivano 55,2), a u petak izveštaj o zaposlenosti u SAD. Ključne su odluke Fed-a 9. decembra i ECB-a 17. decembra.",
   "calendarSource": {
-    "name": "TraderFactor, Forex Market Today",
-    "url": "https://traderfactor.com/forex-market-today-gold-oil-black-friday-trading/"
+    "name": "FXNX, ekonomski kalendar 30. novembar 2026",
+    "url": "https://fxnx.com/en/blog/economic-calendar-monday-30-november-2026-jpy-boj-gov-ueda"
   },
   "sources": [
-    {"name": "ATFX", "url": "https://www.atfxcapital.com/en/analysis/market-news/20261126-daily-market-highlight"},
-    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-dips-holiday-trading-recession-fears"},
-    {"name": "TraderFactor", "url": "https://traderfactor.com/forex-market-today-gold-oil-black-friday-trading/"},
-    {"name": "Vibiznews", "url": "https://vibiznews.com/index.php/2026/11/27/rekomendasi-forex-eur-usd-27-november-2026-dipengaruhi-dolar-as-dan-data-ekonomi/"},
-    {"name": "FX.co", "url": "https://www.fx.co/en/analysis/464953"},
-    {"name": "FX.co", "url": "https://www.fx.co/en/analysis/464927"},
-    {"name": "IC Markets", "url": "https://www.icmarkets.com.au/blog/europe-fundamental-forecast-27-november-2026-ic-markets/"},
-    {"name": "The Open Press", "url": "https://theopenpress.in/article/gold-silver-price-today-27-november-2026-ajay-kedia-outlook"},
-    {"name": "FinanceCalendar", "url": "https://www.financecalendar.com/event/germany-cpi-flash-november-2026/"}
+    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/wall-street-bullish-gold-above-3600"},
+    {"name": "Newsquawk", "url": "https://www.newsquawk.com/headlines/week-in-focus-nov-30th-dec-4th-2026-highlights-include-us-nfp-ism-pmis-nvda-hearings-and-the-spanish-election"},
+    {"name": "Vibiznews", "url": "https://vibiznews.com/index.php/2026/11/30/rekomendasi-forex-eur-usd-30-november-2026-mewaspadai-pergerakan-dolar-as-dan-data-inflasi/"},
+    {"name": "Admirals", "url": "https://admiralmarkets.com/analytics/traders-blog/germany-inflation-november-2026-preview"},
+    {"name": "FXNX", "url": "https://fxnx.com/en/blog/economic-calendar-monday-30-november-2026-jpy-boj-gov-ueda"}
   ]
 }
