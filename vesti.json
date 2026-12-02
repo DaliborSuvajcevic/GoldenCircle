@@ -1,35 +1,35 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "time": "07:30",
-  "headline": "Zlato je jutros oko 3.622 dolara posle pada od 0,74%, a evro se drži na 1,0885 pred inflaciju evrozone i ISM indeks SAD.",
-  "summary": "Zlato je u ponedeljak zatvoreno oko 3.625,80 dolara, uz pad od 0,74%, jer jak dolar i visoki prinosi pritiskaju cenu, a tržište sa 96,4% verovatnoće računa na podizanje kamate Fed-a 9. decembra. EUR/USD je na 1,0885, sa RSI od 29,7 u zoni preprodatosti, dok dolar pravi kratku pauzu posle najjačeg meseca od jula 2025. Danas su u fokusu inflacija evrozone u 11:00 i ISM indeks prerađivačke industrije i JOLTS u 16:00.",
+  "headline": "Zlato je jutros palo ispod 3.600 dolara pod pritiskom najjačeg dolara od marta 2025, a evro je oko 1,0855 posle slabije inflacije evrozone i jakog JOLTS izveštaja.",
+  "summary": "Zlato beleži treći uzastopni dnevni pad i jutros je oko 3.596,72 dolara, dok prinos na desetogodišnje obveznice SAD ide iznad 5%, a JOLTS i ISM su nadmašili očekivanja. EUR/USD je pao na oko 1,0855 jer je inflacija evrozone za novembar usporila na 3,7%, ispod prognoze od 3,9%, što širi razliku između Fed-a i ECB-a. Danas je u fokusu ADP izveštaj o zaposlenosti u 14:15, a u petak izveštaj o zaposlenosti u SAD.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato pao 0,74%, jutros oko 3.622 dolara",
-          "text": "Zlato je u ponedeljak zatvoreno oko 3.625,80 dolara, uz pad od 0,74%, posle dnevnog maksimuma od 3.703,70 dolara. Jutros se kreće oko 3.622,21 dolara. Pritisak dolazi od dolara blizu godišnjeg vrha i prinosa na desetogodišnje obveznice SAD koji idu ka 4,98%.",
-          "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-fed-hike-hormuz-stanchart"
+          "title": "Zlato ispod 3.600 dolara, treći dan zaredom u padu",
+          "text": "Zlato je jutros skliznulo ispod 3.600 dolara, što je treći uzastopni dnevni pad. Dolar je na najvišem nivou od marta 2025, a prinos na desetogodišnje obveznice SAD je iznad 5,0%. Rizik za medveđi scenario predstavljaju tenzije na Bliskom istoku i eventualno slabiji izveštaj o zaposlenosti u petak.",
+          "source": "FinScans",
+          "url": "https://finscans.com/news/2026/12/02/gold-slips-below-3600-as-us-dollar-hits-highest-level-since"
         },
         {
-          "title": "Tržište vidi 96,4% šanse za podizanje kamate Fed-a",
-          "text": "Verovatnoća da Fed podigne kamatu za 0,25 procentnih poena na sastanku 8. i 9. decembra procenjuje se na 96,4%. Čikago PMI za novembar iznosio je 57,4, iznad očekivanih 55,0, što dodatno jača očekivanja zaoštravanja.",
+          "title": "Jaki ISM i JOLTS podržali očekivanja zaoštravanja Fed-a",
+          "text": "ISM indeks prerađivačke industrije za novembar iznosio je 55,4, iznad očekivanih 55,0, a broj otvorenih radnih mesta (JOLTS) za oktobar 7,739 miliona, najviše od maja 2024. Fjučersi daju 90,9% šanse za podizanje kamate Fed-a od 0,25 procentnih poena 8. i 9. decembra i 9,1% za podizanje od 0,50 poena.",
           "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-fed-hike-hormuz-stanchart"
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-3600-ism-yields-ubs-cut"
         },
         {
-          "title": "Standard Chartered spustio zlato na neutralno",
-          "text": "Standard Chartered je preporuku za zlato smanjio na neutralnu, uz udeo od 5% u portfelju. Banka vidi čvrstu bazu na 3.300 dolara i mogući oporavak ka 4.000 dolara ako se cena zadrži iznad 3.650 dolara. Tehnička podrška je na 3.583 do 3.600 dolara, a otpor na 3.679 do 3.694 dolara.",
+          "title": "UBS snizio cilj za zlato na 4.250 dolara",
+          "text": "UBS je cilj za kraj 2026. spustio sa 4.500 na 4.250 dolara po unci, a prosečnu prognozu za 2027. smanjio je za 4%, na 4.600 dolara. Cilj od 5.000 dolara za kraj 2027. ostaje, uz savet da se dugoročne pozicije grade na padovima ispod 4.000 dolara.",
           "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-fed-hike-hormuz-stanchart"
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-3600-ism-yields-ubs-cut"
         },
         {
-          "title": "Posle najvećeg nedeljnog pada od marta, signal ostaje prodajni",
-          "text": "Zlato je prošle nedelje izgubilo 8,92%, što je najveći pad od marta 2026, i spustilo se na najniži nivo u 14 meseci, blizu 3.500 dolara. Tehnički pregled jutros daje ukupan signal za prodaju, sa najbližom podrškom na 3.584,14 i otporom na 3.644,32 dolara.",
-          "source": "FXEmpire",
-          "url": "https://www.fxempire.com/forecasts/gold"
+          "title": "Tehnička slika: podrška 3.583 do 3.600 dolara",
+          "text": "Zlato je jutros oko 3.596,72 dolara i testira podršku na 3.583 do 3.600 dolara, posle zatvaranja oko 3.605 dolara. Ispod toga sledi zona 3.500 do 3.520 dolara, dok je otpor na 3.679 do 3.694 dolara. RSI na satnom grafikonu je oko 39 do 40, još iznad zone preprodatosti.",
+          "source": "Mitrade",
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-3600-ism-yields-ubs-cut"
         }
       ]
     },
@@ -37,22 +37,22 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro na 1,0885, RSI u zoni preprodatosti",
-          "text": "EUR/USD je jutros pod pritiskom na 1,0885, a RSI od 29,7 ukazuje na preprodatost. Najbliža podrška je na donjoj Bolindžer traci, oko 1,0811, a otpor na srednjoj traci blizu 1,1029.",
+          "title": "Evro oko 1,0855 posle jakih podataka iz SAD",
+          "text": "EUR/USD je u ranoj azijskoj sesiji u sredu oko 1,0855. Dolar je dobio podršku od JOLTS izveštaja sa 7,739 miliona otvorenih radnih mesta, iznad konsenzusa od 7,46 miliona. Tržište po CME FedWatch alatu računa na još tri podizanja kamate Fed-a, uključujući jedno ovog meseca.",
           "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/01/eurusd-holds-near-10885-as-markets-await-eurozone-inflation"
+          "url": "https://finscans.com/news/2026/12/02/eurusd-slips-to-10855-as-strong-us-jolts-data-boosts-dollar"
         },
         {
-          "title": "Dolar predahnuo posle najjačeg meseca od jula 2025",
-          "text": "Dolar je u novembru zabeležio treći uzastopni mesečni rast, najjači od jula 2025, a jutros blago popušta, za 0,11% prema evru. Podizanje kamate Fed-a za 25 baznih poena u decembru uglavnom je uračunato, a do marta 2027 očekuju se tri povećanja, do raspona 4,5 do 4,75%.",
-          "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/01/gold-rebounds-to-3587-as-us-dollar-pauses-after-record"
+          "title": "Inflacija evrozone usporila na 3,7%, ispod prognoze",
+          "text": "Preliminarna inflacija evrozone za novembar iznosila je 3,7%, posle 4,0% u oktobru i ispod prognoze od 3,9%. Bazna inflacija pala je na 2,4%, uz očekivanih 2,6%, a inflacija usluga na 3,1%. Tržište i dalje sa 93% verovatnoće očekuje podizanje kamate ECB-a na 2,75% 17. decembra.",
+          "source": "TradingNews",
+          "url": "https://www.tradingnews.com/news/eur-usd-euro-slips-to-1-0889-off-22-month-low-as-policy-gap-widens-1-1000-usd-target-holds"
         },
         {
-          "title": "Inflacija evrozone danas u 11:00",
-          "text": "Preliminarna inflacija evrozone za novembar izlazi danas u 11:00 po beogradskom vremenu, uz prognozu od 3,8% posle 4,0% u oktobru. Za baznu inflaciju očekuje se 2,6%, posle 2,5%. Popodne slede ISM indeks prerađivačke industrije SAD (prognoza 55,2) i JOLTS (prognoza 7,49 miliona).",
-          "source": "FinPip",
-          "url": "https://finpip.com/news/economic-calendar-this-week-nov-30-dec-4-2026/"
+          "title": "Ključni nivoi: podrška 1,0849, otpor 1,0932",
+          "text": "Evro je u ponedeljak pao na 1,0864, najniže u skoro 22 meseca, a utorak je završavao oko 1,0889. Dnevni pivot je na 1,0898, otpor R1 na 1,0932, a podrška S1 na 1,0849, ispod koje je sledeća zona 1,0800. Indeks dolara je na 104,679, posle pet uzastopnih nedeljnih rasta.",
+          "source": "TradingNews",
+          "url": "https://www.tradingnews.com/news/eur-usd-euro-slips-to-1-0889-off-22-month-low-as-policy-gap-widens-1-1000-usd-target-holds"
         }
       ]
     }
@@ -61,42 +61,28 @@
     {
       "time": "11:00",
       "cur": "EUR",
-      "event": "Evrozona, preliminarna inflacija (nov, g/g)",
-      "impact": "visok",
-      "note": "Prognoza 3,8% · prethodno 4,0%"
+      "event": "Evrozona, stopa nezaposlenosti",
+      "impact": "nizak",
+      "note": "Prethodno 6,5%"
     },
     {
-      "time": "11:00",
-      "cur": "EUR",
-      "event": "Evrozona, bazna inflacija (nov, g/g)",
-      "impact": "srednji",
-      "note": "Prognoza 2,6% · prethodno 2,5%"
-    },
-    {
-      "time": "16:00",
+      "time": "14:15",
       "cur": "USD",
-      "event": "SAD, ISM indeks prerađivačke industrije (nov)",
-      "impact": "visok",
-      "note": "Prognoza 55,2 · prethodno 55,5"
-    },
-    {
-      "time": "16:00",
-      "cur": "USD",
-      "event": "SAD, JOLTS otvorena radna mesta (okt)",
+      "event": "SAD, ADP zaposlenost u privatnom sektoru (nov)",
       "impact": "srednji",
-      "note": "Prognoza 7,49 mil. · prethodno 7,52 mil."
+      "note": "Prognoza 80.000 · prethodno 86.000"
     }
   ],
-  "ahead": "U sredu u 09:40 i u četvrtak u 10:00 govori predsednica ECB-a Lagard, a u četvrtak izlazi ISM indeks usluga SAD. U petak u 14:30 izlazi izveštaj o zaposlenosti u SAD (prognoza 92.000, prethodno 165.000), poslednji pre odluke Fed-a 9. decembra.",
+  "ahead": "U četvrtak u 14:30 izlaze nedeljni zahtevi za naknadu za nezaposlene u SAD (prognoza 195.000), a u 16:00 ISM indeks usluga (prognoza oko 54,6, prethodno 54,5). U petak u 14:30 izlazi izveštaj o zaposlenosti u SAD (prognoza 85.000 do 90.000, prethodno 165.000), poslednji pre odluke Fed-a 9. decembra.",
   "calendarSource": {
-    "name": "FinPip, ekonomski kalendar 30. novembar do 4. decembar 2026",
-    "url": "https://finpip.com/news/economic-calendar-this-week-nov-30-dec-4-2026/"
+    "name": "Finance Calendar, decembar 2026",
+    "url": "https://www.financecalendar.com/events/month/2026-12/"
   },
   "sources": [
-    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-fed-hike-hormuz-stanchart"},
-    {"name": "FXEmpire", "url": "https://www.fxempire.com/forecasts/gold"},
-    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/01/eurusd-holds-near-10885-as-markets-await-eurozone-inflation"},
-    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/01/gold-rebounds-to-3587-as-us-dollar-pauses-after-record"},
-    {"name": "FinPip", "url": "https://finpip.com/news/economic-calendar-this-week-nov-30-dec-4-2026/"}
+    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/02/gold-slips-below-3600-as-us-dollar-hits-highest-level-since"},
+    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-3600-ism-yields-ubs-cut"},
+    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/02/eurusd-slips-to-10855-as-strong-us-jolts-data-boosts-dollar"},
+    {"name": "TradingNews", "url": "https://www.tradingnews.com/news/eur-usd-euro-slips-to-1-0889-off-22-month-low-as-policy-gap-widens-1-1000-usd-target-holds"},
+    {"name": "Finance Calendar", "url": "https://www.financecalendar.com/events/month/2026-12/"}
   ]
 }
