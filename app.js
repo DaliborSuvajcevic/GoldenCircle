@@ -237,7 +237,7 @@ const vocative = name => {
   if (/(ć|đ|j|lj|nj|dž)$/.test(l)) return w + 'u';                  // Andrej → Andreju
   return w + 'e';                                                   // Dalibor → Dalibore
 };
-const callName = () => gc.voc || vocative(gc.name);
+const callName = () => vocative(gc.name);
 
 /* ---------- vesti dana (vesti.json, osvežava se radnim danima u 07:30) ---------- */
 let news = null;
@@ -546,11 +546,7 @@ const screens = {
         <label for="rn" style="display:flex;flex-direction:column;gap:8px;font-weight:500">Ime
           <input class="field" id="rn" maxlength="40" autocomplete="given-name" value="${esc(gc.name)}" required>
         </label>
-        <label for="rv" style="display:flex;flex-direction:column;gap:8px;font-weight:500">Kako da ti se obraćamo
-          <input class="field" id="rv" maxlength="40" value="${esc(callName())}" required>
-          <span class="muted" style="font-size:12px;font-weight:400">Ime u vokativu, na primer Dalibore. Ispravi ako nije dobro.</span>
-        </label>
-        <button class="btn ghost" type="submit">Sačuvaj</button>
+        <button class="btn ghost" type="submit">Sačuvaj ime</button>
       </form>
     </section>
     <section style="display:flex;flex-direction:column;gap:10px" aria-label="Izgled">
@@ -648,10 +644,7 @@ view.addEventListener('submit', e => {
     e.preventDefault();
     const n = cleanName($(f === 'login' ? '#name' : '#rn').value);
     if (!n) return;
-    const old = gc.name; gc.name = n;
-    if (f === 'login' || n !== old) delete gc.voc;
-    if (f === 'rename') { const v = cleanName($('#rv').value); if (n === old && v && v !== vocative(n)) gc.voc = v; else if (n === old) delete gc.voc; }
-    saveGc();
+    gc.name = n; delete gc.voc; saveGc();
     if (f === 'login') { const to = wanted || 'pocetna'; wanted = ''; location.hash = to; route(); } else { toast('Ime je sačuvano'); }
     return;
   }
