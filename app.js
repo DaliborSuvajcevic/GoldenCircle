@@ -219,6 +219,26 @@ const embed = (label, url, back, title) => `<div class="embed-top"><a class="rou
 const EMBEDS = Object.assign(Object.create(null), {dnevnik: 'trading', process: 'disciplina', kartica: 'krug', snake: 'krug'});
 
 
+/* ---------- vokativ (pravilo brenda: ime u obraćanju uvek u vokativu) ---------- */
+const KEEP_A = ['ana','anja','sanja','tanja','lena','ena','nina','tina','ina','ema','sara','lara','mia','lea','iva','eva','una','ida','nika','mila','jana','dina','kaja','luka','saša','maša','daša'];
+const vocative = name => {
+  const w = String(name).trim().split(/\s+/)[0] || '';
+  const l = w.toLocaleLowerCase('sr-Latn');
+  if (!l || /[^a-zčćšžđ]/.test(l.replace(/dž|lj|nj/g, ''))) return w;
+  const keep = (cut, add) => w.slice(0, w.length - cut) + add;
+  const syl = (l.match(/[aeiou]/g) || []).length;
+  if (l.endsWith('ica')) return keep(1, 'e');                       // Milica → Milice
+  if (l.endsWith('a')) return syl === 2 && !KEEP_A.includes(l) ? keep(1, 'o') : w; // Dača → Dačo
+  if (/[eiou]$/.test(l)) return w;                                  // Marko, Đorđe
+  if (/(t|d)ar$/.test(l) && syl >= 2) return keep(2, 're');     // Petar → Petre
+  if (/(k|c)$/.test(l)) return keep(1, 'če');                       // Vuk → Vuče
+  if (l.endsWith('g')) return keep(1, 'že');
+  if (l.endsWith('h')) return keep(1, 'še');
+  if (/(ć|đ|j|lj|nj|dž)$/.test(l)) return w + 'u';                  // Andrej → Andreju
+  return w + 'e';                                                   // Dalibor → Dalibore
+};
+const callName = () => gc.voc || vocative(gc.name);
+
 /* ---------- vesti dana (vesti.json, osvežava se radnim danima u 07:30) ---------- */
 let news = null;
 const loadNews = () => fetch('vesti.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null)
@@ -249,7 +269,7 @@ const screens = {
     const sessName = s.noTrade ? 'Vikend' : s.active ? s.active.name : s.next ? s.next.name : 'Kraj dana';
     const sessSub = s.noTrade ? 'Bez trgovanja' : s.active ? 'Aktivna sada' : s.next ? `Za ${dur(s.next.from - belgrade().min)}` : 'Sesije završene';
     return `${top()}
-    <div><div class="date">${dateStr}</div><h1>${hi}, ${esc(gc.name)}.</h1></div>
+    <div><div class="date">${dateStr}</div><h1>${hi}, ${esc(callName())}.</h1></div>
 
     ${stepCard()}
 
@@ -526,7 +546,11 @@ const screens = {
         <label for="rn" style="display:flex;flex-direction:column;gap:8px;font-weight:500">Ime
           <input class="field" id="rn" maxlength="40" autocomplete="given-name" value="${esc(gc.name)}" required>
         </label>
-        <button class="btn ghost" type="submit">Sačuvaj ime</button>
+        <label for="rv" style="display:flex;flex-direction:column;gap:8px;font-weight:500">Kako da ti se obraćamo
+          <input class="field" id="rv" maxlength="40" value="${esc(callName())}" required>
+          <span class="muted" style="font-size:12px;font-weight:400">Ime u vokativu, na primer Dalibore. Ispravi ako nije dobro.</span>
+        </label>
+        <button class="btn ghost" type="submit">Sačuvaj</button>
       </form>
     </section>
     <section style="display:flex;flex-direction:column;gap:10px" aria-label="Izgled">
@@ -624,7 +648,10 @@ view.addEventListener('submit', e => {
     e.preventDefault();
     const n = cleanName($(f === 'login' ? '#name' : '#rn').value);
     if (!n) return;
-    gc.name = n; saveGc();
+    const old = gc.name; gc.name = n;
+    if (f === 'login' || n !== old) delete gc.voc;
+    if (f === 'rename') { const v = cleanName($('#rv').value); if (n === old && v && v !== vocative(n)) gc.voc = v; else if (n === old) delete gc.voc; }
+    saveGc();
     if (f === 'login') { const to = wanted || 'pocetna'; wanted = ''; location.hash = to; route(); } else { toast('Ime je sačuvano'); }
     return;
   }
