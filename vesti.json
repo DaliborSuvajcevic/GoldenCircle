@@ -1,35 +1,29 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "time": "07:30",
-  "headline": "Zlato je posle slabije zaposlenosti u uslugama skočilo blizu 3.765 dolara, dok je evro pao do 1,0800, najniže od aprila 2025.",
-  "summary": "Zlato je juče dobilo 1,99% i zatvorilo se na 3.732,70 dolara jer je indeks zaposlenosti u ISM izveštaju o uslugama pao ispod 50, a jutros se drži oko 3.741 dolara. EUR/USD je šestu sesiju zaredom u padu i trguje oko 1,0800, uz dolar blizu najvišeg nivoa u poslednjih 21 mesec. Danas je glavni događaj izveštaj o zaposlenosti u SAD u 14:30.",
+  "headline": "Zlato se posle pada broja radnih mesta u SAD drži blizu 3.780 dolara, dok je evro oko 1,0825 pred odluku Fed-a u sredu.",
+  "summary": "Broj radnih mesta van poljoprivrede u SAD u novembru je pao za 6.000 umesto očekivanog rasta od 90.000, pa je zlato u petak skočilo sa 3.630 i nedelju završilo na 3.792,10 dolara, a jutros trguje oko 3.778 dolara. EUR/USD i pored slabog dolara u petak ostaje pod pritiskom oko 1,0825, sedmu nedelju zaredom u padu. Tržište sa oko 95% verovatnoće očekuje da Fed u sredu podigne kamatu za 0,25 procentnih poena.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato skočilo skoro 2% posle ISM izveštaja",
-          "text": "Zlato je u četvrtak dobilo 73 dolara, odnosno 1,99%, i u američkoj sesiji završilo na oko 3.732,70 dolara. Tokom dana dostiglo je 3.764,79 dolara. Jutros se konsoliduje oko 3.741,48 dolara uz rast od 0,21%, a srebro je dan ranije poraslo 3,18% na 45,81 dolar.",
-          "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-tops-3765-weak-services-hiring"
+          "title": "Zlato skočilo posle neočekivanog pada zaposlenosti",
+          "text": "Američka privreda je u novembru izgubila 6.000 radnih mesta, iako je prognoza bila rast od 90.000. Zlato se posle objave odbilo od dnevnog minimuma od 3.630 dolara i popelo do oko 3.753 dolara. Prinos na desetogodišnje obveznice pao je 9 baznih poena na 5%, a dolarski indeks 0,23% na 104,81.",
+          "source": "FinScans",
+          "url": "https://finscans.com/news/2026/12/04/gold-rallies-to-3753-as-us-payrolls-shrink-by-6k-in-november"
         },
         {
-          "title": "Usluge rastu, ali zapošljavanje u sektoru slabi",
-          "text": "ISM indeks uslužnog sektora za novembar porastao je na 55,8 sa 54,5, iznad očekivanja. Podindeks zaposlenosti pao je na 48,9 sa 51,4, što znači smanjenje broja radnih mesta, a cene su usporile na 68,5 sa 73,0. Upravo je slabija zaposlenost bila glavni pokretač rasta zlata.",
+          "title": "Jutros oko 3.778 dolara, otpor do 3.811",
+          "text": "Zlato jutros trguje oko 3.778,64 dolara, nakon što se od petnaestomesečnog minimuma blizu 3.426 dolara oporavilo skoro 10,5%. Pored slabih podataka o zaposlenosti, podataka o reviziji naniže od ukupno 78.000 radnih mesta za septembar i oktobar i usporavanja rasta zarada na 3,0%, podršku daju i tenzije u Ormuskom moreuzu. Prvi otpor je u zoni 3.786 do 3.811 dolara, a podrška na 3.679 do 3.694 dolara.",
           "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-tops-3765-weak-services-hiring"
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-nears-3800-weak-jobs-fed-test"
         },
         {
-          "title": "Fed pred podizanjem, prinosi oko 5,08%",
-          "text": "Tržište očekuje podizanje kamate Fed-a od 0,25 procentnih poena na sastanku 8. i 9. decembra. Prinos na desetogodišnje obveznice SAD je blizu 5,08%, a dolarski indeks se drži oko 105. Prvi zahtevi za naknadu za nezaposlene iznosili su 181.000, dok su kontinuirani porasli za 44.000 na 1,730 miliona.",
-          "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-tops-3765-weak-services-hiring"
-        },
-        {
-          "title": "Tehnika: otpor 3.760 do 3.785 dolara",
-          "text": "Prvi otpor je u zoni 3.760 do 3.785 dolara, a sledeći na 3.860 do 3.890 dolara. Podrška je na 3.679 do 3.694 dolara, zatim na 3.565 do 3.582 dolara. Probijanje ispod 3.679 dolara otvorilo bi prostor za dublju korekciju.",
-          "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-tops-3765-weak-services-hiring"
+          "title": "Fed u sredu, inflacija u četvrtak",
+          "text": "Uprkos slabom tržištu rada, verovatnoća podizanja kamate Fed-a za 0,25 procentnih poena u sredu je oko 95%. Novembarska inflacija u SAD izlazi u četvrtak, a konsenzus je 0,0% na mesečnom i 3,7% na godišnjem nivou. NordFX vidi pozitivan pravac za zlato dok se drži iznad 3.654 dolara, uz otpore na 3.822 i 3.900 dolara.",
+          "source": "NordFX",
+          "url": "https://nordfx.com/market-news/forex-cryptocurrency-forecast-december-07-11-2026"
         }
       ]
     },
@@ -37,59 +31,72 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro oko 1,0800, najniže od aprila 2025",
-          "text": "EUR/USD trguje blizu 1,0800 posle novog minimuma u azijskoj sesiji u petak. Par ide ka šestom uzastopnom nedeljnom padu, a dolar je ove nedelje prema evru ojačao 1,25%. RSI je oko 25, što ukazuje na preprodatost, dok je za olakšanje pritiska potrebno dnevno zatvaranje iznad 1,0900.",
+          "title": "Evro oko 1,0825, sedmu nedelju zaredom dole",
+          "text": "EUR/USD trguje blizu 1,0825 i pada sedam dana i sedam nedelja zaredom, nakon što je izgubio podršku na 1,0882. Potražnja za dolarom kao sigurnim utočištem jača je od signala ECB-a da sprema novo podizanje kamate. RSI od 27,9 ukazuje na preprodatost, a Scotiabank cilja zonu oko 1,06.",
           "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/04/eurusd-hits-april-2025-lows-as-usd-strength-persists-ahead"
+          "url": "https://finscans.com/news/2026/12/07/eurusd-slips-below-10825-as-haven-dollar-demand-outweighs"
         },
         {
-          "title": "Šesta sesija pada uprkos visokim proizvođačkim cenama",
-          "text": "Evro je šest sesija zaredom u padu, nakon što je 11. novembra napustio raspon 1,1100 do 1,1300. Proizvođačke cene u evrozoni u oktobru su porasle 13,1%, iznad prognoze od 12,6%, ali to nije pomoglo valuti. Fjučersi sa više od 90% verovatnoće računaju na podizanje kamate Fed-a 9. decembra.",
+          "title": "ECB najavljuje podizanje, evro ne reaguje",
+          "text": "Članovi ECB-a Moulin, Nagel i Radev nagoveštavaju podizanje kamate ovog meseca, a svopovi ga potpuno uračunavaju. Inflacija u evrozoni je 3,7%. Evro ipak nije dobio ni na tome ni na slabim podacima iz SAD, jer CME FedWatch daje oko 94,6% verovatnoće podizanja kamate Fed-a u sredu.",
           "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/04/eurusd-slides-for-sixth-session-to-10800-ahead-of-us"
+          "url": "https://finscans.com/news/2026/12/07/eurusd-slips-below-10825-as-haven-dollar-demand-outweighs"
         },
         {
-          "title": "Dolar na novom vrhu posle ISM podataka",
-          "text": "Posle objave ISM indeksa usluga od 55,8 dolarski indeks je prešao 105,00 i dostigao novi vrh ciklusa. Podindeks novih porudžbina porastao je na 61,9 sa 55,9. Jači dolar dodatno je pritisnuo EUR/USD pred današnje podatke o zaposlenosti.",
-          "source": "TMGM",
-          "url": "https://www.tmgm.com/en/analysis/market-news/article/us-ism-services-pmi-rose-to-558-in-november-202612031505"
+          "title": "Referentni kurs ECB najniži od aprila 2025",
+          "text": "Referentni kurs ECB u petak je iznosio 1,0801, najniže od 1. aprila 2025. Par je u Njujorku zatvoren na 1,0834. Za danas su najavljeni drugi proračun BDP-a evrozone za treći kvartal, koji je bio 0,4% kvartalno uz mogućnost revizije naniže, i aukcija trogodišnjih obveznica SAD od 58 milijardi dolara.",
+          "source": "The Library",
+          "url": "https://thelibraryestate.com/forex-day-open-briefing-five-central-banks-decide-in-three-days-as-the-dollar-opens-above-a-sixth-weekly-gain-and-the-yen-sits-past-160-dec-7-2026/"
+        },
+        {
+          "title": "Ključni nivoi: otpor 1,0861, podrška 1,0790",
+          "text": "NordFX vidi negativan pravac dok je par ispod 1,0861, uz očekivani raspon od 1,0700 do 1,0960 ove nedelje. Podrške su na 1,0790, 1,0750 i 1,0700, a otpori na 1,0861, 1,0943 i 1,0987.",
+          "source": "NordFX",
+          "url": "https://nordfx.com/market-news/forex-cryptocurrency-forecast-december-07-11-2026"
         }
       ]
     }
   ],
   "calendar": [
     {
-      "time": "14:30",
-      "cur": "USD",
-      "event": "SAD, broj novih radnih mesta van poljoprivrede (nov)",
-      "impact": "visok",
-      "note": "Prognoza 90.000 · prethodno 165.000"
+      "time": "tokom dana",
+      "cur": "EUR",
+      "event": "Nemačka, fabričke porudžbine (okt)",
+      "impact": "srednji",
+      "note": "Prognoza i tačno vreme nisu potvrđeni"
     },
     {
-      "time": "14:30",
-      "cur": "USD",
-      "event": "SAD, stopa nezaposlenosti (nov)",
-      "impact": "visok",
-      "note": "Prognoza 4,1% · prethodno 4,1%"
+      "time": "tokom dana",
+      "cur": "EUR",
+      "event": "Evrozona, BDP i zaposlenost (3. kvartal, revizija)",
+      "impact": "srednji",
+      "note": "Prethodna procena 0,4% kvartalno, moguća revizija naniže"
     },
     {
-      "time": "14:30",
+      "time": "tokom dana",
       "cur": "USD",
-      "event": "SAD, prosečna satnica (mesečno)",
-      "impact": "visok",
-      "note": "Prognoza 0,2% do 0,3% · prethodno 0,4%"
+      "event": "SAD, aukcija trogodišnjih obveznica",
+      "impact": "nizak",
+      "note": "Iznos 58 milijardi dolara"
+    },
+    {
+      "time": "21:00",
+      "cur": "USD",
+      "event": "SAD, potrošački krediti (okt)",
+      "impact": "nizak",
+      "note": "Prognoza i prethodna vrednost nisu objavljene u izvoru"
     }
   ],
-  "ahead": "Fed objavljuje odluku o kamatama 9. decembra, a 10. decembra izlazi novembarska inflacija u SAD. ECB odlučuje 17. decembra.",
+  "ahead": "Fed objavljuje odluku o kamatama u sredu 9. decembra u 20:00, uz konferenciju za medije u 20:30, a u četvrtak 10. decembra u 14:30 izlazi novembarska inflacija u SAD. ECB odlučuje 17. decembra.",
   "calendarSource": {
-    "name": "Admirals, NFP najava za 4. decembar 2026",
-    "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/nonfarm-payrolls-preview-4-december-2026"
+    "name": "The Library, Forex Day Open Briefing 7. decembar 2026",
+    "url": "https://thelibraryestate.com/forex-day-open-briefing-five-central-banks-decide-in-three-days-as-the-dollar-opens-above-a-sixth-weekly-gain-and-the-yen-sits-past-160-dec-7-2026/"
   },
   "sources": [
-    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-tops-3765-weak-services-hiring"},
-    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/04/eurusd-hits-april-2025-lows-as-usd-strength-persists-ahead"},
-    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/04/eurusd-slides-for-sixth-session-to-10800-ahead-of-us"},
-    {"name": "TMGM", "url": "https://www.tmgm.com/en/analysis/market-news/article/us-ism-services-pmi-rose-to-558-in-november-202612031505"},
-    {"name": "Admirals", "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/nonfarm-payrolls-preview-4-december-2026"}
+    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/04/gold-rallies-to-3753-as-us-payrolls-shrink-by-6k-in-november"},
+    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-nears-3800-weak-jobs-fed-test"},
+    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/07/eurusd-slips-below-10825-as-haven-dollar-demand-outweighs"},
+    {"name": "The Library", "url": "https://thelibraryestate.com/forex-day-open-briefing-five-central-banks-decide-in-three-days-as-the-dollar-opens-above-a-sixth-weekly-gain-and-the-yen-sits-past-160-dec-7-2026/"},
+    {"name": "NordFX", "url": "https://nordfx.com/market-news/forex-cryptocurrency-forecast-december-07-11-2026"}
   ]
 }
