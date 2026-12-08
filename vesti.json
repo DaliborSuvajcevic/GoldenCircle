@@ -1,29 +1,35 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "time": "07:30",
-  "headline": "Zlato se posle pada broja radnih mesta u SAD drži blizu 3.780 dolara, dok je evro oko 1,0825 pred odluku Fed-a u sredu.",
-  "summary": "Broj radnih mesta van poljoprivrede u SAD u novembru je pao za 6.000 umesto očekivanog rasta od 90.000, pa je zlato u petak skočilo sa 3.630 i nedelju završilo na 3.792,10 dolara, a jutros trguje oko 3.778 dolara. EUR/USD i pored slabog dolara u petak ostaje pod pritiskom oko 1,0825, sedmu nedelju zaredom u padu. Tržište sa oko 95% verovatnoće očekuje da Fed u sredu podigne kamatu za 0,25 procentnih poena.",
+  "headline": "Zlato se posle pada sa 3.822 dolara drži oko 3.775 dolara, dok je evro blizu 1,0875 uoči odluke Fed-a u sredu.",
+  "summary": "Zlato je u ponedeljak dotaklo 3.822,83 dolara, najviše od 18. novembra, pa izgubilo 1%, a jutros trguje oko 3.775 dolara uz blago jači dolar. EUR/USD se drži blizu 1,0875, dok tržište potpuno uračunava podizanje kamate Fed-a za 0,25 procentnih poena u sredu. Kina je u novembru dvadeset peti mesec zaredom povećala zlatne rezerve.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato skočilo posle neočekivanog pada zaposlenosti",
-          "text": "Američka privreda je u novembru izgubila 6.000 radnih mesta, iako je prognoza bila rast od 90.000. Zlato se posle objave odbilo od dnevnog minimuma od 3.630 dolara i popelo do oko 3.753 dolara. Prinos na desetogodišnje obveznice pao je 9 baznih poena na 5%, a dolarski indeks 0,23% na 104,81.",
-          "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/04/gold-rallies-to-3753-as-us-payrolls-shrink-by-6k-in-november"
+          "title": "Zlato dotaklo 3.822 dolara, pa palo 1%",
+          "text": "Zlato je u ponedeljak stiglo do 3.822,83 dolara, najvišeg nivoa od 18. novembra, ali je do 14:14 po GMT palo 1% na 3.753,42 dolara. Time je prekinut niz od tri dana rasta.",
+          "source": "FXEmpire",
+          "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"
         },
         {
-          "title": "Jutros oko 3.778 dolara, otpor do 3.811",
-          "text": "Zlato jutros trguje oko 3.778,64 dolara, nakon što se od petnaestomesečnog minimuma blizu 3.426 dolara oporavilo skoro 10,5%. Pored slabih podataka o zaposlenosti, podataka o reviziji naniže od ukupno 78.000 radnih mesta za septembar i oktobar i usporavanja rasta zarada na 3,0%, podršku daju i tenzije u Ormuskom moreuzu. Prvi otpor je u zoni 3.786 do 3.811 dolara, a podrška na 3.679 do 3.694 dolara.",
-          "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-nears-3800-weak-jobs-fed-test"
+          "title": "Jutros oko 3.775 dolara, dolar blago jači",
+          "text": "Spot zlato je u 06:14 po beogradskom vremenu bilo 0,2% niže, na 3.774,75 dolara, dok su američki fjučersi dobili 0,4%, na 3.799,75 dolara. Dolarski indeks je porastao 0,1%, na 104,76. Investing.com navodi da je zlato na putu ka najslabijoj godišnjoj promeni od 2013.",
+          "source": "Investing.com",
+          "url": "https://za.investing.com/news/commodities-news/gold-prices-mixed-as-investors-weigh-fed-outlook-ahead-of-policy-meeting-4615799"
         },
         {
-          "title": "Fed u sredu, inflacija u četvrtak",
-          "text": "Uprkos slabom tržištu rada, verovatnoća podizanja kamate Fed-a za 0,25 procentnih poena u sredu je oko 95%. Novembarska inflacija u SAD izlazi u četvrtak, a konsenzus je 0,0% na mesečnom i 3,7% na godišnjem nivou. NordFX vidi pozitivan pravac za zlato dok se drži iznad 3.654 dolara, uz otpore na 3.822 i 3.900 dolara.",
-          "source": "NordFX",
-          "url": "https://nordfx.com/market-news/forex-cryptocurrency-forecast-december-07-11-2026"
+          "title": "Kina kupuje zlato 25. mesec zaredom",
+          "text": "Narodna banka Kine je krajem novembra imala 78,94 miliona finih unci zlata, u odnosu na 78,3 miliona mesec ranije. Vrednost tih rezervi je ipak pala sa 306,41 na 288,4 milijarde dolara.",
+          "source": "FXEmpire",
+          "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"
+        },
+        {
+          "title": "Fed u sredu, nivoi 3.683 i 3.821",
+          "text": "Tržište potpuno uračunava podizanje kamate Fed-a za 0,25 procentnih poena ove nedelje i daje oko 65% šanse za još jedno u januaru. FXEmpire vidi ključni nivo na 3.747 dolara, otpor na 3.821 i podršku na 3.683 dolara.",
+          "source": "FXEmpire",
+          "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"
         }
       ]
     },
@@ -31,72 +37,79 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro oko 1,0825, sedmu nedelju zaredom dole",
-          "text": "EUR/USD trguje blizu 1,0825 i pada sedam dana i sedam nedelja zaredom, nakon što je izgubio podršku na 1,0882. Potražnja za dolarom kao sigurnim utočištem jača je od signala ECB-a da sprema novo podizanje kamate. RSI od 27,9 ukazuje na preprodatost, a Scotiabank cilja zonu oko 1,06.",
+          "title": "Evro blizu 1,0875 uoči Fed-a",
+          "text": "EUR/USD u utorak trguje oko 1,0875, sa otporom na 1,0880 i zatim u zoni 1,1000 do 1,1010, dok je podrška na 1,0815 do 1,0820. Par je i dalje daleko ispod stodnevnog proseka na 1,1315. Prema CME FedWatch, šansa za podizanje kamate Fed-a za 0,50 procentnih poena je samo 5,4%, dok je korak od 0,25 potpuno uračunat.",
           "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/07/eurusd-slips-below-10825-as-haven-dollar-demand-outweighs"
+          "url": "https://finscans.com/news/2026/12/08/eurusd-trades-near-10875-as-markets-price-in-25-bps-fed"
         },
         {
-          "title": "ECB najavljuje podizanje, evro ne reaguje",
-          "text": "Članovi ECB-a Moulin, Nagel i Radev nagoveštavaju podizanje kamate ovog meseca, a svopovi ga potpuno uračunavaju. Inflacija u evrozoni je 3,7%. Evro ipak nije dobio ni na tome ni na slabim podacima iz SAD, jer CME FedWatch daje oko 94,6% verovatnoće podizanja kamate Fed-a u sredu.",
+          "title": "Nagel: ECB mora nastaviti zaoštravanje",
+          "text": "Predsednik Bundesbanke Joachim Nagel poručio je da ECB mora da nastavi sa podizanjem kamata do restriktivnog nivoa jer inflacija u evrozoni i dalje raste. InstaForex očekuje treće podizanje ECB-a u decembru i bar još jedno sledeće godine, i ocenjuje da tržište zanemaruje jastrebovski ton ECB-a.",
+          "source": "InstaForex",
+          "url": "https://www.instaforex.com/forex_analysis/466058"
+        },
+        {
+          "title": "Nemačke fabričke porudžbine pale 3,1%",
+          "text": "Fabričke porudžbine u Nemačkoj u oktobru su pale 3,1%, slabije od očekivanja. Inflacija u evrozoni je 3,7%, znatno iznad cilja ECB-a od 2%.",
           "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/07/eurusd-slips-below-10825-as-haven-dollar-demand-outweighs"
+          "url": "https://finscans.com/news/2026/12/08/eurusd-trades-near-10875-as-markets-price-in-25-bps-fed"
         },
         {
-          "title": "Referentni kurs ECB najniži od aprila 2025",
-          "text": "Referentni kurs ECB u petak je iznosio 1,0801, najniže od 1. aprila 2025. Par je u Njujorku zatvoren na 1,0834. Za danas su najavljeni drugi proračun BDP-a evrozone za treći kvartal, koji je bio 0,4% kvartalno uz mogućnost revizije naniže, i aukcija trogodišnjih obveznica SAD od 58 milijardi dolara.",
-          "source": "The Library",
-          "url": "https://thelibraryestate.com/forex-day-open-briefing-five-central-banks-decide-in-three-days-as-the-dollar-opens-above-a-sixth-weekly-gain-and-the-yen-sits-past-160-dec-7-2026/"
-        },
-        {
-          "title": "Ključni nivoi: otpor 1,0861, podrška 1,0790",
-          "text": "NordFX vidi negativan pravac dok je par ispod 1,0861, uz očekivani raspon od 1,0700 do 1,0960 ove nedelje. Podrške su na 1,0790, 1,0750 i 1,0700, a otpori na 1,0861, 1,0943 i 1,0987.",
-          "source": "NordFX",
-          "url": "https://nordfx.com/market-news/forex-cryptocurrency-forecast-december-07-11-2026"
+          "title": "Očekivani raspon danas 1,0806 do 1,0922",
+          "text": "InstaForex za danas očekuje kretanje između 1,0806 i 1,0922, uz prosečnu petodnevnu volatilnost od 58 pipsa. Podrške su na 1,0864, 1,0803 i 1,0742, a otpori na 1,0925, 1,0986 i 1,1047, uz i dalje silazni trend.",
+          "source": "InstaForex",
+          "url": "https://www.instaforex.com/forex_analysis/466058"
         }
       ]
     }
   ],
   "calendar": [
     {
-      "time": "tokom dana",
-      "cur": "EUR",
-      "event": "Nemačka, fabričke porudžbine (okt)",
-      "impact": "srednji",
-      "note": "Prognoza i tačno vreme nisu potvrđeni"
-    },
-    {
-      "time": "tokom dana",
-      "cur": "EUR",
-      "event": "Evrozona, BDP i zaposlenost (3. kvartal, revizija)",
-      "impact": "srednji",
-      "note": "Prethodna procena 0,4% kvartalno, moguća revizija naniže"
-    },
-    {
-      "time": "tokom dana",
+      "time": "12:00",
       "cur": "USD",
-      "event": "SAD, aukcija trogodišnjih obveznica",
+      "event": "SAD, NFIB indeks optimizma malih preduzeća (nov)",
       "impact": "nizak",
-      "note": "Iznos 58 milijardi dolara"
+      "note": "Prognoza 98,5, prethodno 97,8"
     },
     {
-      "time": "21:00",
+      "time": "14:15",
       "cur": "USD",
-      "event": "SAD, potrošački krediti (okt)",
+      "event": "SAD, ADP nedeljna promena zaposlenosti",
       "impact": "nizak",
-      "note": "Prognoza i prethodna vrednost nisu objavljene u izvoru"
+      "note": "Prethodno 21.000"
+    },
+    {
+      "time": "14:30",
+      "cur": "USD",
+      "event": "SAD, trgovinski bilans (okt)",
+      "impact": "srednji",
+      "note": "Prognoza -120 milijardi dolara, prethodno -105 milijardi"
+    },
+    {
+      "time": "14:30",
+      "cur": "USD",
+      "event": "SAD, produktivnost i jedinični troškovi rada (3. kvartal, konačno)",
+      "impact": "srednji",
+      "note": "Produktivnost: prognoza 4,3%, prethodno 2,1%; troškovi rada: prognoza -1,1%, prethodno 1,9%"
+    },
+    {
+      "time": "19:00",
+      "cur": "USD",
+      "event": "SAD, aukcija desetogodišnjih obveznica",
+      "impact": "srednji",
+      "note": "Prethodni prinos 5,020%"
     }
   ],
-  "ahead": "Fed objavljuje odluku o kamatama u sredu 9. decembra u 20:00, uz konferenciju za medije u 20:30, a u četvrtak 10. decembra u 14:30 izlazi novembarska inflacija u SAD. ECB odlučuje 17. decembra.",
+  "ahead": "Fed objavljuje odluku o kamatama u sredu 9. decembra u 20:00 po beogradskom vremenu, a novembarska inflacija u SAD izlazi u četvrtak 10. decembra u 14:30. ECB odlučuje 17. decembra.",
   "calendarSource": {
-    "name": "The Library, Forex Day Open Briefing 7. decembar 2026",
-    "url": "https://thelibraryestate.com/forex-day-open-briefing-five-central-banks-decide-in-three-days-as-the-dollar-opens-above-a-sixth-weekly-gain-and-the-yen-sits-past-160-dec-7-2026/"
+    "name": "Finviz, ekonomski kalendar",
+    "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-07"
   },
   "sources": [
-    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/04/gold-rallies-to-3753-as-us-payrolls-shrink-by-6k-in-november"},
-    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-nears-3800-weak-jobs-fed-test"},
-    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/07/eurusd-slips-below-10825-as-haven-dollar-demand-outweighs"},
-    {"name": "The Library", "url": "https://thelibraryestate.com/forex-day-open-briefing-five-central-banks-decide-in-three-days-as-the-dollar-opens-above-a-sixth-weekly-gain-and-the-yen-sits-past-160-dec-7-2026/"},
-    {"name": "NordFX", "url": "https://nordfx.com/market-news/forex-cryptocurrency-forecast-december-07-11-2026"}
+    {"name": "FXEmpire", "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"},
+    {"name": "Investing.com", "url": "https://za.investing.com/news/commodities-news/gold-prices-mixed-as-investors-weigh-fed-outlook-ahead-of-policy-meeting-4615799"},
+    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/08/eurusd-trades-near-10875-as-markets-price-in-25-bps-fed"},
+    {"name": "InstaForex", "url": "https://www.instaforex.com/forex_analysis/466058"},
+    {"name": "Finviz", "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-07"}
   ]
 }
