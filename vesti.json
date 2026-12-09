@@ -1,35 +1,35 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "time": "07:30",
-  "headline": "Zlato se posle pada sa 3.822 dolara drži oko 3.775 dolara, dok je evro blizu 1,0875 uoči odluke Fed-a u sredu.",
-  "summary": "Zlato je u ponedeljak dotaklo 3.822,83 dolara, najviše od 18. novembra, pa izgubilo 1%, a jutros trguje oko 3.775 dolara uz blago jači dolar. EUR/USD se drži blizu 1,0875, dok tržište potpuno uračunava podizanje kamate Fed-a za 0,25 procentnih poena u sredu. Kina je u novembru dvadeset peti mesec zaredom povećala zlatne rezerve.",
+  "headline": "Zlato miruje oko 3.755 dolara, a evro se drži blizu 1,0862 uoči večerašnje odluke Fed-a o podizanju kamate.",
+  "summary": "Tržišta čekaju odluku Fed-a u 20:00 po beogradskom vremenu, uz oko 95% verovatnoće za podizanje kamate za 0,25 procentnih poena na raspon 4,00% do 4,25%. Spot zlato je u ranom azijskom trgovanju gotovo nepromenjeno na 3.755,69 dolara, dok EUR/USD stoji oko 1,0862. Fokus je na novim projekcijama Fed-a i konferenciji Kevina Warsha, a u četvrtak stiže inflacija u SAD.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato dotaklo 3.822 dolara, pa palo 1%",
-          "text": "Zlato je u ponedeljak stiglo do 3.822,83 dolara, najvišeg nivoa od 18. novembra, ali je do 14:14 po GMT palo 1% na 3.753,42 dolara. Time je prekinut niz od tri dana rasta.",
-          "source": "FXEmpire",
-          "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"
+          "title": "Zlato stoji oko 3.755 dolara pred Fed",
+          "text": "Spot zlato je u 02:20 po beogradskom vremenu bilo gotovo bez promene, na 3.755,69 dolara po unci, dok su američki fjučersi pali 0,5%, na 3.779,70 dolara. Prema CME FedWatch alatu, šansa za podizanje kamate od 0,25 procentnih poena je 95%, a za korak od 0,50 poena 5%. Srebro je izgubilo 1,1%, na 44,57 dolara.",
+          "source": "Business Recorder (Reuters)",
+          "url": "https://www.brecorder.com/news/40452763/gold-subdued-as-us-fed-rate-decision-looms"
         },
         {
-          "title": "Jutros oko 3.775 dolara, dolar blago jači",
-          "text": "Spot zlato je u 06:14 po beogradskom vremenu bilo 0,2% niže, na 3.774,75 dolara, dok su američki fjučersi dobili 0,4%, na 3.799,75 dolara. Dolarski indeks je porastao 0,1%, na 104,76. Investing.com navodi da je zlato na putu ka najslabijoj godišnjoj promeni od 2013.",
-          "source": "Investing.com",
-          "url": "https://za.investing.com/news/commodities-news/gold-prices-mixed-as-investors-weigh-fed-outlook-ahead-of-policy-meeting-4615799"
+          "title": "Zlatni ETF fondovi izgubili 1,6 milijardi u novembru",
+          "text": "Prema Svetskom savetu za zlato, globalni ETF fondovi pokriveni zlatom zabeležili su u novembru odliv od 1,6 milijardi dolara. Time je prekinut niz od četiri meseca uzastopnih priliva.",
+          "source": "Business Recorder (Reuters)",
+          "url": "https://www.brecorder.com/news/40452763/gold-subdued-as-us-fed-rate-decision-looms"
         },
         {
-          "title": "Kina kupuje zlato 25. mesec zaredom",
-          "text": "Narodna banka Kine je krajem novembra imala 78,94 miliona finih unci zlata, u odnosu na 78,3 miliona mesec ranije. Vrednost tih rezervi je ipak pala sa 306,41 na 288,4 milijarde dolara.",
-          "source": "FXEmpire",
-          "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"
+          "title": "Analitičari: mogući kratak skok ako Fed ispuni očekivanja",
+          "text": "Kyle Rodda ocenjuje da trgovci izbegavaju velike pozicije, jer je korak od 0,25 poena već uračunat, pa bi eventualni rast zlata posle odluke verovatno bio kratkog daha. Pažnja će biti na projekcijama, podeli glasova i saopštenju. Edward Meir iz Marexa je neutralan prema zlatu za decembar.",
+          "source": "Business Recorder (Reuters)",
+          "url": "https://www.brecorder.com/news/40452763/gold-subdued-as-us-fed-rate-decision-looms"
         },
         {
-          "title": "Fed u sredu, nivoi 3.683 i 3.821",
-          "text": "Tržište potpuno uračunava podizanje kamate Fed-a za 0,25 procentnih poena ove nedelje i daje oko 65% šanse za još jedno u januaru. FXEmpire vidi ključni nivo na 3.747 dolara, otpor na 3.821 i podršku na 3.683 dolara.",
-          "source": "FXEmpire",
-          "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"
+          "title": "Tehnička slika: podrška 3.715, otpor 3.965 dolara",
+          "text": "Zlato je u ranoj azijskoj sesiji izgubilo zamah i spustilo se ka 3.750 dolara posle tronedeljnog maksimuma. RSI je blizu 47, podrška je na 3.715 dolara, a otpori na 3.965 i 4.130 dolara. TD Securities vidi srednjoročni cilj blizu 5.000 dolara krajem 2027.",
+          "source": "FXStreet (preneo TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/gold-loses-momentum-to-near-3-750-ahead-of-fed-rate-decision-202612082319"
         }
       ]
     },
@@ -37,79 +37,65 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro blizu 1,0875 uoči Fed-a",
-          "text": "EUR/USD u utorak trguje oko 1,0875, sa otporom na 1,0880 i zatim u zoni 1,1000 do 1,1010, dok je podrška na 1,0815 do 1,0820. Par je i dalje daleko ispod stodnevnog proseka na 1,1315. Prema CME FedWatch, šansa za podizanje kamate Fed-a za 0,50 procentnih poena je samo 5,4%, dok je korak od 0,25 potpuno uračunat.",
-          "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/08/eurusd-trades-near-10875-as-markets-price-in-25-bps-fed"
+          "title": "Evro miruje oko 1,0862 pred odluku Fed-a",
+          "text": "EUR/USD je u azijskoj sesiji ravan, oko 1,0862. Tržište očekuje drugo ovogodišnje podizanje kamate Fed-a, na raspon 4,00% do 4,25%, sa odlukom u 20:00 po beogradskom vremenu.",
+          "source": "FXStreet (preneo TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/10790-key-support-level-for-eur-usd-with-feds-policy-in-focus-202612090507"
         },
         {
-          "title": "Nagel: ECB mora nastaviti zaoštravanje",
-          "text": "Predsednik Bundesbanke Joachim Nagel poručio je da ECB mora da nastavi sa podizanjem kamata do restriktivnog nivoa jer inflacija u evrozoni i dalje raste. InstaForex očekuje treće podizanje ECB-a u decembru i bar još jedno sledeće godine, i ocenjuje da tržište zanemaruje jastrebovski ton ECB-a.",
-          "source": "InstaForex",
-          "url": "https://www.instaforex.com/forex_analysis/466058"
+          "title": "BBH: fjučersi vide još dva podizanja 2027.",
+          "text": "Brown Brothers Harriman navodi da fjučersi na kamatu Fed-a uračunavaju dva podizanja od po 0,25 poena u 2027, dok septembarska medijana Fed-a nije predviđala nijedno. BBH očekuje da nove projekcije pokažu jedno podizanje sledeće godine. Podrška paru je na 1,0790, pa 1,0733 i 1,0700, a otpor na 1,0951 i 1,1025.",
+          "source": "FXStreet (preneo TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/10790-key-support-level-for-eur-usd-with-feds-policy-in-focus-202612090507"
         },
         {
-          "title": "Nemačke fabričke porudžbine pale 3,1%",
-          "text": "Fabričke porudžbine u Nemačkoj u oktobru su pale 3,1%, slabije od očekivanja. Inflacija u evrozoni je 3,7%, znatno iznad cilja ECB-a od 2%.",
-          "source": "FinScans",
-          "url": "https://finscans.com/news/2026/12/08/eurusd-trades-near-10875-as-markets-price-in-25-bps-fed"
+          "title": "Dolar blizu godišnjeg maksimuma, slabi podaci iz Nemačke",
+          "text": "Dolarski indeks je u utorak bio oko 104,85, blizu prošlonedeljnog maksimuma od 21 mesec na 105,31. Američki trgovinski deficit u oktobru porastao je na 120,3 milijarde dolara, a nemačka industrijska proizvodnja pala je 2,8% na mesečnom nivou, znatno više od očekivanih 0,2%.",
+          "source": "FXStreet (preneo TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/euro-struggles-for-traction-as-traders-brace-for-wednesdays-fed-decision-202612081505"
         },
         {
-          "title": "Očekivani raspon danas 1,0806 do 1,0922",
-          "text": "InstaForex za danas očekuje kretanje između 1,0806 i 1,0922, uz prosečnu petodnevnu volatilnost od 58 pipsa. Podrške su na 1,0864, 1,0803 i 1,0742, a otpori na 1,0925, 1,0986 i 1,1047, uz i dalje silazni trend.",
-          "source": "InstaForex",
-          "url": "https://www.instaforex.com/forex_analysis/466058"
+          "title": "Warsh i nove projekcije u centru pažnje",
+          "text": "Predsednik Fed-a Kevin Warsh izbegava da daje smernice unapred, pa će nove projekcije kamata privući više pažnje. BNY Mellon očekuje jastrebovski pomak, kao u septembru. Danas govori i više članova ECB-a, a u četvrtak izlazi nemačka inflacija.",
+          "source": "FXStreet (preneo TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/euro-struggles-for-traction-as-traders-brace-for-wednesdays-fed-decision-202612081505"
         }
       ]
     }
   ],
   "calendar": [
     {
-      "time": "12:00",
+      "time": "16:00",
       "cur": "USD",
-      "event": "SAD, NFIB indeks optimizma malih preduzeća (nov)",
+      "event": "SAD, prodaja postojećih kuća (nov)",
+      "impact": "srednji",
+      "note": "Prognoza 3,7 miliona, prethodno 3,8 miliona"
+    },
+    {
+      "time": "16:00",
+      "cur": "USD",
+      "event": "SAD, prodaja u veleprodaji (okt)",
       "impact": "nizak",
-      "note": "Prognoza 98,5, prethodno 97,8"
+      "note": "Prethodno 2,8% mesečno"
     },
     {
-      "time": "14:15",
+      "time": "20:00",
       "cur": "USD",
-      "event": "SAD, ADP nedeljna promena zaposlenosti",
-      "impact": "nizak",
-      "note": "Prethodno 21.000"
-    },
-    {
-      "time": "14:30",
-      "cur": "USD",
-      "event": "SAD, trgovinski bilans (okt)",
-      "impact": "srednji",
-      "note": "Prognoza -120 milijardi dolara, prethodno -105 milijardi"
-    },
-    {
-      "time": "14:30",
-      "cur": "USD",
-      "event": "SAD, produktivnost i jedinični troškovi rada (3. kvartal, konačno)",
-      "impact": "srednji",
-      "note": "Produktivnost: prognoza 4,3%, prethodno 2,1%; troškovi rada: prognoza -1,1%, prethodno 1,9%"
-    },
-    {
-      "time": "19:00",
-      "cur": "USD",
-      "event": "SAD, aukcija desetogodišnjih obveznica",
-      "impact": "srednji",
-      "note": "Prethodni prinos 5,020%"
+      "event": "SAD, odluka Fed-a o kamatnoj stopi (gornja granica)",
+      "impact": "visok",
+      "note": "Prognoza 4,25%, prethodno 4,00%; uz odluku i nove projekcije"
     }
   ],
-  "ahead": "Fed objavljuje odluku o kamatama u sredu 9. decembra u 20:00 po beogradskom vremenu, a novembarska inflacija u SAD izlazi u četvrtak 10. decembra u 14:30. ECB odlučuje 17. decembra.",
+  "ahead": "U četvrtak 10. decembra u 14:30 izlazi novembarska inflacija u SAD (prognoza 0,0% mesečno i 3,7% godišnje, prethodno 0,4% mesečno), a istog dana i nemačka inflacija. U petak govore članovi Fed-a Goolsbee, Cook i Waller.",
   "calendarSource": {
-    "name": "Finviz, ekonomski kalendar",
-    "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-07"
+    "name": "TD Economics, kalendar objava",
+    "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-04/upcoming.htm"
   },
   "sources": [
-    {"name": "FXEmpire", "url": "https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3747-as-china-buys-for-a-25th-month-1650549"},
-    {"name": "Investing.com", "url": "https://za.investing.com/news/commodities-news/gold-prices-mixed-as-investors-weigh-fed-outlook-ahead-of-policy-meeting-4615799"},
-    {"name": "FinScans", "url": "https://finscans.com/news/2026/12/08/eurusd-trades-near-10875-as-markets-price-in-25-bps-fed"},
-    {"name": "InstaForex", "url": "https://www.instaforex.com/forex_analysis/466058"},
-    {"name": "Finviz", "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-07"}
+    {"name": "Business Recorder (Reuters)", "url": "https://www.brecorder.com/news/40452763/gold-subdued-as-us-fed-rate-decision-looms"},
+    {"name": "FXStreet (preneo TMGM)", "url": "https://www.tmgm.com/en/analysis/market-news/article/gold-loses-momentum-to-near-3-750-ahead-of-fed-rate-decision-202612082319"},
+    {"name": "FXStreet (preneo TMGM)", "url": "https://www.tmgm.com/en/analysis/market-news/article/10790-key-support-level-for-eur-usd-with-feds-policy-in-focus-202612090507"},
+    {"name": "FXStreet (preneo TMGM)", "url": "https://www.tmgm.com/en/analysis/market-news/article/euro-struggles-for-traction-as-traders-brace-for-wednesdays-fed-decision-202612081505"},
+    {"name": "TD Economics", "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-04/upcoming.htm"}
   ]
 }
