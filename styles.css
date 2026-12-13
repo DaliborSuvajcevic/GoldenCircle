@@ -482,3 +482,17 @@ body.auth-open #view{max-width:none;padding:0}
   .rail-nav{gap:0}
   .rail-nav a{width:40px;height:40px}
 }
+/* Traka v2: zlatni oblik se računa iz visine ikonica, pa ih uvek obuhvata i ne dira krunu */
+@media (min-width:1024px){
+  .rail{--ia:48px;--ig:10px;--ch:110px;--min:76%}
+  .rail-nav{gap:var(--ig)}
+  .rail-nav a{width:var(--ia);height:var(--ia)}
+  .rail-shape{top:50%;bottom:auto;transform:translateY(-50%);height:max(var(--min),calc(7*var(--ia) + 6*var(--ig) + 2*var(--ch) + 12px))}
+  .rail-shape svg{height:var(--ch)}
+  .rail-nav{left:calc(46px - var(--ia)/2)}
+}
+@media (min-width:1024px) and (max-height:820px){ .rail{--ia:44px;--ig:4px;--ch:100px;--min:74%} }
+@media (min-width:1024px) and (max-height:640px){ .rail{--ia:40px;--ig:0px;--ch:76px;--min:72%} }
+@media (min-width:1024px) and (max-height:540px){ .rail{--ia:34px;--ig:0px;--ch:56px;--min:70%} .rail-nav svg{width:18px;height:18px} .rail-crown{top:14px} }
+@media (min-width:1024px) and (max-height:470px){ .rail{--ia:30px;--ch:44px} .rail-nav svg{width:16px;height:16px} .rail-crown{top:10px;width:36px;height:36px} .rail-crown img{width:32px;height:32px} }
+@media (min-width:1024px) and (max-height:430px){ .rail{--ia:28px;--ch:32px} .rail-crown{top:6px} }
