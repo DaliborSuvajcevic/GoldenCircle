@@ -846,6 +846,7 @@ const render = (keepScroll) => {
   document.documentElement.classList.toggle('desk', isDesk());
   view.innerHTML = !desk ? screens[current]() : current in EMBEDS ? screens[current]() : deskTop() + (DS[current] ? DS[current]() : `<div class="dcol dcols dc-${current}">${screens[current]()}</div>`);
   railSync();
+  view.classList.toggle('home', !desk && current === 'pocetna');
   document.body.classList.toggle('menu-open', current === 'meni' || current === 'prijava');
   document.body.classList.toggle('embed-open', current in EMBEDS);
   document.documentElement.classList.toggle('nobar', (current === 'meni' || current === 'prijava' || current in EMBEDS));

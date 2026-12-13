@@ -500,3 +500,12 @@ body.auth-open #view{max-width:none;padding:0}
 @media (min-width:1024px) and (max-height:540px){ .rail{--ia:34px;--ig:0px;--ch:56px;--min:70%} .rail-nav svg{width:18px;height:18px} .rail-crown{top:14px} }
 @media (min-width:1024px) and (max-height:470px){ .rail{--ia:30px;--ch:44px} .rail-nav svg{width:16px;height:16px} .rail-crown{top:10px;width:36px;height:36px} .rail-crown img{width:32px;height:32px} }
 @media (min-width:1024px) and (max-height:430px){ .rail{--ia:28px;--ch:32px} .rail-crown{top:6px} }
+
+/* Telefon, Početna: kraći skrol */
+@media (max-width:1023px){
+  #view.home{gap:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #view.home .card{padding-top:14px;padding-bottom:14px}
+  #view.home .duo .card{gap:4px}
+  #view.home .quote{font-size:18px}
+  #view.home .card.slim{padding:13px 16px}
+}
