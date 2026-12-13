@@ -1,15 +1,63 @@
 {
   "rewrites": [
-    { "source": "/Process", "destination": "https://daliborsuvajcevic.github.io/Process/" },
-    { "source": "/Process/:path*", "destination": "https://daliborsuvajcevic.github.io/Process/:path*" },
-    { "source": "/Golden-trading-journal", "destination": "https://daliborsuvajcevic.github.io/Golden-trading-journal/" },
-    { "source": "/Golden-trading-journal/:path*", "destination": "https://daliborsuvajcevic.github.io/Golden-trading-journal/:path*" },
-    { "source": "/snake", "destination": "https://daliborsuvajcevic.github.io/snake/" },
-    { "source": "/snake/:path*", "destination": "https://daliborsuvajcevic.github.io/snake/:path*" },
-    { "source": "/digital-card", "destination": "https://daliborsuvajcevic.github.io/digital-card/" },
-    { "source": "/digital-card/:path*", "destination": "https://daliborsuvajcevic.github.io/digital-card/:path*" }
+    {
+      "source": "/Process",
+      "destination": "https://daliborsuvajcevic.github.io/Process/index.html"
+    },
+    {
+      "source": "/Process/",
+      "destination": "https://daliborsuvajcevic.github.io/Process/index.html"
+    },
+    {
+      "source": "/Process/:path+",
+      "destination": "https://daliborsuvajcevic.github.io/Process/:path+"
+    },
+    {
+      "source": "/Golden-trading-journal",
+      "destination": "https://daliborsuvajcevic.github.io/Golden-trading-journal/index.html"
+    },
+    {
+      "source": "/Golden-trading-journal/",
+      "destination": "https://daliborsuvajcevic.github.io/Golden-trading-journal/index.html"
+    },
+    {
+      "source": "/Golden-trading-journal/:path+",
+      "destination": "https://daliborsuvajcevic.github.io/Golden-trading-journal/:path+"
+    },
+    {
+      "source": "/snake",
+      "destination": "https://daliborsuvajcevic.github.io/snake/index.html"
+    },
+    {
+      "source": "/snake/",
+      "destination": "https://daliborsuvajcevic.github.io/snake/index.html"
+    },
+    {
+      "source": "/snake/:path+",
+      "destination": "https://daliborsuvajcevic.github.io/snake/:path+"
+    },
+    {
+      "source": "/digital-card",
+      "destination": "https://daliborsuvajcevic.github.io/digital-card/index.html"
+    },
+    {
+      "source": "/digital-card/",
+      "destination": "https://daliborsuvajcevic.github.io/digital-card/index.html"
+    },
+    {
+      "source": "/digital-card/:path+",
+      "destination": "https://daliborsuvajcevic.github.io/digital-card/:path+"
+    }
   ],
   "headers": [
-    { "source": "/vesti.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/vesti.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }
