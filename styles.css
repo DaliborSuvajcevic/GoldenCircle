@@ -453,3 +453,15 @@ body.auth-open #view{max-width:none;padding:0}
   .dc-mindset section.list{gap:10px}
 }
 @media (min-width:1024px){ .dc-mindset h1{font-size:28px} .dc-mindset>*{margin-bottom:12px} .dc-mindset .card,.dc-mindset section.card{padding:12px 16px!important} }
+/* Fiksan kontejner: blokovi popunjavaju visinu prozora */
+@media (min-width:1024px){
+
+  body:not(.embed-open):not(.auth-open) #view>.dfill,
+  body:not(.embed-open):not(.auth-open) #view>:last-child:not(.dg3b):not(.dfill){flex:1 0 auto}
+  #view>.dg3.dfill{flex-grow:1.15}
+  #view>.dfill{align-items:stretch;grid-auto-rows:1fr}
+
+  .dg3b.dfill .dcolr>.offer-card{flex:1}
+  .dg3c{align-items:stretch}
+
+}

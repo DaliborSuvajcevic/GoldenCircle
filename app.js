@@ -633,7 +633,7 @@ const DS = {
         <a class="dq" href="#mindset"><span class="dsq">${dIco('mindset')}</span><span><b>Mindset</b><small>Principi i navike</small></span></a>
       </div></section>
     ${stepCard()}
-    <div class="dg3">
+    <div class="dg3 dfill">
       <section class="card" aria-label="Vesti dana"><div class="dht"><b>Vesti dana</b><a href="#vesti">Sve vesti</a></div>
         ${nw.length ? nw.map((x, i) => `<a class="dnw${i === 0 ? ' front' : ''}" href="#vesti"><span class="dsym">${esc(x.sym)}</span><b>${esc(x.title)}</b>${i === 0 ? `<small>${esc(x.source)} · ${esc(newsDate(news))}</small>` : ''}</a>`).join('') : `<p class="empty">${news === null ? 'Učitavam vesti…' : 'Vesti trenutno nisu dostupne.'}</p>`}
       </section>
@@ -646,7 +646,7 @@ const DS = {
         ${weekStrip()}${calItems()}
       </section>
     </div>
-    <div class="dg3b">
+    <div class="dg3b dfill">
       <section class="card" aria-label="Zadaci za danas"><div class="dht"><b>Zadaci za danas</b><a href="#disciplina">Disciplina</a></div>
         <div class="dtasks">${taskList(d)}</div>${addForm()}
       </section>
@@ -852,8 +852,23 @@ const render = (keepScroll) => {
   const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : ['mindset', 'vesti'].includes(current) ? 'pocetna' : current);
   document.querySelectorAll('.tabbar a').forEach(a => a.dataset.tab === act ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (current === 'trading') updateCalc();
+  fit();
   if (keepScroll) window.scrollTo(0, y);
 };
+// Računar: crni kontejner je fiksan, sadržaj se razvuče ili smanji da ga tačno popuni
+const fit = () => {
+  view.style.zoom = ''; view.style.height = '';
+  const de = document.documentElement, b = document.body;
+  if (!de.classList.contains('desk') || b.classList.contains('embed-open') || b.classList.contains('auth-open')) return;
+  for (let i = 0; i < 3; i++) {
+    const z = parseFloat(view.style.zoom) || 1, H = view.parentElement.clientHeight;
+    const need = view.scrollHeight * z;
+    if (need <= H + 1) break;
+    const nz = Math.max(0.55, z * H / need);
+    view.style.zoom = nz; view.style.height = (H / nz) + 'px';
+  }
+};
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 60); });
 const route = () => {
   const h = location.hash.slice(1);
   current = ['meni', 'masterclass', 'mindset', 'vesti'].includes(h) || h in EMBEDS || TABS.includes(h) ? h : 'pocetna';
