@@ -857,15 +857,16 @@ const render = (keepScroll) => {
 };
 // Računar: crni kontejner je fiksan, sadržaj se razvuče ili smanji da ga tačno popuni
 const fit = () => {
-  view.style.zoom = ''; view.style.height = '';
+  view.style.zoom = ''; view.style.height = ''; view.style.paddingLeft = '';
   const de = document.documentElement, b = document.body;
   if (!de.classList.contains('desk') || b.classList.contains('embed-open') || b.classList.contains('auth-open')) return;
+  const pl = parseFloat(getComputedStyle(view).paddingLeft) || 0;
   for (let i = 0; i < 3; i++) {
     const z = parseFloat(view.style.zoom) || 1, H = view.parentElement.clientHeight;
     const need = view.scrollHeight * z;
     if (need <= H + 1) break;
     const nz = Math.max(0.55, z * H / need);
-    view.style.zoom = nz; view.style.height = (H / nz) + 'px';
+    view.style.zoom = nz; view.style.height = (H / nz) + 'px'; view.style.paddingLeft = (pl / nz) + 'px'; // razmak od trake ostaje isti
   }
 };
 let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 60); });
