@@ -851,6 +851,7 @@ const render = (keepScroll) => {
   document.documentElement.classList.toggle('nobar', (current === 'meni' || current === 'prijava' || current in EMBEDS));
   const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : ['mindset', 'vesti'].includes(current) ? 'pocetna' : current);
   document.querySelectorAll('.tabbar a').forEach(a => a.dataset.tab === act ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  { const tb = document.querySelector('.tabbar'), ix = [...tb.querySelectorAll('a')].findIndex(a => a.dataset.tab === act); tb.classList.toggle('none', ix < 0); if (ix >= 0) tb.style.setProperty('--i', ix); }
   if (current === 'trading') updateCalc();
   fit();
   if (keepScroll) window.scrollTo(0, y);

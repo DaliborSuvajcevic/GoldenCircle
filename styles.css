@@ -132,15 +132,19 @@ label.q{display:flex;flex-direction:column;gap:6px;font:500 16px/1.3 'Playfair D
 .foot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 0 0;font-size:11px;color:var(--muted)}
 
 /* tabbar */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bar);border-top:1px solid var(--barLine);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--faint);text-decoration:none;min-height:48px;justify-content:center}
-.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
-.tabbar a[aria-current=page]{color:var(--goldText)}
+.tabbar{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;background:#0B0B0B;border:1px solid #242424;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden;--i:0}
+.tabbar a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:500;color:#77726A;text-decoration:none;min-height:66px;justify-content:center;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;transition:filter .25s}
+.tabbar a[aria-current=page]{color:#FFB132}
+.tabbar a[aria-current=page] svg{filter:drop-shadow(0 0 5px rgba(255,177,50,.85)) drop-shadow(0 0 12px rgba(255,177,50,.4))}
+/* reflektor: zlatna linija i snop svetla, klizi do aktivne stavke */
+.tb-spot{position:absolute;top:0;bottom:0;left:0;width:20%;transform:translateX(calc(var(--i) * 100%));transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .2s;pointer-events:none}
+.tb-spot:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:34px;height:3px;border-radius:0 0 3px 3px;background:#FFB132;box-shadow:0 0 12px #FFB132}
+.tb-spot:after{content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);width:58px;height:100%;background:linear-gradient(rgba(255,177,50,.26),rgba(255,177,50,0) 85%);clip-path:polygon(32% 0,68% 0,100% 100%,0 100%)}
+.tabbar.none .tb-spot{opacity:0}
 body.menu-open .tabbar,body.embed-open .tabbar{display:none}
-/* iOS: popuni prostor ispod trake da ne ostane prazan pojas */
-.tabbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:300px;background:var(--bar)}
 
-#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
