@@ -8,11 +8,12 @@ const $ = s => document.querySelector(s);
 const view = $('#view');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf = (n, d = 0) => Number(n).toLocaleString('sr-Latn-RS', {minimumFractionDigits: d, maximumFractionDigits: d});
+/* Alati sa iste adrese: na GitHub Pages su to stvarne putanje, na Vercelu ih vercel.json prosleđuje (ista adresa = isti podaci u pregledaču). */
 const LINKS = {
-  process: 'https://daliborsuvajcevic.github.io/Process/',
-  journal: 'https://daliborsuvajcevic.github.io/Golden-trading-journal/',
-  snake: 'https://daliborsuvajcevic.github.io/snake/',
-  card: 'https://daliborsuvajcevic.github.io/digital-card/',
+  process: '/Process/',
+  journal: '/Golden-trading-journal/',
+  snake: '/snake/',
+  card: '/digital-card/',
   instagram: 'https://www.instagram.com/onegoldenboyy/',
   discord: 'https://discord.gg/uK7sNY3RsX',
   starter: 'https://goldenboyy.gumroad.com/l/xvexk',
