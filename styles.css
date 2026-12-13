@@ -179,3 +179,5 @@ body.embed-open #view{max-width:none;padding:0;gap:0;height:100dvh;display:flex;
 .mini-val{font:500 22px/1.2 'Playfair Display',Georgia,serif}
 .card.slim{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
 .clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.eyebrow .ico{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:6px}
+.tabbar svg,.round svg{stroke-linecap:round;stroke-linejoin:round}

@@ -19,6 +19,9 @@ const LINKS = {
   masterclass: 'https://goldenboyy.gumroad.com/l/nwidl',
   clarity: 'https://goldenboyy.gumroad.com/l/wfoepq'
 };
+/* Golden Circle set ikonica: 24px mreža, linija 1.6, zaobljeni krajevi (icons/set/*.svg) */
+const ICONS = {"pocetna": "<path d=\"M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-4.5a2.5 2.5 0 0 0-5 0V20H5a1 1 0 0 1-1-1z\"/>", "disciplina": "<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M8.5 3.5v4M15.5 3.5v4M4 10h16M9.5 15l1.8 1.8 3.4-3.6\"/>", "trading": "<path d=\"M6.5 6v3M6.5 16v3M12 3v2M12 12v4M17.5 7.5v2.5M17.5 14v3.5\"/><rect x=\"5\" y=\"9\" width=\"3\" height=\"7\" rx=\".8\"/><rect x=\"10.5\" y=\"5\" width=\"3\" height=\"7\" rx=\".8\"/><rect x=\"16\" y=\"10\" width=\"3\" height=\"4\" rx=\".8\"/>", "biznis": "<rect x=\"3.5\" y=\"7.5\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17M12 11.5v2\"/>", "krug": "<circle cx=\"12.00\" cy=\"5.40\" r=\"2.2\"/><circle cx=\"18.66\" cy=\"10.24\" r=\"2.2\"/><circle cx=\"16.11\" cy=\"18.06\" r=\"2.2\"/><circle cx=\"7.89\" cy=\"18.06\" r=\"2.2\"/><circle cx=\"5.34\" cy=\"10.24\" r=\"2.2\"/><circle cx=\"12\" cy=\"12.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "vesti": "<path d=\"M17 18V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.5h-3\"/><path d=\"M7.5 9h6M7.5 12.5h6M7.5 16h3.5\"/>", "mindset": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M15 9l-1.8 4.2L9 15l1.8-4.2z\"/>", "masterclass": "<path d=\"M2.5 9.5 12 5l9.5 4.5L12 14z\"/><path d=\"M6.5 11.5V16c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.5M21.5 9.5v5\"/>", "kalkulator": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><rect x=\"8\" y=\"6\" width=\"8\" height=\"3.5\" rx=\".5\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>", "meni": "<path d=\"M4 7h16M4 12h16M4 17h10\"/>"};
+const ico = k => `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">${ICONS[k]}</svg>`;
 const CHEV = '<svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 const CHECK = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
 
@@ -131,7 +134,7 @@ const campaign = () => {
 const top = (title, extra = '') => `<header class="top">
   <a class="brand" href="#pocetna"><img src="crown.png" alt="The Golden Circle kruna">${title ? '' : 'THE GOLDEN CIRCLE'}</a>
   ${title ? `<span class="eyebrow">${title}</span>` : ''}
-  <div class="top-act">${extra}<a class="round" href="#meni" aria-label="Otvori meni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="top-act">${extra}<a class="round" href="#meni" aria-label="Otvori meni"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.meni}</svg></a></div>
 </header>`;
 
 /* ---------- alati (padajući meni u Trading zaglavlju) ----------
@@ -250,7 +253,7 @@ const newsCard = () => {
   if (!news) return '';
   const fresh = news.date === today();
   return `<a class="card offer-card slim" href="#vesti" aria-label="Vesti dana, XAU/USD i EUR/USD">
-      <span style="min-width:0"><span class="eyebrow">VESTI · ${fresh ? 'DANAS ' + esc(news.time) : esc(newsDate(news)).toUpperCase()}</span>
+      <span style="min-width:0"><span class="eyebrow">${ico('vesti')}VESTI · ${fresh ? 'DANAS ' + esc(news.time) : esc(newsDate(news)).toUpperCase()}</span>
       <span class="clamp2" style="margin-top:6px">${esc(news.headline)}</span></span>
       ${CHEV}
     </a>`;
@@ -275,12 +278,12 @@ const screens = {
 
     <div class="duo">
       <a class="card mini offer-card" href="#disciplina" aria-label="Zadaci za danas">
-        <span class="eyebrow">ZADACI</span>
+        <span class="eyebrow">${ico('disciplina')}ZADACI</span>
         <b class="mini-val">${d.tasks.length ? `${doneN(d)} / ${d.tasks.length}` : '0'}</b>
         <span class="muted" style="font-size:12px">${d.tasks.length ? `${p}% završeno` : 'Dodaj zadatke'}</span>
       </a>
       <a class="card mini offer-card" href="#trading" aria-label="Trading sesija">
-        <span class="eyebrow">SESIJA</span>
+        <span class="eyebrow">${ico('trading')}SESIJA</span>
         <b class="mini-val${s.active ? ' gold' : ''}">${sessName}</b>
         <span class="muted" style="font-size:12px">${sessSub}</span>
       </a>
@@ -289,12 +292,12 @@ const screens = {
     ${newsCard()}
 
     <a class="card inv offer-card" href="#mindset" aria-label="Misao dana, otvori Mindset">
-      <span class="eyebrow">MISAO DANA</span>
+      <span class="eyebrow">${ico('mindset')}MISAO DANA</span>
       <p class="quote">${THOUGHTS[dayOfYear() % THOUGHTS.length]}</p>
     </a>
 
     ${c ? `<a class="card hi offer-card slim" href="#masterclass" aria-label="Golden Masterclass, pogledaj ponudu">
-      <span><span class="eyebrow">MASTERCLASS · ${c.over ? 'POSLEDNJI DANI' : `DAN ${c.day} / ${CAMPAIGN.days}`}</span>
+      <span><span class="eyebrow">${ico('masterclass')}MASTERCLASS · ${c.over ? 'POSLEDNJI DANI' : `DAN ${c.day} / ${CAMPAIGN.days}`}</span>
       <span class="serif" style="font-size:19px;display:block;margin-top:4px">Golden Masterclass <span class="gold">od 150 €</span></span></span>
       ${CHEV}
     </a>` : ''}`;
@@ -381,7 +384,7 @@ const screens = {
 
   krug() {
     const pillars = ['MINDSET', 'DISCIPLINE', 'SKILLS', 'CREATION', 'FREEDOM'];
-    return `<header class="top"><span></span><a class="round" href="#meni" aria-label="Otvori meni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></header>
+    return `<header class="top"><span></span><a class="round" href="#meni" aria-label="Otvori meni"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.meni}</svg></a></header>
     <div class="hero"><img src="crown.png" alt="The Golden Circle kruna"><h1>Build the person.<br>Build the life.</h1></div>
     <section class="card" aria-label="Put">
       <span class="eyebrow">PUT</span>
