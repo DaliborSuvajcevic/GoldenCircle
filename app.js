@@ -28,7 +28,7 @@ const CHECK = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-
 
 /* ---------- storage ---------- */
 const read = (k, fb = null) => { try { const v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); } catch { return fb; } };
-const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('Čuvanje nije uspelo'); return false; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); if (window.GCSync) GCSync.mark(k); return true; } catch { toast('Čuvanje nije uspelo'); return false; } };
 const GC = 'gc:v1';
 const gc = Object.assign({theme: 'dark', beta: 0, calc: {}, name: ''}, read(GC, {}));
 const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 40);
@@ -562,6 +562,11 @@ const screens = {
         </div>
       </div>
     </section>
+    ${GCSync.user ? `<section style="display:flex;flex-direction:column;gap:10px" aria-label="Nalog">
+      <span class="eyebrow">NALOG</span>
+      <div class="card"><div class="row"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-weight:500">${esc(GCSync.user.email || '')}</b><small class="muted">Podaci se čuvaju u nalogu i vide se na svakom uređaju.</small></span></div>
+        <button class="btn ghost" data-a="logout">Odjavi se</button></div>
+    </section>` : ''}
     <section style="display:flex;flex-direction:column;gap:10px" aria-label="Pravno">
       <span class="eyebrow">PRAVNO</span>
       <div class="menu">
@@ -717,11 +722,95 @@ const railSync = () => {
   const av = $('#rail-av'); if (av) av.textContent = (String(gc.name || '').trim()[0] || '·').toLocaleUpperCase('sr-Latn');
 };
 
+/* ---------- nalog: prijava, registracija, nova lozinka ---------- */
+let authMode = 'login', authMsg = '', authEmail = '', authBusy = false;
+const AUTH_PTS = [['disciplina', 'Zadaci i večernji pregled'], ['trading', 'Kalkulator rizika i dnevnik trejdova'], ['vesti', 'Vesti za XAU/USD i EUR/USD svakog jutra']];
+const GO = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M15 7l5 5-5 5"/></svg>';
+const authField = (id, label, type, ac, extra = '') => `<label class="af" for="${id}"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${ac}" ${extra}></label>`;
+const authScreen = () => {
+  const err = authMsg ? `<p class="aerr" role="alert">${esc(authMsg)}</p>` : '';
+  const crown = '<span class="acrown"><img src="crown.png" alt=""></span>';
+  let card, backBtn;
+  if (authMode === 'signup') {
+    card = `<form class="acard" data-f="auth-signup" novalidate>
+      <div class="ahd"><h2>Novi nalog</h2>${crown}</div>
+      ${authField('a-name', 'Ime', 'text', 'given-name', 'maxlength="40" autocapitalize="words" required')}
+      ${authField('a-email', 'Email', 'email', 'email', `value="${esc(authEmail)}" required`)}
+      ${authField('a-pass', 'Lozinka (najmanje 8 znakova)', 'password', 'new-password', 'minlength="8" required')}
+      ${err}
+      <div class="abot"><span class="anote">Pravljenjem naloga prihvataš<br><a href="legal.html#uslovi">Uslove korišćenja</a></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Napravi${GO}</button></div>
+    </form>`;
+    backBtn = ['login', 'Već imaš nalog? Prijava', '←'];
+  } else if (authMode === 'reset') {
+    card = `<form class="acard" data-f="auth-reset" novalidate>
+      <div class="ahd"><h2>Nova lozinka</h2>${crown}</div>
+      <p class="atext">Upiši mail naloga. Poslaćemo ti link za novu lozinku.</p>
+      ${authField('a-email', 'Email', 'email', 'email', `value="${esc(authEmail)}" required`)}
+      ${err}
+      <div class="abot"><span></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Pošalji${GO}</button></div>
+    </form>`;
+    backBtn = ['login', 'Nazad na prijavu', '←'];
+  } else if (authMode === 'newpass') {
+    card = `<form class="acard" data-f="auth-newpass" novalidate>
+      <div class="ahd"><h2>Postavi lozinku</h2>${crown}</div>
+      ${authField('a-pass', 'Nova lozinka (najmanje 8 znakova)', 'password', 'new-password', 'minlength="8" required')}
+      ${err}
+      <div class="abot"><span></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Sačuvaj${GO}</button></div>
+    </form>`;
+    backBtn = null;
+  } else if (authMode === 'sent') {
+    card = `<div class="acard">
+      <div class="ahd"><h2>Proveri mail</h2>${crown}</div>
+      <p class="atext">Poslali smo link na <b>${esc(authEmail)}</b>. Otvori ga na ovom uređaju i nalog je spreman.</p>
+      <p class="atext muted2">Ako mail ne stigne za par minuta, pogledaj i folder Spam.</p>
+    </div>`;
+    backBtn = ['login', 'Nazad na prijavu', '←'];
+  } else {
+    card = `<form class="acard" data-f="auth-login" novalidate>
+      <div class="ahd"><h2>Prijava</h2>${crown}</div>
+      ${authField('a-email', 'Email', 'email', 'username', `value="${esc(authEmail)}" required`)}
+      ${authField('a-pass', 'Lozinka', 'password', 'current-password', 'required')}
+      <button type="button" class="aforgot" data-a="auth-mode" data-v="reset">Zaboravljena lozinka?</button>
+      ${err}
+      <div class="abot"><span class="anote">Nemaš nalog?<br><button type="button" class="alink" data-a="auth-mode" data-v="signup">Napravi ga</button></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Uđi${GO}</button></div>
+    </form>`;
+    backBtn = ['signup', 'Napravi nalog', '+'];
+  }
+  return `<div class="auth">
+    <div class="ahero">
+      <img class="alogo" src="crown.png" alt="The Golden Circle kruna">
+      <h1 class="atitle">Welcome to<br><i>The Golden Circle</i></h1>
+      <p class="asub">Disciplina, trading i tvoj proces na jednom mestu. Prijavi se i nastavi svoj proces, na telefonu ili računaru.</p>
+      <ul class="apts">${AUTH_PTS.map(([k, t]) => `<li><span>${dIco(k, 18)}</span>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="astack">${card}${backBtn ? `<button type="button" class="aback" data-a="auth-mode" data-v="${backBtn[0]}"><span class="adot"></span>${backBtn[1]}<span class="aplus" aria-hidden="true">${backBtn[2]}</span></button>` : ''}</div>
+    <p class="afoot">SET THE STANDARD. LIVE BY THE CODE.</p>
+  </div>`;
+};
+const authSet = (mode, m = '') => { authMode = mode; authMsg = m; authBusy = false; render(); setTimeout(() => view.querySelector('.acard input')?.focus(), 30); };
+const afterLogin = async () => {
+  await GCSync.syncAll();
+  Object.assign(gc, read(GC, {}));
+  if (!gc.calc) gc.calc = {};
+  applyTheme();
+  authMode = 'login'; authMsg = '';
+  location.hash = location.hash && !/access_token|error/.test(location.hash) ? location.hash : '#pocetna';
+  route();
+};
+
 /* ---------- ruter ---------- */
 const TABS = ['pocetna', 'disciplina', 'trading', 'biznis', 'krug'];
 let current = 'pocetna', lastTab = 'pocetna', wanted = '';
 const render = (keepScroll) => {
   const y = window.scrollY;
+  if (current === 'auth') {
+    document.documentElement.classList.toggle('desk', isDesk());
+    document.body.classList.add('auth-open'); document.body.classList.remove('menu-open', 'embed-open');
+    document.documentElement.classList.add('nobar');
+    view.innerHTML = authScreen();
+    return;
+  }
+  document.body.classList.remove('auth-open');
   const desk = isDesk() && current !== 'prijava';
   document.documentElement.classList.toggle('desk', isDesk());
   view.innerHTML = !desk ? screens[current]() : current in EMBEDS ? screens[current]() : deskTop() + (DS[current] ? DS[current]() : `<div class="dcol">${screens[current]()}</div>`);
@@ -737,6 +826,7 @@ const render = (keepScroll) => {
 const route = () => {
   const h = location.hash.slice(1);
   current = ['meni', 'masterclass', 'mindset', 'vesti'].includes(h) || h in EMBEDS || TABS.includes(h) ? h : 'pocetna';
+  if (GCSync.ready && !GCSync.user) { current = 'auth'; render(); window.scrollTo(0, 0); return; }
   if (!gc.name) { if (current !== 'pocetna') wanted = current; current = 'prijava'; }
   if (TABS.includes(current)) lastTab = current;
   if (toolsOpen) setTools(false);
@@ -785,6 +875,12 @@ view.addEventListener('click', e => {
     const i = +b.dataset.i;
     mutateToday(d => { const t = d.tasks[i]; if (t) t.status = t.status === 'done' ? 'todo' : 'done'; });
     render(true);
+  } else if (a === 'auth-mode') {
+    const em = view.querySelector('#a-email'); if (em) authEmail = em.value.trim();
+    authSet(b.dataset.v);
+  } else if (a === 'logout') {
+    if (!confirm('Odjavi se sa ovog uređaja? Tvoji podaci ostaju sačuvani u nalogu.')) return;
+    GCSync.signOut().then(() => { for (const k of Object.keys(gc)) delete gc[k]; Object.assign(gc, {theme: 'dark', calc: {}, name: ''}); applyTheme(); authSet('login'); });
   } else if (a === 'focus-add') {
     $('#nt')?.focus();
   } else if (a === 'theme') {
@@ -793,6 +889,25 @@ view.addEventListener('click', e => {
 });
 view.addEventListener('submit', e => {
   const f = e.target.dataset.f;
+  if (f && f.startsWith('auth-')) {
+    e.preventDefault();
+    if (authBusy) return;
+    const v = id => (view.querySelector(id)?.value || '');
+    const email = v('#a-email').trim(), pass = v('#a-pass'), name = cleanName(v('#a-name'));
+    if (email) authEmail = email;
+    const fail = m => { authBusy = false; authMsg = m; render(); };
+    if (f !== 'auth-newpass' && !/^\S+@\S+\.\S+$/.test(email)) return fail('Upiši ispravan mail.');
+    if ((f === 'auth-signup' || f === 'auth-newpass') && pass.length < 8) return fail('Lozinka mora imati najmanje 8 znakova.');
+    if (f === 'auth-login' && !pass) return fail('Upiši lozinku.');
+    if (f === 'auth-signup' && !name) return fail('Upiši ime.');
+    authBusy = true; authMsg = ''; render();
+    const job = f === 'auth-login' ? GCSync.signIn(email, pass).then(afterLogin)
+      : f === 'auth-signup' ? GCSync.signUp(email, pass, name).then(d => d && d.session ? afterLogin() : authSet('sent'))
+      : f === 'auth-reset' ? GCSync.reset(email).then(() => authSet('sent'))
+      : GCSync.newPassword(pass).then(() => { toast('Lozinka je promenjena'); return afterLogin(); });
+    job.catch(err => fail(err.message || 'Nešto nije u redu. Pokušaj ponovo.'));
+    return;
+  }
   if (f === 'login' || f === 'rename') {
     e.preventDefault();
     const n = cleanName($(f === 'login' ? '#name' : '#rn').value);
@@ -832,6 +947,22 @@ window.addEventListener('hashchange', route);
 DESK.addEventListener('change', () => { if (toolsOpen) setTools(false); render(true); });
 
 applyTheme();
-route();
-loadNews();
+GCSync.onChange(() => { Object.assign(gc, read(GC, {})); if (!gc.calc) gc.calc = {}; applyTheme(); if (idle() && current !== 'auth') render(true); });
+GCSync.onAuth(ev => {
+  if (ev === 'PASSWORD_RECOVERY') { authSet('newpass'); current = 'auth'; render(); }
+});
+view.innerHTML = '<div class="aload"><img src="crown.png" alt=""></div>';
+GCSync.init().then(({user}) => {
+  const h = location.hash;
+  if (/error_description|error=/.test(h)) {
+    const p = new URLSearchParams(h.slice(1));
+    history.replaceState(null, '', location.pathname);
+    authMsg = /expired/i.test(p.get('error_code') || p.get('error_description') || '') ? 'Link je istekao. Pošalji novi.' : 'Link nije ispravan. Pokušaj ponovo.';
+  }
+  if (user && authMode === 'newpass') { current = 'auth'; render(); loadNews(); return; }
+  if (/type=recovery/.test(h) && user) { history.replaceState(null, '', location.pathname); current = 'auth'; authMode = 'newpass'; render(); loadNews(); return; }
+  if (/access_token/.test(h)) history.replaceState(null, '', location.pathname + '#pocetna');
+  if (user) return afterLogin().then(loadNews);
+  route(); loadNews();
+}).catch(() => { route(); loadNews(); });
 }
