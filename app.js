@@ -1014,3 +1014,7 @@ GCSync.init().then(({user}) => {
   route(); loadNews();
 }).catch(() => { route(); loadNews(); });
 }
+
+// Telefon: bez zumiranja (štipanje i dupli tap), aplikacija se ponaša kao prava aplikacija
+['gesturestart', 'gesturechange'].forEach(e => document.addEventListener(e, ev => ev.preventDefault(), {passive: false}));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
