@@ -465,3 +465,20 @@ body.auth-open #view{max-width:none;padding:0}
   .dg3c{align-items:stretch}
 
 }
+/* Navigaciona traka: prati visinu kontejnera, krive ostaju iste, ikonice su uvek na sredini */
+@media (min-width:1024px){
+  .rail-shape{position:absolute;left:0;top:11%;bottom:11%;height:auto;width:92px;display:flex;flex-direction:column}
+  .rail-shape svg{display:block;width:92px;height:126px;flex:none;fill:var(--gold)}
+  .rail-shape i{flex:1;background:var(--gold);margin:-1px 0}
+  .rail-nav{top:50%;transform:translateY(-50%);gap:10px}
+}
+@media (min-width:1024px) and (max-height:820px){
+  .rail-shape{top:8%;bottom:8%}
+  .rail-nav{top:50%;gap:4px}
+  .rail-nav a{width:44px;height:44px}
+}
+@media (min-width:1024px) and (max-height:640px){
+  .rail-shape svg{height:90px}
+  .rail-nav{gap:0}
+  .rail-nav a{width:40px;height:40px}
+}
