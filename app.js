@@ -589,7 +589,8 @@ const deskTop = () => {
   const light = gc.theme === 'light';
   return `<header class="dtop"><nav class="dtabs" aria-label="Brzi meni">${[['pocetna', 'Početna'], ['disciplina', 'Disciplina'], ['trading', 'Trading'], ['vesti', 'Vesti']].map(([k, n]) => `<a href="#${k}"${k === act ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
     <span class="dsp"></span><span class="date">${dateLong()}</span>
-    <div class="dseg" role="group" aria-label="Tema"><button type="button" data-a="theme" data-v="light" aria-pressed="${light}">Svetla</button><button type="button" data-a="theme" data-v="dark" aria-pressed="${!light}">Tamna</button></div></header>`;
+    <div class="dseg" role="group" aria-label="Tema"><button type="button" data-a="theme" data-v="light" aria-pressed="${light}">Svetla</button><button type="button" data-a="theme" data-v="dark" aria-pressed="${!light}">Tamna</button></div>
+    <a class="dmenu${current === 'meni' ? ' on' : ''}" href="#meni" aria-label="Meni i podešavanja" title="Meni i podešavanja"><span class="dav">${esc((String(gc.name || '').trim()[0] || '·').toLocaleUpperCase('sr-Latn'))}</span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.meni}</svg></a></header>`;
 };
 const dIco = (k, s = 22) => `<svg class="dico" aria-hidden="true" viewBox="0 0 24 24" width="${s}" height="${s}">${ICONS[k]}</svg>`;
 const ring = (p, label, sub, cls = '') => {
@@ -637,7 +638,8 @@ const DS = {
         ${nw.length ? nw.map((x, i) => `<a class="dnw${i === 0 ? ' front' : ''}" href="#vesti"><span class="dsym">${esc(x.sym)}</span><b>${esc(x.title)}</b>${i === 0 ? `<small>${esc(x.source)} · ${esc(newsDate(news))}</small>` : ''}</a>`).join('') : `<p class="empty">${news === null ? 'Učitavam vesti…' : 'Vesti trenutno nisu dostupne.'}</p>`}
       </section>
       <section class="card" aria-label="Poslednji trejdovi"><div class="dht"><b>Poslednji trejdovi</b><a href="#dnevnik">Dnevnik</a></div>
-        ${j ? tradeRows(j) : '<p class="empty">Dnevnik još nema podataka na ovom uređaju.</p>'}
+        ${j && j.last.length ? `<div class="dmini"><span><small>Danas</small><b>${j.todayCount} / ${j.maxTrades}</b></span><span><small>Rizik</small><b>${nf(j.todayRisk, 1)}%</b></span><span><small>P/L</small><b class="${j.todayPnl >= 0 ? 'gold' : ''}">${j.todayPnl >= 0 ? '+' : '−'}${nf(Math.abs(j.todayPnl), 0)} $</b></span></div>${tradeRows(j)}`
+          : `<div class="dempty"><span class="dsq">${dIco('trading', 22)}</span><b>Još nema trejdova</b><small>Upiši prvi trejd i ovde ćeš videti rezultat dana.</small></div>`}
         <a class="dadd" href="#dnevnik"><span class="dsq solid sm">+</span>Dodaj trejd</a>
       </section>
       <section class="card" aria-label="Kalendar"><div class="dht"><b>${['Januar','Februar','Mart','April','Maj','Jun','Jul','Avgust','Septembar','Oktobar','Novembar','Decembar'][new Date().getMonth()]} ${new Date().getFullYear()}</b><a href="#vesti">Kalendar</a></div>
@@ -661,7 +663,7 @@ const DS = {
     const bal = gc.calc.balance ?? (j && j.balance > 0 ? Math.round(j.balance * 100) / 100 : '');
     const risk = gc.calc.risk ?? 1, sl = gc.calc.sl ?? 200;
     return `<div class="dhead"><h1 class="dh1">Trading</h1><span class="muted" style="font-size:13px">Edukativni alati, nije finansijski savet.</span></div>
-    <div class="dg2">
+    <div class="dg3c">
       <div class="dstack">
         <section class="card" aria-label="Sesije"><div class="dht"><b>Sesije · beogradsko vreme</b><span class="muted">${s.noTrade || ''}</span></div>
           <div class="sessions">${s.list.map(x => `<div class="sess ${x.on ? 'on' : ''}"><span>${x.name}</span><b>${x.range}</b><small>${x.state}</small></div>`).join('')}</div></section>
@@ -672,8 +674,7 @@ const DS = {
             <label>SL (pipa)<input class="field" id="c-sl" inputmode="decimal" value="${esc(sl)}"></label>
           </div><div id="c-out"></div>
           ${j && j.balance > 0 && gc.calc.balance == null ? '<span class="muted" style="font-size:12px">Balans je preuzet iz dnevnika.</span>' : ''}</section>
-        <section class="card" aria-label="Alati"><div class="dht"><b>Alati</b><span class="muted">Partner: preporuka preko partnerskog linka</span></div>
-          ${TOOLS.map(t => `<div class="tool"><span class="t"><b>${esc(t.name)}${t.partner ? '<span class="ptag">partner</span>' : ''}</b><small>${esc(t.desc)}</small></span><span class="tl">${t.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.name)} ${esc(l)}">${t.links.length > 1 ? esc(l) : ''}${EXT}</a>`).join('')}</span></div>`).join('')}</section>
+
       </div>
       <div class="dstack">
         <section class="card" aria-label="Dnevnik"><div class="dht"><b>Dnevnik · danas</b><a href="#dnevnik">Ceo dnevnik</a></div>
@@ -683,7 +684,12 @@ const DS = {
             <div class="dstat"><span class="eyebrow">P/L</span><b class="${j.todayPnl >= 0 ? 'gold' : ''}">${j.todayPnl >= 0 ? '+' : '−'}${nf(Math.abs(j.todayPnl), 2)} $</b></div></div>
             ${tradeRows(j)}` : '<p class="empty">Dnevnik još nema podataka na ovom uređaju.</p>'}
           <div class="dbtns"><a class="btn" href="#dnevnik">+ Novi unos</a><a class="btn ghost" href="#dnevnik">Ceo dnevnik</a></div></section>
+
+      </div>
+      <div class="dstack">
         <section class="card" aria-label="Kalendar"><div class="dht"><b>Kalendar · danas</b><a href="#vesti">Vesti dana</a></div>${calItems()}</section>
+        <section class="card" aria-label="Alati"><div class="dht"><b>Alati</b><span class="muted">Partner: preporuka preko partnerskog linka</span></div>
+          ${TOOLS.map(t => `<div class="tool"><span class="t"><b>${esc(t.name)}${t.partner ? '<span class="ptag">partner</span>' : ''}</b><small>${esc(t.desc)}</small></span><span class="tl">${t.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.name)} ${esc(l)}">${t.links.length > 1 ? esc(l) : ''}${EXT}</a>`).join('')}</span></div>`).join('')}</section>
       </div>
     </div>`;
   },
@@ -692,8 +698,7 @@ const DS = {
     const days = []; for (let i = 6; i >= 0; i--) { const kk = addDays(k, -i), dd = pDay(kk); days.push({n: ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'][new Date(kk + 'T12:00').getDay()], v: dd && dd.tasks.length ? Math.round(pct(dd)) : null}); }
     const min = pSettings().minDay;
     return `<div class="dhead"><h1 class="dh1">Disciplina</h1><a class="btn ghost" href="#process">Otvori ceo Process</a></div>
-    ${stepCard()}
-    <div class="dg2 wide">
+    <div class="dg3c">
       <div class="dstack">
         <div class="stats">
           <div class="card dstat"><span class="eyebrow">DANAS</span><b>${doneN(d)} / ${d.tasks.length}</b></div>
@@ -701,8 +706,12 @@ const DS = {
           <div class="card dstat"><span class="eyebrow">NEDELJA</span><b>${w == null ? '–' : w + '%'}</b></div></div>
         <section class="card" aria-label="Zadaci za danas"><div class="dht"><b>Zadaci za danas</b><span class="muted">Dodir označava urađeno</span></div>
           <div class="dtasks">${taskList(d)}</div>${addForm()}</section>
+      </div>
+      <div class="dstack">
         <section class="card" aria-label="Poslednjih 7 dana"><div class="dht"><b>Poslednjih 7 dana</b><span class="muted">% urađenih zadataka, zlatno od ${min}%</span></div>
           <div class="dbars">${days.map(x => `<div><span class="dv">${x.v == null ? '' : x.v + '%'}</span><i class="${x.v != null && x.v >= min ? 'g' : ''}" style="height:${x.v == null ? 4 : Math.max(4, x.v)}%"></i><small>${x.n}</small></div>`).join('')}</div></section>
+        ${stepCard()}
+        <a class="card dlink" href="#mindset"><span class="eyebrow">MISAO DANA</span><p class="quote">${THOUGHTS[dayOfYear() % THOUGHTS.length]}</p></a>
       </div>
       <section class="card" aria-label="Večernji pregled">
         ${d.reviewDone ? `<div class="dht"><b>Dan završen</b><button class="link" data-a="review-edit" style="border:0;background:none;cursor:pointer">Izmeni</button></div>
@@ -715,6 +724,28 @@ const DS = {
       </section>
     </div>`;
   }
+};
+DS.krug = () => {
+  const pillars = [['MINDSET', 'Kako misliš'], ['DISCIPLINE', 'Šta radiš svaki dan'], ['SKILLS', 'Šta znaš da uradiš'], ['CREATION', 'Šta stvaraš'], ['FREEDOM', 'Kuda te to vodi']];
+  const tile = (href, ext, ico, t, d) => `<a class="dtile" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="dsq">${ico}</span><span class="dtt"><b>${t}</b><small>${d}</small></span>${CHEV}</a>`;
+  return `<div class="dkrug">
+    <section class="card dkhero"><img src="crown.png" alt="The Golden Circle kruna"><h1 class="dh1">Build the person.<br><i>Build the life.</i></h1><p class="sub dsub">Pet koraka The Golden Circle. Svaki gradi sledeći.</p>
+      <div class="dpath">${pillars.map(([p, d], i) => `<div><i>${i + 1}</i><span><b>${p}</b><small>${d}</small></span></div>`).join('')}</div></section>
+    <section class="dtiles" aria-label="Ekosistem">
+      ${tile('#snake', false, dIco('krug', 22), 'Snake', 'Igra The Golden Circle')}
+      ${tile(LINKS.discord, true, dIco('mindset', 22), 'Discord', 'Zajednica The Golden Circle')}
+      ${tile(LINKS.instagram, true, dIco('vesti', 22), 'Instagram', '@onegoldenboyy')}
+      ${tile('#kartica', false, dIco('biznis', 22), 'Kontakt', 'Digitalna kartica')}
+    </section></div>`;
+};
+DS.biznis = () => {
+  const c = campaign();
+  const P = [
+    ['#masterclass', false, 'masterclass', 'Golden Masterclass', 'Forex edukacija i mentorstvo. Prvih 10: 150 €, do 30.12.: 250 €.', 'od 150 €', 'Pogledaj ponudu', true],
+    [LINKS.clarity, true, 'mindset', 'Golden Clarity', 'PDF sa AI promptovima za kreatore: jasnoća brenda, sadržaj i zarada.', '19,99 €', 'Kupi', false],
+    [LINKS.starter, true, 'vesti', 'Golden Starter Kit', 'Forex vodič za početnike.', 'Besplatno', 'Preuzmi', false]];
+  return `<div class="dhead"><div><h1 class="dh1">Biznis</h1><p class="sub">Proizvodi The Golden Circle.</p></div>${c ? `<span class="dpill">${dIco('masterclass', 16)} Kampanja · dan ${c.day} / ${CAMPAIGN.days}</span>` : ''}</div>
+  <div class="dprods">${P.map(([h, ext, ic, n, d, pr, cta, hi]) => `<a class="dprod${hi ? ' hi' : ''}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="dsq${hi ? ' dark' : ''}">${dIco(ic, 26)}</span><b>${n}</b><small>${d}</small><span class="dprice">${pr}</span><span class="dbtn2">${cta}</span></a>`).join('')}</div>`;
 };
 const railSync = () => {
   const act = deskAct();
@@ -813,7 +844,7 @@ const render = (keepScroll) => {
   document.body.classList.remove('auth-open');
   const desk = isDesk() && current !== 'prijava';
   document.documentElement.classList.toggle('desk', isDesk());
-  view.innerHTML = !desk ? screens[current]() : current in EMBEDS ? screens[current]() : deskTop() + (DS[current] ? DS[current]() : `<div class="dcol">${screens[current]()}</div>`);
+  view.innerHTML = !desk ? screens[current]() : current in EMBEDS ? screens[current]() : deskTop() + (DS[current] ? DS[current]() : `<div class="dcol dcols dc-${current}">${screens[current]()}</div>`);
   railSync();
   document.body.classList.toggle('menu-open', current === 'meni' || current === 'prijava');
   document.body.classList.toggle('embed-open', current in EMBEDS);

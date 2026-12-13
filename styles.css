@@ -355,3 +355,101 @@ body.auth-open #view{max-width:none;padding:0}
   .aback{width:calc(100% - 20px)}
 }
 @media (min-width:1024px){ .atitle i{white-space:nowrap} .ahero{width:auto;max-width:560px} }
+/* ---------- računar v2: bez spoljnog skrola, meni gore desno, blokovi u kolonama ---------- */
+@media (min-width:1024px){
+  html.desk,html.desk body{height:100%;overflow:hidden}
+  .shell{height:calc(100vh - 32px);min-height:0}
+  #view{height:100%;overflow-y:auto;scrollbar-width:none}
+  #view::-webkit-scrollbar{display:none}
+  .rail-av{display:none}
+  .dmenu{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 4px;border-radius:20px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+  .dmenu.on,.dmenu:hover{border-color:var(--gold)}
+  .dmenu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  .dav{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:500 14px 'Playfair Display',Georgia,serif;color:var(--goldText)}
+  .dnw.front{margin:0}
+  .dg3,.dg3b{align-items:stretch}
+  .dg3>.card,.dg3b>.card{height:100%}
+  .dadd{margin-top:auto}
+  .dempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px 0}
+  .dempty b{font-size:14px;font-weight:600;margin-top:4px}
+  .dempty small{font-size:12px;color:var(--faint);max-width:240px}
+  .dmini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .dmini span{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
+  .dmini small{font-size:10.5px;color:var(--faint)}
+  .dmini b{font:400 18px 'Playfair Display',Georgia,serif}
+  .dg3c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+  .dg3c .q textarea{min-height:52px}
+  .dg3c .card .q{gap:6px}
+  .dlink{text-decoration:none;color:inherit}
+  .dlink:hover{border-color:var(--gold)}
+  /* Krug */
+  .dkrug{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;min-height:calc(100% - 70px);align-items:stretch}
+  .dkhero{justify-content:center;gap:16px!important;padding:36px 40px!important}
+  .dkhero>img{width:64px}
+  .dpath{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+  .dpath>div{border:1px solid var(--line);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+  .dpath i{font-style:normal;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--goldText);font-weight:600;font-size:13px}
+  .dpath b{display:block;font-size:11px;letter-spacing:.14em;font-weight:600}
+  .dpath small{display:block;font-size:12px;color:var(--faint);margin-top:4px}
+  .dtiles{display:grid;grid-template-rows:repeat(4,1fr);gap:14px}
+  .dtile{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px 22px;text-decoration:none;color:inherit}
+  .dtile:hover{border-color:var(--gold)}
+  .dtt{flex:1;display:flex;flex-direction:column;gap:3px}
+  .dtt b{font:500 20px 'Playfair Display',Georgia,serif}
+  .dtt small{font-size:12.5px;color:var(--faint)}
+  /* Biznis */
+  .dpill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;color:var(--muted)}
+  .dprods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .dprod{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-height:330px}
+  .dprod:hover{border-color:var(--gold)}
+  .dprod.hi{background:var(--gold);color:#111111;border-color:var(--gold)}
+  .dprod b{font:500 24px 'Playfair Display',Georgia,serif;margin-top:10px}
+  .dprod small{font-size:13px;line-height:1.5;color:var(--muted)}
+  .dprod.hi small{color:#3b2f17}
+  .dprice{margin-top:auto;font:400 28px 'Playfair Display',Georgia,serif}
+  .dbtn2{align-self:flex-start;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;border:1px solid var(--gold);color:var(--goldText)}
+  .dprod.hi .dbtn2{background:#111111;color:#F7F3EA;border-color:#111111}
+  /* ostali ekrani: blokovi u kolonama preko cele širine */
+  .dcols{max-width:none;display:block;columns:3 300px;column-gap:18px}
+  .dcols>*{break-inside:avoid;margin:0 0 18px}
+  .dcols>header.top{display:none}
+  .dcols>div:first-of-type,.dcols>.hero,.dcols>h1,.dcols>p.pill{column-span:all}
+  .dc-meni{columns:3 280px}
+  .dc-meni>header.top,.dc-meni>h1{column-span:all}
+  .dc-masterclass,.dc-mindset{columns:2 360px}
+}
+@media (min-width:1024px){
+  .dg3c .q textarea{min-height:44px}
+  .dc-mindset{columns:3 300px}
+  .dc-vesti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;columns:auto}
+  .dc-vesti>*{margin:0}
+  .dc-vesti>div:first-of-type,.dc-vesti>p.pill{grid-column:1/-1}
+  .dc-vesti>section:nth-of-type(1){grid-column:1}
+  .dc-vesti>section:nth-of-type(2){grid-column:2;grid-row:span 3}
+  .dc-vesti>section:nth-of-type(3){grid-column:3;grid-row:span 3}
+  .dc-vesti>section:nth-of-type(4),.dc-vesti>p:last-child{grid-column:1}
+  .dc-vesti article p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .dc-vesti section.list{gap:12px}
+}
+@media (min-width:1024px){
+  .dg3c textarea.field{min-height:40px;height:42px}
+  .dg3c .card.inv,.dg3c section.card{gap:10px}
+  .dc-vesti article p{-webkit-line-clamp:2}
+  .dc-vesti article{padding:14px 16px!important;gap:6px!important}
+  .dc-vesti section.card.inv p:not(.serif){display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .dc-mindset .card,.dc-mindset section.card{padding:14px 18px!important;gap:10px!important}
+  .dc-mindset>*{margin-bottom:14px}
+}
+@media (min-width:1024px){
+  .dc-vesti section.card.inv p:not(.serif){-webkit-line-clamp:4}
+  .dc-vesti section.card.inv .serif{font-size:18px!important}
+  .dc-mindset .quote,.dc-mindset .serif{font-size:17px!important}
+  .dc-mindset h1{font-size:30px}
+  .dc-mindset p,.dc-mindset li{font-size:13px}
+}
+@media (min-width:1024px){
+  #view{padding:18px 32px 20px 140px;gap:16px}
+  .dc-vesti article b.serif{font-size:17px!important}
+  .dc-mindset section.list{gap:10px}
+}
+@media (min-width:1024px){ .dc-mindset h1{font-size:28px} .dc-mindset>*{margin-bottom:12px} .dc-mindset .card,.dc-mindset section.card{padding:12px 16px!important} }
