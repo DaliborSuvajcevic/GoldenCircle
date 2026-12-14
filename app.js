@@ -12,7 +12,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const nf = (n, d = 0) => Number(n).toLocaleString('sr-Latn-RS', {minimumFractionDigits: d, maximumFractionDigits: d});
 /* Alati sa iste adrese: na GitHub Pages su to stvarne putanje, na Vercelu ih vercel.json prosleđuje (ista adresa = isti podaci u pregledaču). */
 const LINKS = {
-  process: '/Process/',
   journal: '/Golden-trading-journal/',
   snake: '/snake/',
   card: '/digital-card/',
@@ -36,12 +35,12 @@ const gc = Object.assign({theme: 'dark', beta: 0, calc: {}, name: ''}, read(GC, 
 const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 const saveGc = () => write(GC, gc);
 
-/* ---------- datumi (lokalno vreme uređaja, isto kao Process) ---------- */
+/* ---------- datumi (lokalno vreme uređaja) ---------- */
 const dkey = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const addDays = (k, n) => { const d = new Date(k + 'T12:00'); d.setDate(d.getDate() + n); return dkey(d); };
 const today = () => dkey(new Date());
 
-/* ---------- PROCESS (isti model kao DaliborSuvajcevic/Process) ---------- */
+/* ---------- DISCIPLINA (zadaci, pregled i ocena dana; podaci pod ključem process:) ---------- */
 const P = 'process:';
 const DEF_SET = {minDay: 70, template: [{name:'Trading analiza',cat:'Trading'},{name:'Journal',cat:'Trading'},{name:'Backtesting',cat:'Trading'},{name:'Trening',cat:'Zdravlje'},{name:'Rad na projektu',cat:'Rad'},{name:'Čitanje / edukacija',cat:'Učenje'}]};
 const Q = [['good','Šta sam danas uradio dobro?'],['better','Šta sam mogao bolje?'],['learned','Šta sam danas naučio?'],['distract','Šta mi je odvlačilo pažnju?'],['next','Koji je jedan konkretan korak za sutra?']];
@@ -223,7 +222,7 @@ const stepCard = () => {
 const embed = (label, url, back, title) => `<div class="embed-top"><a class="round" href="#${back}" aria-label="Nazad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
     <span class="eyebrow">${label}</span><img src="crown.png" alt="The Golden Circle kruna" style="width:30px;height:30px;object-fit:contain"></div>
   <iframe class="embed" src="${url}" title="${title}" loading="eager"></iframe>`;
-const EMBEDS = Object.assign(Object.create(null), {dnevnik: 'trading', process: 'disciplina', kartica: 'krug', snake: 'krug'});
+const EMBEDS = Object.assign(Object.create(null), {dnevnik: 'trading', kartica: 'krug', snake: 'krug'});
 
 
 /* ---------- vokativ (pravilo brenda: ime u obraćanju uvek u vokativu) ---------- */
@@ -475,7 +474,6 @@ const screens = {
   },
 
   dnevnik() { return embed('TRADING JOURNAL', LINKS.journal, 'trading', 'Golden Trading Journal'); },
-  process() { return embed('PROCESS', LINKS.process, 'disciplina', 'Process'); },
   kartica() { return embed('KONTAKT', LINKS.card, 'krug', 'Digitalna kartica'); },
   snake() { return embed('SNAKE', LINKS.snake, 'krug', 'Snake'); },
 
@@ -973,6 +971,7 @@ const fit = () => {
 };
 let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 60); });
 const route = () => {
+  if (location.hash === '#process') history.replaceState(null, '', '#disciplina');
   const h = location.hash.slice(1);
   current = ['meni', 'masterclass', 'mindset', 'vesti'].includes(h) || h in EMBEDS || TABS.includes(h) ? h : 'pocetna';
   if (GCSync.ready && !GCSync.user) { current = 'auth'; render(); window.scrollTo(0, 0); return; }

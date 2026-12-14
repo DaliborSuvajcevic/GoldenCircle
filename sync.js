@@ -1,6 +1,6 @@
 'use strict';
 /* THE GOLDEN CIRCLE: nalog i sinhronizacija (Supabase)
-   Aplikacija, Process i Journal i dalje rade nad localStorage (rade i bez interneta).
+   Aplikacija i Journal i dalje rade nad localStorage (rade i bez interneta).
    Ovaj modul prijavljuje korisnika i usklađuje te ključeve sa bazom:
      process:day:YYYY-MM-DD -> process_days
      process:settings, gtj:v2 -> user_docs
