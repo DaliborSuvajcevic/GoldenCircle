@@ -1020,7 +1020,7 @@ view.addEventListener('click', e => {
   } else if (a === 'rate') {
     const v = +b.dataset.v; mutateToday(d => { d.rating = d.rating === v ? 0 : v; }); render(true);
   } else if (a === 'review-open') {
-    reviewOpen = true; render(true); view.querySelector('textarea[data-r]')?.focus();
+    reviewOpen = true; render(true); view.querySelector('[aria-label="Večernji pregled"]')?.scrollIntoView({behavior: 'smooth', block: 'start'});
   } else if (a === 'cal') {
     calOff = Math.min(0, calOff + +b.dataset.v); histDay = ''; render(true);
   } else if (a === 'hday') {

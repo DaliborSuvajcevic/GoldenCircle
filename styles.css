@@ -641,3 +641,8 @@ button.srow,a.srow,label.srow{cursor:pointer}
   #view.trd .btn{min-height:44px}
   #view.trd>p.muted:last-child,#view.trd>.disc{font-size:11.5px;line-height:1.4}
 }
+
+/* Telefon: dok kucaš, navigacija se sklanja da ne pluta preko polja iznad tastature */
+@media (max-width:1023px){
+  body:has(:is(textarea, select, input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=file])):focus) .tabbar{display:none}
+}
