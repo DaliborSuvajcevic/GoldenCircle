@@ -447,9 +447,10 @@ const screens = {
     </section>
     ${news.instruments.map(ins => `<section class="list" aria-label="${esc(ins.symbol)}">
       <span class="eyebrow">${esc(ins.symbol)}</span>
-      ${(ins.items || []).map(it => `<article class="card" style="gap:8px">
+      ${(ins.items || []).map(it => `<article class="card nart" style="gap:8px">
         <b class="serif" style="font-size:19px;font-weight:500;line-height:1.3">${esc(it.title)}</b>
         <p style="margin:0" class="muted">${esc(it.text)}</p>
+        <button type="button" class="nmore" aria-expanded="false">Prikaži više</button>
         <a class="link" href="${safeUrl(it.url)}" target="_blank" rel="noopener">Izvor: ${esc(it.source)} ↗</a>
       </article>`).join('')}
     </section>`).join('')}
@@ -486,7 +487,7 @@ const screens = {
       <p class="serif" style="margin:0;font-size:18px">Isti događaj. Dva različita čoveka. Dva različita rezultata.</p>
     </section>
 
-    <section class="list" aria-label="Principi">
+    <section class="list mprin" aria-label="Principi">
       <span class="eyebrow">PRINCIPI</span>
       ${principles.map(([n, t, d]) => `<div class="card" style="gap:6px"><span class="gold" style="font:600 12px Inter;letter-spacing:.1em">PRINCIP ${n}</span><b class="serif" style="font-size:22px;font-weight:500">${t}</b><span class="muted">${d}</span></div>`).join('')}
     </section>
@@ -1027,3 +1028,14 @@ GCSync.init().then(({user}) => {
 // Telefon: bez zumiranja (štipanje i dupli tap), aplikacija se ponaša kao prava aplikacija
 ['gesturestart', 'gesturechange'].forEach(e => document.addEventListener(e, ev => ev.preventDefault(), {passive: false}));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
+
+// Telefon: vesti se šire na dodir, polja pregleda rastu sa tekstom
+document.addEventListener('click', e => {
+  const b = e.target.closest('.nmore'); if (!b) return;
+  const art = b.closest('.nart'), open = art.classList.toggle('open');
+  b.setAttribute('aria-expanded', open); b.textContent = open ? 'Prikaži manje' : 'Prikaži više';
+});
+document.addEventListener('input', e => {
+  const t = e.target; if (t.tagName !== 'TEXTAREA' || document.documentElement.classList.contains('desk')) return;
+  t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px';
+});
