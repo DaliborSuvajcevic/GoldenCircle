@@ -523,3 +523,16 @@ body.auth-open #view{max-width:none;padding:0}
   .mprin>.eyebrow{display:none}
   .mprin>.card{scroll-snap-align:start}
 }
+
+/* Mindset: tri sekcije u karticama na telefonu, na računaru ostaju kako jesu */
+.mtabs{display:flex;flex-direction:column;gap:10px}
+.mtbar{display:flex;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.mtbar button{flex:1;border:0;background:none;color:var(--muted);font-size:13px;font-weight:500;padding:9px 6px;border-radius:10px;cursor:pointer}
+.mtbar button[aria-selected=true]{background:var(--gold);color:#111;font-weight:600}
+.mtabs>section{min-height:200px;justify-content:center}
+.mtabs[data-t="0"]>section:not(:nth-of-type(1)),.mtabs[data-t="1"]>section:not(:nth-of-type(2)),.mtabs[data-t="2"]>section:not(:nth-of-type(3)){display:none}
+@media (min-width:1024px){
+  .mtabs{display:contents}
+  .mtbar{display:none}
+  .mtabs>section{display:flex!important;min-height:0}
+}

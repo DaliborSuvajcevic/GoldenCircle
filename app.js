@@ -498,6 +498,7 @@ const screens = {
       ${owner.map(([s, r]) => `<div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:10px"><span class="muted" style="font-size:12px">${s}</span><b style="font-weight:500">${r}</b></div>`).join('')}
     </section>
 
+    <div class="mtabs" data-t="0"><div class="mtbar" role="tablist"><button type="button" role="tab" aria-selected="true" data-mt="0">Obrazac</button><button type="button" role="tab" aria-selected="false" data-mt="1">5 navika</button><button type="button" role="tab" aria-selected="false" data-mt="2">Pravila</button></div>
     <section class="card" aria-label="Kako razmišljaju uspešni ljudi">
       <span class="eyebrow">OBRAZAC</span>
       <div class="row"><span class="muted">Uspešni</span><b>Problem → Rešenje</b></div>
@@ -513,6 +514,7 @@ const screens = {
       <span class="eyebrow">PRAVILA ZLATNOG KRUGA</span>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${values.map(v => `<span class="tag">${v.toUpperCase()}</span>`).join('')}</div>
     </section>
+    </div>
 
     <section class="card hi" aria-label="Refleksija">
       <span class="eyebrow">REFLEKSIJA</span>
@@ -1038,4 +1040,9 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const t = e.target; if (t.tagName !== 'TEXTAREA' || document.documentElement.classList.contains('desk')) return;
   t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px';
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mt]'); if (!b) return;
+  const w = b.closest('.mtabs'); w.dataset.t = b.dataset.mt;
+  w.querySelectorAll('[data-mt]').forEach(x => x.setAttribute('aria-selected', x === b));
 });
