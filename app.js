@@ -1084,3 +1084,13 @@ document.addEventListener('click', e => {
   mindTab = +b.dataset.mp; const w = b.closest('.mpage'); w.dataset.p = mindTab;
   w.querySelectorAll('[data-mp]').forEach(x => x.setAttribute('aria-selected', x === b)); scrollTo(0, 0);
 });
+// Alat unutar aplikacije: sakrij njegov naslov jer aplikacija već ima gornju traku
+document.addEventListener('load', e => {
+  const f = e.target; if (!f.classList || !f.classList.contains('embed')) return;
+  try {
+    const d = f.contentDocument; if (!d || d.getElementById('gc-embed-css')) return;
+    const st = d.createElement('style'); st.id = 'gc-embed-css';
+    st.textContent = 'header .brand{display:none!important}header:has(> nav:empty),header:not(:has(> :not(.brand))){display:none!important}';
+    d.head.appendChild(st);
+  } catch (_) {}
+}, true);

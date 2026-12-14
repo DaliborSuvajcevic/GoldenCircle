@@ -558,3 +558,6 @@ body.auth-open #view{max-width:none;padding:0}
   .mpage .mpr .serif{font-size:18px}
   .mpage [aria-label="Šta je mindset"] .serif{font-size:17px!important}
 }
+
+/* Prijava na telefonu: zadnja kartica poravnata ispod prednje */
+@media (max-width:1023px){ .aback{margin-left:28px;width:calc(100% - 40px)} }
