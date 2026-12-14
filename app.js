@@ -626,15 +626,6 @@ const screens = {
     return `<header class="top"><img src="crown.png" alt="The Golden Circle kruna"><span class="eyebrow">MENI</span>
       <a class="round" href="#${esc(lastTab)}" aria-label="Zatvori meni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></header>
     <h1>Podešavanja</h1>
-    <section style="display:flex;flex-direction:column;gap:10px" aria-label="Profil">
-      <span class="eyebrow">PROFIL</span>
-      <form class="card" data-f="rename">
-        <label for="rn" style="display:flex;flex-direction:column;gap:8px;font-weight:500">Ime
-          <input class="field" id="rn" maxlength="40" autocomplete="given-name" value="${esc(gc.name)}" required>
-        </label>
-        <button class="btn ghost" type="submit">Sačuvaj ime</button>
-      </form>
-    </section>
     <section style="display:flex;flex-direction:column;gap:10px" aria-label="Izgled">
       <span class="eyebrow">IZGLED</span>
       <div class="card"><b style="font-weight:500">Režim prikaza</b>
