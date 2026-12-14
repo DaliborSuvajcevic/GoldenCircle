@@ -600,3 +600,5 @@ body.auth-open #view{max-width:none;padding:0}
 .dbars7 i{width:100%;border-radius:7px;background:var(--line)}
 .dbars7 i.g{background:var(--gold)}
 .dbars7 small{font-size:10px;color:var(--faint)}
+.pset .q{font:500 15px Inter,sans-serif;display:flex;flex-direction:column;gap:8px}
+.pset .q .field{font:400 15px Inter,sans-serif}

@@ -47,9 +47,10 @@ const DEF_SET = {minDay: 70, template: [{name:'Trading analiza',cat:'Trading'},{
 const Q = [['good','Šta sam danas uradio dobro?'],['better','Šta sam mogao bolje?'],['learned','Šta sam danas naučio?'],['distract','Šta mi je odvlačilo pažnju?'],['next','Koji je jedan konkretan korak za sutra?']];
 const EMPTY_REVIEW = {good:'',better:'',learned:'',distract:'',next:''};
 const pSettings = () => { const s = read(P + 'settings'); return s && Array.isArray(s.template) ? {minDay: Math.min(100, Math.max(1, +s.minDay || 70)), template: s.template.filter(t => t && typeof t.name === 'string')} : structuredClone(DEF_SET); };
+const pSettingsRaw = () => { const s = read(P + 'settings') || {}; return {minDay: Math.min(100, Math.max(1, +s.minDay || 70)), template: Array.isArray(s.template) ? s.template.filter(t => t && typeof t.name === 'string') : []}; };
 const pDay = k => { const d = read(P + 'day:' + k); if (d && Array.isArray(d.tasks)) { d.review = {...EMPTY_REVIEW, ...d.review}; return d; } return null; };
 /* Novi dan počinje bez zadataka: korisnik sam dodaje svoje. */
-const pNew = k => ({tasks: [], review: {...EMPTY_REVIEW}, mood: 0, energy: 0, discipline: 0, focus: 0, skipped: false, score: 0, createdAt: new Date().toISOString(), updatedAt: ''});
+const pNew = k => ({tasks: ((read(P + 'settings') || {}).template || []).filter(t => t && typeof t.name === 'string' && t.name.trim()).map((t, i) => ({id: k + i, name: t.name, cat: t.cat || '', prio: 2, status: 'todo', dur: '', note: ''})), review: {...EMPTY_REVIEW}, mood: 0, energy: 0, discipline: 0, focus: 0, skipped: false, score: 0, createdAt: new Date().toISOString(), updatedAt: ''});
 const doneN = d => d.tasks.filter(t => t.status === 'done').length;
 const pct = d => d.tasks.length ? doneN(d) / d.tasks.length * 100 : 0;
 const rv = d => Object.values(d.review).filter(v => String(v).trim()).length;
@@ -378,7 +379,7 @@ const screens = {
     </div>
     <section class="card" aria-label="Poslednjih 7 dana"><span class="eyebrow">POSLEDNJIH 7 DANA</span><div class="dbars7">${bars.join('')}</div></section>
     <section class="card hi" aria-label="Obrazac"><span class="eyebrow">OBRAZAC</span><p style="margin:0;font-size:14px;line-height:1.45">${pat || 'Obrazac se pojavljuje kad skupiš bar dve nedelje unosa.'}</p></section>
-    <a class="btn ghost" href="#process">Podešavanja i rezervna kopija</a>`;
+    <a class="btn ghost" href="#meni">Podešavanja Discipline</a>`;
     }
     return `${top('DISCIPLINA')}
     <h1 style="font-size:28px">${title}</h1>
@@ -645,6 +646,22 @@ const screens = {
         </div>
       </div>
     </section>
+    <section class="pset" style="display:flex;flex-direction:column;gap:10px" aria-label="Disciplina">
+      <span class="eyebrow">DISCIPLINA</span>
+      <div class="card">
+        <label class="q">Minimum za uspešan dan (%)<input class="field" type="number" inputmode="numeric" min="1" max="100" data-ps="minDay" value="${pSettings().minDay}"></label>
+        <span class="muted" style="font-size:12.5px">Dan ulazi u niz kad završiš bar ovoliko zadataka.</span>
+      </div>
+      <div class="card">
+        <label class="q">Standardni dnevni zadaci<textarea class="field" data-ps="template" rows="4" placeholder="Pregled tržišta | Trading" style="min-height:96px;height:auto;resize:vertical">${esc(((read(P + 'settings') || {}).template || []).map(t => t.name + (t.cat ? ' | ' + t.cat : '')).join('\n'))}</textarea></label>
+        <span class="muted" style="font-size:12.5px">Jedan po redu, kategorija posle crte. Dodaju se svaki novi dan, stari dani se ne menjaju.</span>
+      </div>
+      <div class="card">
+        <b style="font-weight:500">Rezervna kopija</b>
+        <span class="muted" style="font-size:12.5px">${GCSync.user ? 'Podaci se već čuvaju u nalogu. Fajl je dodatna kopija koju čuvaš kod sebe.' : 'Podaci su samo na ovom uređaju. Povremeno sačuvaj kopiju.'}</span>
+        <div style="display:flex;gap:10px"><button class="btn ghost" style="flex:1" data-a="p-export">Sačuvaj kopiju</button><label class="btn ghost" style="flex:1;text-align:center;cursor:pointer">Vrati iz kopije<input type="file" accept="application/json,.json" data-ps="import" hidden></label></div>
+      </div>
+    </section>
     ${GCSync.user ? `<section style="display:flex;flex-direction:column;gap:10px" aria-label="Nalog">
       <span class="eyebrow">NALOG</span>
       <div class="card"><div class="row"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-weight:500">${esc(GCSync.user.email || '')}</b><small class="muted">Podaci se čuvaju u nalogu i vide se na svakom uređaju.</small></span></div>
@@ -780,7 +797,7 @@ const DS = {
     const k = today(), d = pDay(k) || pNew(k), w = week(), st = streak();
     const days = []; for (let i = 6; i >= 0; i--) { const kk = addDays(k, -i), dd = pDay(kk); days.push({n: ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'][new Date(kk + 'T12:00').getDay()], v: dd && dd.tasks.length ? Math.round(pct(dd)) : null}); }
     const min = pSettings().minDay;
-    return `<div class="dhead"><h1 class="dh1">Disciplina</h1><a class="btn ghost" href="#process">Otvori ceo Process</a></div>
+    return `<div class="dhead"><h1 class="dh1">Disciplina</h1><a class="btn ghost" href="#meni">Podešavanja</a></div>
     <div class="dg3c">
       <div class="dstack">
         <div class="stats">
@@ -1021,6 +1038,11 @@ view.addEventListener('click', e => {
     calOff = Math.min(0, calOff + +b.dataset.v); histDay = ''; render(true);
   } else if (a === 'hday') {
     histDay = histDay === b.dataset.k ? '' : b.dataset.k; render(true);
+  } else if (a === 'p-export') {
+    const days = {}; for (let i = 0; i < localStorage.length; i++) { const kk = localStorage.key(i); if (kk.startsWith(P + 'day:')) { const d = read(kk); if (d) days[kk.slice(P.length + 4)] = d; } }
+    const blob = new Blob([JSON.stringify({app: 'PROCESS', version: 1, exportedAt: new Date().toISOString(), settings: pSettingsRaw(), days}, null, 1)], {type: 'application/json'});
+    const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `golden-circle-disciplina-${today()}.json`; l.click();
+    toast('Kopija je sačuvana');
   } else if (a === 'focus-add') {
     $('#nt')?.focus();
   } else if (a === 'theme') {
@@ -1063,8 +1085,29 @@ view.addEventListener('submit', e => {
   render(true); $('#nt')?.focus(); toast('Zadatak dodat');
 });
 let rt;
+view.addEventListener('change', async e => {
+  const t = e.target; if (t.dataset.ps !== 'import' || !t.files[0]) return;
+  try {
+    const j = JSON.parse(await t.files[0].text()); if (!j.days || typeof j.days !== 'object') throw 0;
+    let n = 0;
+    for (const [k, d] of Object.entries(j.days)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !d || !Array.isArray(d.tasks)) continue;
+      const o = pDay(k);
+      if (!o || (d.updatedAt || '') > (o.updatedAt || '')) { write(P + 'day:' + k, {...pNew(k), ...d, review: {...EMPTY_REVIEW, ...d.review}}); n++; }
+    }
+    if (j.settings && Array.isArray(j.settings.template)) { const s = pSettingsRaw(); s.template = j.settings.template.filter(x => x && typeof x.name === 'string' && x.name.trim()).map(x => ({name: x.name.trim(), cat: String(x.cat || '')})); if (+j.settings.minDay) s.minDay = Math.min(100, Math.max(1, +j.settings.minDay)); write(P + 'settings', s); }
+    toast(`Vraćeno dana: ${n}`); render(true);
+  } catch (_) { toast('Fajl nije ispravna kopija'); }
+  t.value = '';
+});
 view.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.ps === 'minDay' || t.dataset.ps === 'template') {
+    const s = pSettingsRaw();
+    if (t.dataset.ps === 'minDay') { const v = Math.round(+t.value); if (!(v >= 1 && v <= 100)) return; s.minDay = v; }
+    else s.template = t.value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(x => x[0]).map(([name, cat]) => ({name: name.slice(0, 120), cat: (cat || '').slice(0, 40)}));
+    write(P + 'settings', s); return;
+  }
   if (t.dataset.r) {
     clearTimeout(rt);
     const id = t.dataset.r, v = t.value;
