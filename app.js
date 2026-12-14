@@ -1,5 +1,5 @@
 let mindTab = 0; // izabrani deo Mindset stranice na telefonu
-let discTab = 0, calOff = 0, histDay = '', reviewOpen = false; // Disciplina na telefonu
+let menuSub = '', discTab = 0, calOff = 0, histDay = '', reviewOpen = false; // Disciplina na telefonu
 'use strict';
 /* THE GOLDEN CIRCLE app
    Sopstveni podaci: localStorage "gc:v1" (ime, tema, poslednji unos kalkulatora).
@@ -622,47 +622,42 @@ const screens = {
   },
 
   meni() {
-    const dark = gc.theme !== 'light';
+    const dark = gc.theme !== 'light', ps = pSettingsRaw();
+    const ic = p => `<span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span>`;
+    if (menuSub) {
+      const head = `<header class="top"><button type="button" class="round" data-a="msub" data-v="" aria-label="Nazad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="eyebrow">PODEŠAVANJA</span><span style="width:44px"></span></header>`;
+      if (menuSub === 'tasks') return `${head}
+    <h1>Standardni zadaci</h1>
+    <p class="sub">Dodaju se sami svaki novi dan. Stari dani se ne menjaju.</p>
+    <div class="sgrp">
+      ${ps.template.length ? ps.template.map((t, i) => `<div class="srow"><span class="sname">${esc(t.name)}</span>${t.cat ? `<span class="sval">${esc(t.cat)}</span>` : '<span class="sval"></span>'}<button type="button" class="sx" data-a="tpl-del" data-i="${i}" aria-label="Ukloni ${esc(t.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('') : '<div class="srow"><span class="muted">Nema standardnih zadataka. Dan počinje prazan.</span></div>'}
+      <form class="sadd" data-f="tpl-add"><input class="field" id="tn" maxlength="120" placeholder="Novi zadatak" autocomplete="off" aria-label="Naziv zadatka"><input class="field" id="tc" maxlength="40" placeholder="Kategorija" autocomplete="off" aria-label="Kategorija"><button class="btn" type="submit">Dodaj</button></form>
+    </div>`;
+      return `${head}
+    <h1>Rezervna kopija</h1>
+    <p class="sub">${GCSync.user ? 'Podaci se već čuvaju u nalogu. Kopija je dodatni fajl koji čuvaš kod sebe.' : 'Podaci su samo na ovom uređaju. Povremeno sačuvaj kopiju.'}</p>
+    <div class="sgrp">
+      <button type="button" class="srow" data-a="p-export">${ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}<span class="sname">Sačuvaj kopiju</span>${CHEV}</button>
+      <label class="srow" style="cursor:pointer">${ic('<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>')}<span class="sname">Vrati iz kopije</span>${CHEV}<input type="file" accept="application/json,.json" data-ps="import" hidden></label>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin:0">Vraćanje zameni dan samo ako je dan iz kopije noviji.</p>`;
+    }
     return `<header class="top"><img src="crown.png" alt="The Golden Circle kruna"><span class="eyebrow">MENI</span>
       <a class="round" href="#${esc(lastTab)}" aria-label="Zatvori meni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></header>
     <h1>Podešavanja</h1>
-    <section style="display:flex;flex-direction:column;gap:10px" aria-label="Izgled">
-      <span class="eyebrow">IZGLED</span>
-      <div class="card"><b style="font-weight:500">Režim prikaza</b>
-        <div class="seg" role="group" aria-label="Režim prikaza">
-          <button data-a="theme" data-v="dark" aria-pressed="${dark}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Tamni</button>
-          <button data-a="theme" data-v="light" aria-pressed="${!dark}"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Svetli</button>
-        </div>
-      </div>
-    </section>
-    <section class="pset" style="display:flex;flex-direction:column;gap:10px" aria-label="Disciplina">
-      <span class="eyebrow">DISCIPLINA</span>
-      <div class="card">
-        <label class="q">Minimum za uspešan dan (%)<input class="field" type="number" inputmode="numeric" min="1" max="100" data-ps="minDay" value="${pSettings().minDay}"></label>
-        <span class="muted" style="font-size:12.5px">Dan ulazi u niz kad završiš bar ovoliko zadataka.</span>
-      </div>
-      <div class="card">
-        <label class="q">Standardni dnevni zadaci<textarea class="field" data-ps="template" rows="4" placeholder="Pregled tržišta | Trading" style="min-height:96px;height:auto;resize:vertical">${esc(((read(P + 'settings') || {}).template || []).map(t => t.name + (t.cat ? ' | ' + t.cat : '')).join('\n'))}</textarea></label>
-        <span class="muted" style="font-size:12.5px">Jedan po redu, kategorija posle crte. Dodaju se svaki novi dan, stari dani se ne menjaju.</span>
-      </div>
-      <div class="card">
-        <b style="font-weight:500">Rezervna kopija</b>
-        <span class="muted" style="font-size:12.5px">${GCSync.user ? 'Podaci se već čuvaju u nalogu. Fajl je dodatna kopija koju čuvaš kod sebe.' : 'Podaci su samo na ovom uređaju. Povremeno sačuvaj kopiju.'}</span>
-        <div style="display:flex;gap:10px"><button class="btn ghost" style="flex:1" data-a="p-export">Sačuvaj kopiju</button><label class="btn ghost" style="flex:1;text-align:center;cursor:pointer">Vrati iz kopije<input type="file" accept="application/json,.json" data-ps="import" hidden></label></div>
-      </div>
-    </section>
-    ${GCSync.user ? `<section style="display:flex;flex-direction:column;gap:10px" aria-label="Nalog">
-      <span class="eyebrow">NALOG</span>
-      <div class="card"><div class="row"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-weight:500">${esc(GCSync.user.email || '')}</b><small class="muted">Podaci se čuvaju u nalogu i vide se na svakom uređaju.</small></span></div>
-        <button class="btn ghost" data-a="logout">Odjavi se</button></div>
-    </section>` : ''}
-    <section style="display:flex;flex-direction:column;gap:10px" aria-label="Pravno">
-      <span class="eyebrow">PRAVNO</span>
-      <div class="menu">
-        <a href="legal.html#privatnost">Politika privatnosti${CHEV}</a>
-        <a href="legal.html#uslovi">Uslovi korišćenja${CHEV}</a>
-      </div>
-    </section>
+    <div class="sgrp"><div class="srow">${ic('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')}<span class="sname">Tema</span>
+      <span class="stog" role="group" aria-label="Tema"><button type="button" data-a="theme" data-v="dark" aria-pressed="${dark}">Tamna</button><button type="button" data-a="theme" data-v="light" aria-pressed="${!dark}">Svetla</button></span></div></div>
+    <span class="eyebrow slab">DISCIPLINA</span>
+    <div class="sgrp">
+      <div class="srow">${ic('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>')}<span class="sname">Minimum za niz</span>
+        <span class="sstep"><button type="button" data-a="min" data-v="-5" aria-label="Smanji">−</button><b>${ps.minDay}%</b><button type="button" data-a="min" data-v="5" aria-label="Povećaj">+</button></span></div>
+      <button type="button" class="srow" data-a="msub" data-v="tasks">${ic('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>')}<span class="sname">Standardni zadaci</span><span class="sval">${ps.template.length || ''}</span>${CHEV}</button>
+      <button type="button" class="srow" data-a="msub" data-v="backup">${ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}<span class="sname">Rezervna kopija</span>${CHEV}</button>
+    </div>
+    ${GCSync.user ? `<span class="eyebrow slab">NALOG</span>
+    <div class="sgrp"><div class="srow">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')}<span class="sname" style="font-size:14px">${esc(GCSync.user.email || '')}</span></div>
+      <button type="button" class="srow sout" data-a="logout">Odjavi se</button></div>` : ''}
+    <div class="sgrp"><a class="srow" href="legal.html">${ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>')}<span class="sname">Privatnost i uslovi</span>${CHEV}</a></div>
     <div class="foot"><span class="gold" style="letter-spacing:.2em;font-weight:600">THE GOLDEN CIRCLE</span><span>Verzija 0.1</span></div>`;
   }
 };
@@ -963,6 +958,7 @@ const fit = () => {
 let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 60); });
 const route = () => {
   if (location.hash === '#process') history.replaceState(null, '', '#disciplina');
+  if (location.hash !== '#meni') menuSub = '';
   const h = location.hash.slice(1);
   current = ['meni', 'masterclass', 'mindset', 'vesti'].includes(h) || h in EMBEDS || TABS.includes(h) ? h : 'pocetna';
   if (GCSync.ready && !GCSync.user) { current = 'auth'; render(); window.scrollTo(0, 0); return; }
@@ -1033,6 +1029,12 @@ view.addEventListener('click', e => {
     const blob = new Blob([JSON.stringify({app: 'PROCESS', version: 1, exportedAt: new Date().toISOString(), settings: pSettingsRaw(), days}, null, 1)], {type: 'application/json'});
     const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `golden-circle-disciplina-${today()}.json`; l.click();
     toast('Kopija je sačuvana');
+  } else if (a === 'msub') {
+    menuSub = b.dataset.v; render(); scrollTo(0, 0);
+  } else if (a === 'min') {
+    const s = pSettingsRaw(); s.minDay = Math.min(100, Math.max(5, s.minDay + +b.dataset.v)); write(P + 'settings', s); render(true);
+  } else if (a === 'tpl-del') {
+    const s = pSettingsRaw(); s.template.splice(+b.dataset.i, 1); write(P + 'settings', s); render(true);
   } else if (a === 'focus-add') {
     $('#nt')?.focus();
   } else if (a === 'theme') {
@@ -1067,6 +1069,12 @@ view.addEventListener('submit', e => {
     gc.name = n; delete gc.voc; saveGc();
     if (f === 'login') { const to = wanted || 'pocetna'; wanted = ''; location.hash = to; route(); } else { toast('Ime je sačuvano'); }
     return;
+  }
+  if (f === 'tpl-add') {
+    e.preventDefault();
+    const n = $('#tn').value.trim(); if (!n) return;
+    const s = pSettingsRaw(); s.template.push({name: n.slice(0, 120), cat: $('#tc').value.trim().slice(0, 40)}); write(P + 'settings', s);
+    render(true); $('#tn')?.focus(); return;
   }
   if (f !== 'add') return;
   e.preventDefault();
