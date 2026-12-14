@@ -1002,6 +1002,14 @@ GCSync.onAuth(ev => {
 });
 view.innerHTML = '<div class="aload"><img src="crown.png" alt=""></div>';
 GCSync.init().then(({user}) => {
+  // Stara GitHub adresa: prvo sačuvaj podatke na nalog, pa prebaci na Vercel
+  if (/github\.io$/.test(location.hostname)) {
+    const go = () => location.replace('https://golden-circle-liard.vercel.app/' + location.hash);
+    if (!user) return go();
+    Promise.resolve().then(() => GCSync.syncAll()).then(() => GCSync.flush()).catch(() => {}).finally(go);
+    setTimeout(go, 6000);
+    return;
+  }
   const h = location.hash;
   if (/error_description|error=/.test(h)) {
     const p = new URLSearchParams(h.slice(1));
