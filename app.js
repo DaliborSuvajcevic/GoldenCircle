@@ -432,20 +432,20 @@ const screens = {
   },
 
   krug() {
-    const pillars = ['MINDSET', 'DISCIPLINE', 'SKILLS', 'CREATION', 'FREEDOM'];
-    return `<header class="top"><span></span><a class="round" href="#meni" aria-label="Otvori meni"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.meni}</svg></a></header>
-    <div class="hero"><img src="crown.png" alt="The Golden Circle kruna"><h1>Build the person.<br>Build the life.</h1></div>
-    <section class="card" aria-label="Put">
+    const pillars = [['MINDSET', 'Kako misliš'], ['DISCIPLINE', 'Šta radiš svaki dan'], ['SKILLS', 'Šta znaš da uradiš'], ['CREATION', 'Šta stvaraš'], ['FREEDOM', 'Kuda te to vodi']];
+    const ic = p => `<span class="sic"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span>`;
+    return `${top('KRUG')}
+    <h1 class="kmotto">Build the person.<br><i>Build the life.</i></h1>
+    <section class="card ktl" aria-label="Put">
       <span class="eyebrow">PUT</span>
-      <div class="path">${pillars.map((p, i) => `<div><i>${i + 1}</i><span>${p}</span></div>`).join('')}</div>
+      ${pillars.map(([p, d], i) => `<div class="kst"><i>${i + 1}</i><span><b>${p}</b><small>${d}</small></span></div>`).join('')}
     </section>
-    <section class="list" aria-label="Ekosistem">
-      <a class="item" href="#snake"><span class="t"><b class="serif" style="font-size:17px">Snake</b><small>Igraj</small></span>${CHEV}</a>
-      <a class="item" href="${LINKS.discord}" target="_blank" rel="noopener"><span class="t"><b class="serif" style="font-size:17px">Discord</b><small>Zajednica The Golden Circle</small></span>${CHEV}</a>
-    </section>
-    <div class="tiles">
-      <a class="tile" href="${LINKS.instagram}"><span>Instagram</span><b style="font:500 14px Inter">@onegoldenboyy</b></a>
-      <a class="tile" href="#kartica"><span>Kontakt</span><b style="font:500 14px Inter">Digitalna kartica</b></a>
+    <span class="eyebrow slab">ZAJEDNICA</span>
+    <div class="sgrp">
+      <a class="srow" href="${LINKS.discord}" target="_blank" rel="noopener">${ic('<path d="M7 7c3-1 7-1 10 0l2 9c-2 1.5-4 2-4 2l-1-2c-1 .3-3 .3-4 0l-1 2s-2-.5-4-2z"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/>')}<span class="sname">Discord</span><span class="sval">Zajednica</span>${CHEV}</a>
+      <a class="srow" href="${LINKS.instagram}" target="_blank" rel="noopener">${ic('<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5h.01"/>')}<span class="sname">Instagram</span><span class="sval">@onegoldenboyy</span>${CHEV}</a>
+      <a class="srow" href="#kartica">${ic('<rect x="3.5" y="6" width="17" height="12" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14 10h4M14 13h3"/>')}<span class="sname">Kontakt</span><span class="sval">Digitalna kartica</span>${CHEV}</a>
+      <div class="srow">${ic('<path d="M4 16c0-3 3-3 5-3s5 0 5-3-3-3-5-3"/><path d="M14 10c3 0 6 1 6 4s-3 4-6 4H8"/><circle cx="8.5" cy="7" r=".6"/>')}<span class="sname">Snake</span><a class="sbtn" href="#snake">Igraj</a></div>
     </div>`;
   },
 
