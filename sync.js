@@ -162,6 +162,10 @@ window.GCSync = (() => {
       sb.auth.onAuthStateChange((ev, s) => { user = s ? s.user : null; authFns.forEach(f => f(ev)); });
       return {user};
     },
+    /* obaveštenja: pretplata ovog uređaja */
+    pushGet: async endpoint => sb && user ? (await sb.from('push_subs').select('morning, evening').eq('endpoint', endpoint).maybeSingle()).data : null,
+    pushSave: (sub, prefs) => call(sb.from('push_subs').upsert({endpoint: sub.endpoint, user_id: user.id, p256dh: sub.keys.p256dh, auth: sub.keys.auth, ...prefs})),
+    pushDelete: endpoint => call(sb.from('push_subs').delete().eq('endpoint', endpoint)),
     signIn: (email, password) => call(sb.auth.signInWithPassword({email, password})),
     signUp: (email, password, name) => call(sb.auth.signUp({email, password, options: {data: {name}, emailRedirectTo: back()}})),
     reset: email => call(sb.auth.resetPasswordForEmail(email, {redirectTo: back()})),

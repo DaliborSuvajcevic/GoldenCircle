@@ -676,3 +676,11 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .dg3c section[aria-label="Večernji pregled"] textarea{height:42px}
   .dc-mindset section,.dcols section{break-inside:avoid;page-break-inside:avoid}
 }
+
+/* Prekidač i podnaslov u Podešavanjima */
+.ssub{display:block;font-size:12px;color:var(--faint);margin-top:1px}
+.ssw{position:relative;width:46px;height:28px;border-radius:999px;border:0;background:var(--fieldLine,#333);cursor:pointer;flex:none;transition:background .2s}
+.ssw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#F7F3EA;transition:transform .2s}
+.ssw[aria-checked=true]{background:var(--gold)}
+.ssw[aria-checked=true] i{transform:translateX(18px);background:#111}
+.ssw:disabled{opacity:.5}

@@ -263,6 +263,43 @@ const newsCard = () => {
 };
 
 /* ---------- ekrani ---------- */
+/* ---------- OBAVEŠTENJA (web push) ---------- */
+const PUSH_FN = 'https://wikcdapfoqyswocfddog.supabase.co/functions/v1/push';
+const push = {ok: 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window, sub: null, morning: false, evening: false, busy: false, loaded: false};
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const swReg = () => navigator.serviceWorker.register('sw.js?v=1');
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const pushLoad = async () => {
+  if (!push.ok || !GCSync.user) { push.loaded = true; return; }
+  try {
+    const reg = await swReg(); push.sub = await reg.pushManager.getSubscription();
+    const row = push.sub && Notification.permission === 'granted' ? await GCSync.pushGet(push.sub.endpoint) : null;
+    push.morning = !!(row && row.morning); push.evening = !!(row && row.evening);
+  } catch (_) {}
+  push.loaded = true;
+};
+const pushSet = async (kind, on) => {
+  if (push.busy) return; push.busy = true; render(true);
+  try {
+    const next = {morning: push.morning, evening: push.evening, [kind]: on};
+    if (!next.morning && !next.evening) { if (push.sub) { await GCSync.pushDelete(push.sub.endpoint).catch(() => {}); await push.sub.unsubscribe().catch(() => {}); push.sub = null; } }
+    else {
+      if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') throw new Error('Obaveštenja su odbijena. Uključi ih u podešavanjima telefona za ovu aplikaciju.');
+      const reg = await swReg(); await navigator.serviceWorker.ready;
+      if (!push.sub) {
+        const {key} = await fetch(PUSH_FN + '?a=key').then(r => r.json());
+        push.sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(key)});
+      }
+      await GCSync.pushSave(push.sub.toJSON(), next);
+      if (!push.morning && !push.evening) fetch(PUSH_FN + '?a=test&ep=' + encodeURIComponent(push.sub.endpoint)).catch(() => {});
+    }
+    push.morning = next.morning; push.evening = next.evening;
+    toast(on ? 'Obaveštenje je uključeno' : 'Obaveštenje je isključeno');
+  } catch (e) { toast(e.message && e.message.length < 120 ? e.message : 'Nije uspelo, pokušaj ponovo'); }
+  push.busy = false; render(true);
+};
+
 const screens = {
   pocetna() {
     const h = new Date().getHours();
@@ -654,6 +691,11 @@ const screens = {
       <button type="button" class="srow" data-a="msub" data-v="tasks">${ic('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>')}<span class="sname">Standardni zadaci</span><span class="sval">${ps.template.length || ''}</span>${CHEV}</button>
       <button type="button" class="srow" data-a="msub" data-v="backup">${ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}<span class="sname">Rezervna kopija</span>${CHEV}</button>
     </div>
+    <span class="eyebrow slab">OBAVEŠTENJA</span>
+    <div class="sgrp">${!push.ok || (isIOS && !standalone) ? `<div class="srow">${ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>')}<span class="muted" style="font-size:13.5px;line-height:1.4">${isIOS ? 'Na iPhone-u prvo dodaj aplikaciju na početni ekran (Share, pa Add to Home Screen) i otvori je odatle.' : 'Ovaj pregledač ne podržava obaveštenja.'}</span></div>`
+      : !GCSync.user ? `<div class="srow">${ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>')}<span class="muted" style="font-size:13.5px">Prijavi se da uključiš obaveštenja.</span></div>`
+      : [['morning', 'Vesti dana', 'Radnim danima ujutru', '<path d="M5 5h11v14H6a1 1 0 0 1-1-1z"/><path d="M16 9h3v9a1 1 0 0 1-1 1h-2M8 9h5M8 12.5h5M8 16h3"/>'], ['evening', 'Kraj dana', 'Svaki dan u 19:30', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>']].map(([k, t, s, p]) => `<div class="srow">${ic(p)}<span class="sname">${t}<small class="ssub">${s}</small></span>
+        <button type="button" class="ssw" role="switch" aria-checked="${push[k]}" aria-label="${t}" data-a="push" data-v="${k}"${push.busy || !push.loaded ? ' disabled' : ''}><i></i></button></div>`).join('')}</div>
     ${GCSync.user ? `<span class="eyebrow slab">NALOG</span>
     <div class="sgrp"><div class="srow">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')}<span class="sname" style="font-size:14px">${esc(GCSync.user.email || '')}</span></div>
       <button type="button" class="srow sout" data-a="logout">Odjavi se</button></div>` : ''}
@@ -967,6 +1009,7 @@ let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeo
 const route = () => {
   if (location.hash === '#process') history.replaceState(null, '', '#disciplina');
   if (location.hash !== '#meni') menuSub = '';
+  if (location.hash === '#meni' && !push.loaded) pushLoad().then(() => current === 'meni' && render(true));
   const h = location.hash.slice(1);
   current = ['meni', 'masterclass', 'mindset', 'vesti'].includes(h) || h in EMBEDS || TABS.includes(h) ? h : 'pocetna';
   if (GCSync.ready && !GCSync.user) { current = 'auth'; render(); window.scrollTo(0, 0); return; }
@@ -1037,6 +1080,8 @@ view.addEventListener('click', e => {
     const blob = new Blob([JSON.stringify({app: 'PROCESS', version: 1, exportedAt: new Date().toISOString(), settings: pSettingsRaw(), days}, null, 1)], {type: 'application/json'});
     const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `golden-circle-disciplina-${today()}.json`; l.click();
     toast('Kopija je sačuvana');
+  } else if (a === 'push') {
+    pushSet(b.dataset.v, !push[b.dataset.v]);
   } else if (a === 'msub') {
     menuSub = b.dataset.v; render(); scrollTo(0, 0);
   } else if (a === 'min') {
