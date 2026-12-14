@@ -1,4 +1,5 @@
 let mindTab = 0; // izabrani deo Mindset stranice na telefonu
+let discTab = 0, calOff = 0, histDay = '', reviewOpen = false; // Disciplina na telefonu
 'use strict';
 /* THE GOLDEN CIRCLE app
    Sopstveni podaci: localStorage "gc:v1" (ime, tema, poslednji unos kalkulatora).
@@ -308,17 +309,17 @@ const screens = {
   disciplina() {
     const k = today();
     const d = pDay(k) || pNew(k);
-    const w = week();
-    return `${top('PROCESS')}
-    <div><h1>Disciplina</h1><p class="sub">Izvršenje pre planiranja.</p></div>
-    <div class="stats">
-      <div class="card" style="padding:14px;gap:2px"><span class="muted" style="font-size:11px">Danas</span><b style="font-size:20px">${doneN(d)} / ${d.tasks.length}</b></div>
-      <div class="card" style="padding:14px;gap:2px"><span class="muted" style="font-size:11px">Niz</span><b class="gold" style="font-size:20px">${streak()} ${streak() === 1 ? 'dan' : 'dana'}</b></div>
-      <div class="card" style="padding:14px;gap:2px"><span class="muted" style="font-size:11px">Nedelja</span><b style="font-size:20px">${w == null ? '–' : w + '%'}</b></div>
-    </div>
-    ${stepCard()}
-    <section style="display:flex;flex-direction:column;gap:10px" aria-label="Zadaci za danas">
-      <span class="eyebrow">ZADACI ZA DANAS</span>
+    const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+    const fmt = (kk, o) => new Date(kk + 'T12:00').toLocaleDateString('sr-Latn-RS', o);
+    const n = d.tasks.length, dn = doneN(d), p = Math.round(pct(d));
+    const tabs = `<div class="mtbar" role="tablist">${['Danas', 'Istorija', 'Analitika'].map((x, i) => `<button type="button" role="tab" aria-selected="${i === discTab}" data-dp="${i}">${x}</button>`).join('')}</div>`;
+    const title = discTab === 0 ? cap(fmt(k, {weekday: 'long', day: 'numeric', month: 'long'})) : discTab === 1 ? 'Istorija' : 'Analitika';
+    let body = '';
+    if (discTab === 0) {
+      const started = d.reviewDone || Object.values(d.review).some(v => String(v).trim());
+      body = `${stepCard()}
+    <section class="card" aria-label="Zadaci za danas">
+      <div class="dprog"><span class="eyebrow gold">${dn} OD ${n}</span><div class="dbar"><i style="width:${p}%"></i></div><span class="eyebrow">${p}%</span></div>
       ${taskList(d)}
       <form class="add" data-f="add">
         <label class="sr" for="nt" style="position:absolute;left:-9999px">Novi zadatak</label>
@@ -326,17 +327,63 @@ const screens = {
         <button class="btn" type="submit" aria-label="Dodaj zadatak">Dodaj</button>
       </form>
     </section>
-    <section class="card inv" aria-label="Večernji pregled">
+    <section class="card" aria-label="Ocena dana">
+      <span class="eyebrow">KAKO JE PROŠAO DAN</span>
+      <div class="drate">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-a="rate" data-v="${v}" aria-pressed="${d.rating === v}">${v}</button>`).join('')}</div>
+      ${reviewOpen || started ? '' : '<button type="button" class="btn ghost" data-a="review-open">Večernji pregled ›</button>'}
+    </section>
+    ${reviewOpen || started ? `<section class="card inv" aria-label="Večernji pregled">
       ${d.reviewDone ? `<div class="row"><span class="eyebrow">DAN ZAVRŠEN</span><button class="link" data-a="review-edit" style="border:0">Izmeni</button></div>
-      <p class="quote">${doneN(d)} od ${d.tasks.length} ${d.tasks.length === 1 ? 'zadatka' : 'zadataka'} · ${rv(d)} od 5 odgovora</p>
-      ${Q.filter(([id]) => String(d.review[id]).trim()).map(([id, q]) => `<div style="display:flex;flex-direction:column;gap:4px"><span class="muted" style="font-size:12px">${q}</span><span style="white-space:pre-line">${esc(d.review[id])}</span></div>`).join('')}
-      ${String(d.review.next).trim() ? '<span class="muted" style="font-size:12px">Sutra te korak čeka na Početnoj.</span>' : ''}`
+      ${Q.filter(([id]) => String(d.review[id]).trim()).map(([id, q]) => `<div style="display:flex;flex-direction:column;gap:4px"><span class="muted" style="font-size:12px">${q}</span><span style="white-space:pre-line">${esc(d.review[id])}</span></div>`).join('')}`
       : `<span class="eyebrow">VEČERNJI PREGLED</span>
       ${Q.map(([id, q]) => `<label class="q">${q}<textarea class="field" data-r="${id}" rows="2" maxlength="1000">${esc(d.review[id])}</textarea></label>`).join('')}
-      <button class="btn" data-a="review-done">Završi dan</button>
-      <span class="muted" style="font-size:12px">Odgovori se čuvaju dok kucaš. Korak za sutra ti se sutra prikazuje na Početnoj.</span>`}
+      <button class="btn" data-a="review-done">Završi dan</button>`}
+    </section>` : ''}`;
+    } else if (discTab === 1) {
+      const min = pSettings().minDay;
+      const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + calOff);
+      const y = base.getFullYear(), m = base.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+      let cells = '<span class="e"></span>'.repeat(first);
+      for (let i = 1; i <= days; i++) {
+        const kk = dkey(new Date(y, m, i)), dd = pDay(kk);
+        const c = kk > k ? 'f' : !dd || dd.skipped || !dd.tasks.length ? '' : pct(dd) >= min ? 'g' : pct(dd) > 0 ? 'h' : 'm';
+        cells += kk > k ? `<span class="f">${i}</span>` : `<button type="button" class="${c}${kk === k ? ' t' : ''}${kk === histDay ? ' s' : ''}" data-a="hday" data-k="${kk}">${i}</button>`;
+      }
+      const hd = histDay && pDay(histDay);
+      body = `<section class="card" aria-label="Kalendar">
+      <div class="row"><b style="font-size:15px">${cap(base.toLocaleDateString('sr-Latn-RS', {month: 'long', year: 'numeric'})).replace(/\.$/, '')}</b>
+        <span class="dnav"><button type="button" data-a="cal" data-v="-1" aria-label="Prethodni mesec">‹</button><button type="button" data-a="cal" data-v="1" aria-label="Sledeći mesec"${calOff >= 0 ? ' disabled' : ''}>›</button></span></div>
+      <div class="dcal">${['P', 'U', 'S', 'Č', 'P', 'S', 'N'].map(x => `<small>${x}</small>`).join('')}${cells}</div>
+      <div class="dleg"><span><i class="g"></i>Uspešan</span><span><i class="h"></i>Delimično</span><span><i class="m"></i>Ispod minimuma</span></div>
     </section>
-    <a class="btn ghost" href="#process">Otvori ceo Process</a>`;
+    ${histDay ? `<section class="card" aria-label="Izabrani dan">
+      <div class="row"><b style="font-size:15px">${cap(fmt(histDay, {weekday: 'long', day: 'numeric', month: 'long'}))}</b>${hd && hd.tasks.length ? `<span class="eyebrow gold">${Math.round(pct(hd))}%</span>` : ''}</div>
+      ${!hd || (!hd.tasks.length && !rv(hd)) ? '<p class="empty">Za ovaj dan nema unosa.</p>'
+        : hd.tasks.map(t => `<div class="hrow${t.status === 'done' ? ' done' : ''}"><span class="hck">${t.status === 'done' ? '✓' : ''}</span><span>${esc(t.name)}</span></div>`).join('') + (hd.rating ? `<span class="muted" style="font-size:13px">Ocena dana: ${hd.rating} od 5</span>` : '')
+        + Q.filter(([id]) => String(hd.review[id]).trim()).map(([id, q]) => `<div style="display:flex;flex-direction:column;gap:2px"><span class="muted" style="font-size:12px">${q}</span><span style="white-space:pre-line;font-size:14px">${esc(hd.review[id])}</span></div>`).join('')}
+    </section>` : '<p class="empty" style="text-align:center">Tapni dan da vidiš šta si uradio.</p>'}`;
+    } else {
+      const min = pSettings().minDay, w = week(), st = streak();
+      let ok30 = 0, rs = [], we = [], wd = [];
+      for (let i = 0; i < 30; i++) { const kk = addDays(k, -i), dd = pDay(kk); if (!dd || dd.skipped || !dd.tasks.length) continue; if (pct(dd) >= min) ok30++; if (dd.rating) rs.push(dd.rating); const dow = new Date(kk + 'T12:00').getDay(); (dow === 0 || dow === 6 ? we : wd).push(pct(dd)); }
+      const avg = x => x.reduce((s, v) => s + v, 0) / x.length;
+      const bars = []; for (let i = 6; i >= 0; i--) { const kk = addDays(k, -i), dd = pDay(kk), v = dd && !dd.skipped ? Math.round(pct(dd)) : 0; bars.push(`<div><i class="${v >= min ? 'g' : ''}" style="height:${Math.max(v, 4)}%"></i><small>${cap(fmt(kk, {weekday: 'short'})).replace('.', '')}</small></div>`); }
+      let pat = '';
+      if (we.length >= 3 && wd.length >= 6) { const a1 = Math.round(avg(we)), a2 = Math.round(avg(wd)); pat = Math.abs(a1 - a2) < 10 ? `Radnim danima i vikendom završavaš podjednako, oko ${a2}%. Ritam ti je stabilan.` : a1 < a2 ? `Vikendom ti završenost padne na ${a1}%, a radnim danima je ${a2}%. Planiraj manje zadataka za vikend.` : `Vikendom završavaš više (${a1}%) nego radnim danima (${a2}%). Radnim danima planiraj realnije.`; }
+      body = `<div class="dstat">
+      <div class="card"><small>Niz</small><b>${st} <em>${st === 1 ? 'dan' : 'dana'}</em></b></div>
+      <div class="card"><small>Završenost, 7 dana</small><b>${w == null ? '–' : w + '%'}</b></div>
+      <div class="card"><small>Uspešnih dana, 30</small><b>${ok30}</b></div>
+      <div class="card"><small>Ocena dana</small><b>${rs.length ? nf(avg(rs), 1) : '–'}</b></div>
+    </div>
+    <section class="card" aria-label="Poslednjih 7 dana"><span class="eyebrow">POSLEDNJIH 7 DANA</span><div class="dbars7">${bars.join('')}</div></section>
+    <section class="card hi" aria-label="Obrazac"><span class="eyebrow">OBRAZAC</span><p style="margin:0;font-size:14px;line-height:1.45">${pat || 'Obrazac se pojavljuje kad skupiš bar dve nedelje unosa.'}</p></section>
+    <a class="btn ghost" href="#process">Podešavanja i rezervna kopija</a>`;
+    }
+    return `${top('DISCIPLINA')}
+    <h1 style="font-size:28px">${title}</h1>
+    ${tabs}
+    ${body}`;
   },
 
   trading() {
@@ -966,6 +1013,14 @@ view.addEventListener('click', e => {
   } else if (a === 'logout') {
     if (!confirm('Odjavi se sa ovog uređaja? Tvoji podaci ostaju sačuvani u nalogu.')) return;
     GCSync.signOut().then(() => { for (const k of Object.keys(gc)) delete gc[k]; Object.assign(gc, {theme: 'dark', calc: {}, name: ''}); applyTheme(); authSet('login'); });
+  } else if (a === 'rate') {
+    const v = +b.dataset.v; mutateToday(d => { d.rating = d.rating === v ? 0 : v; }); render(true);
+  } else if (a === 'review-open') {
+    reviewOpen = true; render(true); view.querySelector('textarea[data-r]')?.focus();
+  } else if (a === 'cal') {
+    calOff = Math.min(0, calOff + +b.dataset.v); histDay = ''; render(true);
+  } else if (a === 'hday') {
+    histDay = histDay === b.dataset.k ? '' : b.dataset.k; render(true);
   } else if (a === 'focus-add') {
     $('#nt')?.focus();
   } else if (a === 'theme') {
@@ -1058,6 +1113,10 @@ GCSync.init().then(({user}) => {
   if (user) return afterLogin().then(loadNews);
   route(); loadNews();
 }).catch(() => { route(); loadNews(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-dp]'); if (!b) return;
+  discTab = +b.dataset.dp; render(); scrollTo(0, 0);
+});
 }
 
 // Telefon: bez zumiranja (štipanje i dupli tap), aplikacija se ponaša kao prava aplikacija

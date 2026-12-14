@@ -561,3 +561,42 @@ body.auth-open #view{max-width:none;padding:0}
 
 /* Prijava na telefonu: zadnja kartica poravnata ispod prednje */
 @media (max-width:1023px){ .aback{margin-left:28px;width:calc(100% - 40px)} }
+
+/* Telefon, Disciplina sa Processom: Danas, Istorija, Analitika */
+.dprog{display:flex;align-items:center;gap:12px}
+.dbar{flex:1;height:6px;border-radius:3px;background:var(--track,#262626);overflow:hidden}
+.dbar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
+.drate{display:flex;gap:6px}
+.drate button{flex:1;padding:10px 0;border-radius:11px;border:1px solid var(--line);background:none;color:var(--muted);font-size:14px;cursor:pointer}
+.drate button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+.dnav{display:flex;gap:4px}
+.dnav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:17px;cursor:pointer}
+.dnav button:disabled{opacity:.3}
+.dcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.dcal small{font-size:10.5px;color:var(--faint)}
+.dcal>button,.dcal>span{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:13px;border:1px solid transparent;background:var(--hi);color:var(--muted);padding:0;font-family:inherit}
+.dcal>button{cursor:pointer}
+.dcal>.e{background:none}
+.dcal>.f{background:none;color:var(--faint);opacity:.5}
+.dcal>.g{background:var(--gold);color:#111;font-weight:600}
+.dcal>.h{background:rgba(255,177,50,.22);color:var(--goldText)}
+.dcal>.m{border-color:rgba(201,139,139,.55);color:#C98B8B}
+.dcal>.t{outline:2px solid var(--ink);outline-offset:-2px}
+.dcal>.s{box-shadow:0 0 0 2px var(--gold)}
+.dleg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
+.dleg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dleg i.g{background:var(--gold)}.dleg i.h{background:rgba(255,177,50,.3)}.dleg i.m{border:1px solid rgba(201,139,139,.7)}
+.hrow{display:flex;gap:10px;align-items:center;font-size:14px;border-top:1px solid var(--line);padding-top:9px}
+.hrow.done{color:var(--faint)}.hrow.done>span:last-child{text-decoration:line-through}
+.hck{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--fieldLine);display:grid;place-items:center;font-size:12px;flex:none;text-decoration:none}
+.hrow.done .hck{background:var(--gold);border-color:var(--gold);color:#111}
+.dstat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dstat .card{padding:13px 15px;gap:4px}
+.dstat small{font-size:11.5px;color:var(--faint)}
+.dstat b{font:500 26px 'Playfair Display',Georgia,serif}
+.dstat em{font-style:normal;color:var(--goldText)}
+.dbars7{display:flex;align-items:flex-end;gap:8px;height:110px}
+.dbars7>div{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.dbars7 i{width:100%;border-radius:7px;background:var(--line)}
+.dbars7 i.g{background:var(--gold)}
+.dbars7 small{font-size:10px;color:var(--faint)}
