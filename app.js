@@ -1,3 +1,4 @@
+let mindTab = 0; // izabrani deo Mindset stranice na telefonu
 'use strict';
 /* THE GOLDEN CIRCLE app
    Sopstveni podaci: localStorage "gc:v1" (ime, tema, poslednji unos kalkulatora).
@@ -472,6 +473,38 @@ const screens = {
     const owner = [['Gubitak na tržištu', 'Analiziram svoj plan.'], ['Loš rezultat u poslu', 'Menjam strategiju, ne izgovore.'], ['Težak period', 'Tražim rešenje, ne krivca.']];
     const habits = ['Čitanje', 'Planiranje dana', 'Trening', 'Vođenje dnevnika', 'Kontrola okruženja'];
     const values = ['Disciplina', 'Integritet', 'Odgovornost', 'Poštovanje', 'Kontinuiran razvoj'];
+    if (!isDesk()) return `<header class="top"><a class="round" href="#pocetna" aria-label="Nazad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <span class="eyebrow">MINDSET</span><img src="crown.png" alt="The Golden Circle kruna"></header>
+    <h1>Disciplina pre motivacije.</h1>
+    <div class="mpage" data-p="${mindTab}">
+    <div class="mtbar" role="tablist">${['Danas', 'Principi', 'Pravila'].map((n, k) => `<button type="button" role="tab" aria-selected="${k === mindTab}" data-mp="${k}">${n}</button>`).join('')}</div>
+    <div class="mpane">
+      <section class="card inv" aria-label="Misao dana"><span class="eyebrow">MISAO DANA</span><p class="quote" style="font-size:23px">${THOUGHTS[dayOfYear() % THOUGHTS.length]}</p></section>
+      <section class="card hi" aria-label="Refleksija"><span class="eyebrow">REFLEKSIJA</span>
+        <p class="quote" style="font-size:19px">Šta znaš da treba da uradiš već sutra, a odlažeš mesecima?</p>
+        <span class="muted" style="font-size:13px">Danas odluči. Sutra primeni.</span>
+        <a class="btn" href="#disciplina">Upiši to kao zadatak</a></section>
+      <p class="serif mend">Život se ne menja kada naučiš nešto novo.<br>Život se menja kada primeniš ono što već znaš.</p>
+    </div>
+    <div class="mpane">
+      <section class="card" aria-label="Šta je mindset"><span class="eyebrow">ŠTA JE MINDSET</span>
+        <p style="margin:0">Način na koji tumačimo događaje, izazove i prilike.</p>
+        <p class="serif" style="margin:0;font-size:18px">Isti događaj. Dva različita čoveka. Dva različita rezultata.</p></section>
+      <section class="card" aria-label="Principi">${principles.map(([n, t, d]) => `<div class="mpr"><b>${n}</b><div><span class="serif">${t}</span><small>${d}</small></div></div>`).join('')}</section>
+      <section class="card" aria-label="Obrazac"><span class="eyebrow">OBRAZAC</span>
+        <div class="row"><span class="muted">Uspešni</span><b>Problem → Rešenje</b></div>
+        <div class="row"><span class="muted">Većina</span><b>Problem → Kukanje</b></div></section>
+    </div>
+    <div class="mpane">
+      <section class="card" aria-label="Preuzmi odgovornost"><span class="eyebrow">PREUZMI ODGOVORNOST</span>
+        <p class="serif" style="margin:0;font-size:18px">Kada prestaneš da kriviš druge, počinješ da rasteš.</p>
+        ${owner.map(([s, r]) => `<div class="mown"><span>${s}</span><b>${r}</b></div>`).join('')}</section>
+      <section class="card" aria-label="5 navika"><span class="eyebrow">5 NAVIKA KOJE MENJAJU ŽIVOT</span>
+        <div class="mtags">${habits.map(h => `<span class="tag w">${h}</span>`).join('')}</div></section>
+      <section class="card" aria-label="Pravila Zlatnog Kruga"><span class="eyebrow">PRAVILA ZLATNOG KRUGA</span>
+        <div class="mtags">${values.map(v => `<span class="tag">${v.toUpperCase()}</span>`).join('')}</div></section>
+    </div>
+    </div>`;
     return `<header class="top"><a class="round" href="#pocetna" aria-label="Nazad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
       <span class="eyebrow">MINDSET</span><img src="crown.png" alt="The Golden Circle kruna"></header>
     <div><h1>Disciplina pre motivacije.</h1><p class="sub">Mindset trening za ljude koji žele više od proseka.</p></div>
@@ -1045,4 +1078,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-mt]'); if (!b) return;
   const w = b.closest('.mtabs'); w.dataset.t = b.dataset.mt;
   w.querySelectorAll('[data-mt]').forEach(x => x.setAttribute('aria-selected', x === b));
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mp]'); if (!b) return;
+  mindTab = +b.dataset.mp; const w = b.closest('.mpage'); w.dataset.p = mindTab;
+  w.querySelectorAll('[data-mp]').forEach(x => x.setAttribute('aria-selected', x === b)); scrollTo(0, 0);
 });
