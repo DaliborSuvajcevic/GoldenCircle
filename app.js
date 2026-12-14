@@ -1091,6 +1091,7 @@ document.addEventListener('load', e => {
     const d = f.contentDocument; if (!d || d.getElementById('gc-embed-css')) return;
     const st = d.createElement('style'); st.id = 'gc-embed-css';
     st.textContent = 'header .brand{display:none!important}header:has(> nav:empty),header:not(:has(> :not(.brand))){display:none!important}';
+    if (d.querySelector('header > nav') && getComputedStyle(d.querySelector('header > nav')).position === 'fixed') st.textContent += 'header{padding:0!important;border:0!important;min-height:0!important;height:0!important;overflow:visible!important}';
     d.head.appendChild(st);
   } catch (_) {}
 }, true);
