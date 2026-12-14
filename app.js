@@ -370,7 +370,7 @@ const screens = {
       const bars = []; for (let i = 6; i >= 0; i--) { const kk = addDays(k, -i), dd = pDay(kk), v = dd && !dd.skipped ? Math.round(pct(dd)) : 0; bars.push(`<div><i class="${v >= min ? 'g' : ''}" style="height:${Math.max(v, 4)}%"></i><small>${cap(fmt(kk, {weekday: 'short'})).replace('.', '')}</small></div>`); }
       let pat = '';
       if (we.length >= 3 && wd.length >= 6) { const a1 = Math.round(avg(we)), a2 = Math.round(avg(wd)); pat = Math.abs(a1 - a2) < 10 ? `Radnim danima i vikendom završavaš podjednako, oko ${a2}%. Ritam ti je stabilan.` : a1 < a2 ? `Vikendom ti završenost padne na ${a1}%, a radnim danima je ${a2}%. Planiraj manje zadataka za vikend.` : `Vikendom završavaš više (${a1}%) nego radnim danima (${a2}%). Radnim danima planiraj realnije.`; }
-      body = `<div class="dstat">
+      body = `<div class="danst">
       <div class="card"><small>Niz</small><b>${st} <em>${st === 1 ? 'dan' : 'dana'}</em></b></div>
       <div class="card"><small>Završenost, 7 dana</small><b>${w == null ? '–' : w + '%'}</b></div>
       <div class="card"><small>Uspešnih dana, 30</small><b>${ok30}</b></div>
@@ -383,7 +383,7 @@ const screens = {
     return `${top('DISCIPLINA')}
     <h1 style="font-size:28px">${title}</h1>
     ${tabs}
-    ${body}`;
+    <!--body-->${body}`;
   },
 
   trading() {
@@ -781,7 +781,10 @@ const DS = {
     const k = today(), d = pDay(k) || pNew(k), w = week(), st = streak();
     const days = []; for (let i = 6; i >= 0; i--) { const kk = addDays(k, -i), dd = pDay(kk); days.push({n: ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'][new Date(kk + 'T12:00').getDay()], v: dd && dd.tasks.length ? Math.round(pct(dd)) : null}); }
     const min = pSettings().minDay;
-    return `<div class="dhead"><h1 class="dh1">Disciplina</h1><a class="btn ghost" href="#meni">Podešavanja</a></div>
+    const tabs = `<div class="mtbar ddtabs" role="tablist">${['Danas', 'Istorija', 'Analitika'].map((x, i) => `<button type="button" role="tab" aria-selected="${i === discTab}" data-dp="${i}">${x}</button>`).join('')}</div>`;
+    const head = `<div class="dhead"><h1 class="dh1">Disciplina</h1>${tabs}<a class="btn ghost" href="#meni">Podešavanja</a></div>`;
+    if (discTab) return `${head}<div class="ddalt ddalt${discTab}">${screens.disciplina().split('<!--body-->')[1]}</div>`;
+    return `${head}
     <div class="dg3c">
       <div class="dstack">
         <div class="stats">
@@ -797,6 +800,9 @@ const DS = {
         ${stepCard()}
         <a class="card dlink" href="#mindset"><span class="eyebrow">MISAO DANA</span><p class="quote">${THOUGHTS[dayOfYear() % THOUGHTS.length]}</p></a>
       </div>
+      <div class="dstack">
+      <section class="card" aria-label="Ocena dana"><div class="dht"><b>Kako je prošao dan</b><span class="muted">Ocena od 1 do 5</span></div>
+        <div class="drate">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-a="rate" data-v="${v}" aria-pressed="${d.rating === v}">${v}</button>`).join('')}</div></section>
       <section class="card" aria-label="Večernji pregled">
         ${d.reviewDone ? `<div class="dht"><b>Dan završen</b><button class="link" data-a="review-edit" style="border:0;background:none;cursor:pointer">Izmeni</button></div>
         <p class="quote">${doneN(d)} od ${d.tasks.length} ${d.tasks.length === 1 ? 'zadatka' : 'zadataka'} · ${rv(d)} od 5 odgovora</p>
@@ -806,6 +812,7 @@ const DS = {
         <button class="btn" data-a="review-done">Završi dan</button>
         <span class="muted" style="font-size:12px">Korak za sutra ti se sutra prikazuje na Početnoj.</span>`}
       </section>
+      </div>
     </div>`;
   }
 };
