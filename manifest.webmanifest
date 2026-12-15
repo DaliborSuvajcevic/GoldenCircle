@@ -7,8 +7,8 @@
   "background_color": "#111111",
   "theme_color": "#111111",
   "icons": [
-    {"src": "icons/gc3-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/gc3-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/gc3-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icons/gc4-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/gc4-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/gc4-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

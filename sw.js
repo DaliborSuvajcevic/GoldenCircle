@@ -5,7 +5,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = {body: e.data && e.data.text()}; }
   e.waitUntil(self.registration.showNotification(d.title || 'The Golden Circle', {
-    body: d.body || '', tag: d.tag || 'gc', icon: 'icons/gc3-192.png', badge: 'icons/gc3-192.png', data: {url: d.url || './'}
+    body: d.body || '', tag: d.tag || 'gc', icon: 'icons/gc4-192.png', badge: 'icons/gc4-192.png', data: {url: d.url || './'}
   }));
 });
 self.addEventListener('notificationclick', e => {
