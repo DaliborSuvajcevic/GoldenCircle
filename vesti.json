@@ -1,35 +1,35 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "time": "07:30",
-  "headline": "Zlato u Aziji pada ka 3.705 dolara pod pritiskom jastrebovskog Fed-a, a evro se drži oko 1,0790 pred odlukom ECB-a u četvrtak.",
-  "summary": "Zlato je u ranoj azijskoj sesiji skliznulo blizu 3.705 dolara, jer tržište vidi verovatnoću od 82,7% da Fed u januaru ponovo podigne kamatu, a dolarski indeks se drži oko 105,50. EUR/USD je oko 1,0790 i drugi dan zaredom blago raste na očekivanjima da ECB 17. decembra podigne kamatu. Danas nema važnijih podataka za evro i dolar, pa fokus ostaje na američkim podacima i odlukama centralnih banaka kasnije u nedelji.",
+  "headline": "Zlato se posle pada do 3.654 dolara vraća ka 3.700 pred američki PPI, a evro pada na novo dno od 21 mesec na 1,0734.",
+  "summary": "Zlato je u ponedeljak palo blizu 2% do oko 3.654 dolara, ali se u azijskoj sesiji vratilo ka 3.700 dolara jer prinosi na američke obveznice padaju. EUR/USD je pao na 1,0734, najniži nivo u 21 mesec, dok je dolarski indeks blizu 106,00 na očekivanjima novih podizanja kamate Fed-a. Danas je u 14:30 ključan američki indeks proizvođačkih cena (PPI), a u četvrtak odluka ECB-a.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato na startu nedelje klizi ka 3.705 dolara",
-          "text": "Zlato je u ranoj azijskoj sesiji u ponedeljak palo blizu 3.705 dolara po unci. Prema CME FedWatch alatu, verovatnoća novog podizanja kamate Fed-a u januaru 2027. iznosi oko 82,7%, a dolarski indeks je oko 105,50, blizu maksimuma iz marta 2025. ING ocenjuje da je zlato na putu ka najslabijoj godini od 2013. i da će ostati pod pritiskom i početkom 2027.",
+          "title": "Zlato se oporavlja ka 3.700 dolara uz pad prinosa",
+          "text": "Zlato se u utorak tokom azijske sesije vratilo blizu 3.700 dolara, jer investitori prelaze u državne obveznice usred rasprodaje tehnoloških akcija, pa prinosi padaju. Dolar je i dalje blizu najvišeg nivoa u 21 mesec. Nova projekcija Fed-a vidi kamatu na 4,50% do 4,75% do kraja 2027, pri čemu devet članova očekuje dva, a osam tri podizanja.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-declines-to-near-3-700-as-hawkish-fed-outlook-weighs-202612140207"
+          "url": "https://www.fxstreet.com/news/gold-advances-to-3-700-as-sliding-bond-yields-counter-fed-hike-bets-and-bullish-usd-202612150426"
         },
         {
-          "title": "Tehnika: podrška 3.685, otpor 3.870 dolara",
-          "text": "Na dnevnom grafikonu zlato je ispod 100-dnevnog proseka, koji je oko 4.115 dolara i deluje kao otpor. Gornja Bolindžerova traka je oko 3.870 dolara, srednja traka na 3.685 je prva podrška, a donja traka je oko 3.500 dolara. RSI je blizu 45,5.",
+          "title": "Ponedeljak doneo pad od skoro 2%, PPI u 14:30",
+          "text": "Zlato je u ponedeljak palo skoro 2%, do minimuma od 3.653,89 dolara, dok je dolarski indeks dostigao najviši nivo u više od 20 meseci. Američki PPI za novembar izlazi danas u 13:30 GMT (14:30 po beogradskom vremenu), a u oktobru su proizvođačke cene porasle 0,3%. Blaži bazni PPI mogao bi da ohladi očekivanja januarskog podizanja kamate, a viši da ojača dolar.",
+          "source": "FX Leaders",
+          "url": "https://www.fxleaders.com/news/2026/12/15/gold-price-forecast-xau-usd-defends-3642-trendline-ahead-of-us-ppi/"
+        },
+        {
+          "title": "Tržište vidi 82,7% šanse za januarsko podizanje",
+          "text": "Prema CME FedWatch alatu, verovatnoća da Fed u januaru ponovo podigne kamatu iznosi 82,7%. Fed je prošle nedelje jednoglasno podigao kamatu za 25 baznih poena, a projekcije ukazuju na još najmanje 50 baznih poena u 2027. Prema Bloombergu, australijska centralna banka prodala je oko 36 tona zlata, nešto manje od polovine svojih rezervi.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-declines-to-near-3-700-as-hawkish-fed-outlook-weighs-202612140207"
+          "url": "https://www.fxstreet.com/news/gold-slumps-to-near-3-650-on-hawkish-fed-stance-us-ppi-data-looms-202612142326"
         },
         {
-          "title": "Zlato odbijeno sa gornje ivice opadajućeg kanala",
-          "text": "Zlato je jutros oko 3.717,75 dolara, posle odbijanja sa zone 3.740 do 3.760, koja je gornja granica opadajućeg kanala. Podrške su 3.690 do 3.700, zatim 3.625 do 3.640 dolara, a otpori 3.800 do 3.820 i 3.860 do 3.890. Prema analizi, potvrda dna tražila bi zatvaranje iznad 3.870 do 3.880 dolara.",
-          "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-holds-3700-strong-dollar-headwind"
-        },
-        {
-          "title": "Wall Street podeljen oko zlata za ovu nedelju",
-          "text": "U Kitcovoj anketi 6 od 14 analitičara sa Wall Streeta očekuje rast zlata ove nedelje, 3 pad, a 5 bočno kretanje. Među malim investitorima 55% očekuje rast, a 28% pad.",
-          "source": "Kitco",
-          "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+          "title": "Tehnika: podrška 3.642, otpori 3.754 i 3.797",
+          "text": "Na četvoročasovnom grafikonu zlato je tik iznad Fibonačijevog nivoa od 38,2% na 3.692 dolara, uz RSI od 46,8. Otpori su 3.754 i 200-periodni prosek blizu 3.797 dolara, a podrške 3.643 i 3.593 dolara. Kupci su ovog meseca tri puta odbranili zonu oko 3.642 dolara, a zatvaranje četvoročasovne sveće ispod nje otvorilo bi put ka 3.553 dolara.",
+          "source": "FXStreet i FX Leaders",
+          "url": "https://www.fxstreet.com/news/gold-advances-to-3-700-as-sliding-bond-yields-counter-fed-hike-bets-and-bullish-usd-202612150426"
         }
       ]
     },
@@ -37,41 +37,51 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro drugi dan raste na očekivanjima od ECB-a",
-          "text": "EUR/USD je u azijskoj sesiji oko 1,0790 i raste drugi dan zaredom. Tržište očekuje da ECB 17. decembra, na poslednjem sastanku u godini, podigne kamatu treći put ove godine. Rast ograničava dolar, jer Kaškari iz Fed-a kaže da je inflacija i dalje previsoka i da nema razloga za skori kraj ciklusa podizanja.",
+          "title": "Evro pada drugi dan zaredom, oko 1,0740",
+          "text": "EUR/USD je u azijskoj trgovini u utorak oko 1,0740 i pada drugi dan zaredom, dok je dolarski indeks blizu 21-mesečnog maksimuma od 105,97. Analitičari očekuju da ECB 17. decembra podigne kamatu treći put ove godine, jer je inflacija oko dva puta iznad cilja od 2%. BBH navodi da par deluje teško ispod 1,0800.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-gains-ground-on-ecb-rate-hike-odds-202612140054"
+          "url": "https://www.fxstreet.com/news/euro-edges-lower-against-strengthening-us-dollar-ahead-of-looming-ecb-rate-decision-202612150112"
         },
         {
-          "title": "Dolar blizu 21-mesečnog maksimuma, evro na 1,0783",
-          "text": "Dolarski indeks je jutros na 105,49, blizu najvišeg nivoa u 21 mesec, posle sedme uzastopne nedelje rasta. Evro je na 1,0783 dolara, blizu najnižeg nivoa u više od 20 meseci. Ove nedelje se od ECB-a, Banke Engleske i Banke Japana očekuje podizanje kamata, a analitičari OCBC-a smatraju da tržište možda precenjuje dalja evropska podizanja.",
-          "source": "Free Malaysia Today (Reuters)",
-          "url": "https://www.freemalaysiatoday.com/category/business/2026/12/14/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions"
+          "title": "Novo dno od 21 mesec na 1,0734",
+          "text": "EUR/USD je rano u utorak pao na 1,0734, najniži nivo u 21 mesec, dok je dolarski indeks dotakao novi maksimum blizu 106,00. Nedeljni RSI je oko 21, duboko u preprodatoj zoni. Podrška je probijena uzlazna linija trenda blizu 1,0693, a nedeljno zatvaranje ispod nje otvara 1,0650; otpor je 1,0800, pa 1,0955.",
+          "source": "FXStreet",
+          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-downside-extends-to-trendline-support-near-10700-202612150547"
         },
         {
-          "title": "Tehnička slika: podrška 1,0750, pa 1,0700",
-          "text": "EUR/USD je ove godine dotakao novo dno na 1,0754, uz šestu nedelju zaredom nižih minimuma i maksimuma. Podrške su 1,0750 i 1,0700, a probijanje ispod 1,0700 otvara put ka 1,0600. Otpor je 20-dnevni prosek oko 1,0903.",
+          "title": "ECB: očekivana depozitna stopa 2,75%",
+          "text": "Konsenzus za četvrtak, 17. decembar, je podizanje depozitne stope ECB-a sa 2,5% na 2,75%. OCBC očekuje još dva podizanja Fed-a od po 25 baznih poena, u januaru i aprilu 2027. Prinos na francuske desetogodišnje obveznice pao je na 4,4% sa vrha od oko 5,14% u oktobru, a razlika prema nemačkim suzila se na oko 130 baznih poena.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/analysis/eur-usd-weekly-forecast-bears-seized-control-as-us-fed-hinted-at-more-hikes-202612111501"
+          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-downside-extends-to-trendline-support-near-10700-202612150547"
         }
       ]
     }
   ],
   "calendar": [
-    {"time": "11:00", "cur": "USD", "event": "OPEC mesečni izveštaj o tržištu nafte", "impact": "nizak", "note": "Bez prognoze; nafta utiče na inflaciona očekivanja i dolar"}
+    {"time": "08:00", "cur": "EUR", "event": "Nemačka: veleprodajne cene (m/m)", "impact": "nizak", "note": "Prognoza 0,5%, prethodno 0,4%"},
+    {"time": "11:00", "cur": "EUR", "event": "Nemačka: ZEW ekonomsko raspoloženje", "impact": "srednji", "note": "Prognoza 31,2, prethodno 35,6"},
+    {"time": "11:00", "cur": "EUR", "event": "Evrozona: ZEW ekonomsko raspoloženje", "impact": "nizak", "note": "Prognoza 23,5, prethodno 26,5"},
+    {"time": "11:00", "cur": "EUR", "event": "Evrozona: industrijska proizvodnja (m/m)", "impact": "nizak", "note": "Prognoza -0,3%, prethodno 0,2%"},
+    {"time": "13:00", "cur": "USD", "event": "Govor Mišel Bouman (Fed)", "impact": "srednji", "note": "Bez prognoze"},
+    {"time": "14:15", "cur": "USD", "event": "ADP nedeljna promena zaposlenosti", "impact": "nizak", "note": "Prethodno 9.000"},
+    {"time": "14:30", "cur": "USD", "event": "Proizvođačke cene PPI (m/m)", "impact": "visok", "note": "Prognoza -0,2%, prethodno 0,3%"},
+    {"time": "14:30", "cur": "USD", "event": "Bazni PPI (m/m)", "impact": "visok", "note": "Prognoza 0,2%, prethodno 0,3%"},
+    {"time": "14:30", "cur": "USD", "event": "Empire State indeks proizvodnje", "impact": "nizak", "note": "Prognoza 10,3, prethodno 7,8"},
+    {"time": "16:00", "cur": "USD", "event": "Govor Mišel Bouman (Fed)", "impact": "srednji", "note": "Bez prognoze"},
+    {"time": "19:15", "cur": "USD", "event": "Govor Džona Vilijamsa (Fed Njujork)", "impact": "srednji", "note": "Bez prognoze"}
   ],
-  "ahead": "U utorak izlaze američke proizvođačke cene (PPI), a u sredu maloprodaja u SAD (očekivano 0,0%) i preliminarni PMI indeksi. U četvrtak ECB objavljuje odluku uz očekivano podizanje kamate, istog dana odlučuje i Banka Engleske, a u petak Banka Japana.",
+  "ahead": "U sredu izlazi američka maloprodaja, a u četvrtak ECB i Banka Engleske objavljuju odluke uz očekivano podizanje kamate od 25 baznih poena (ECB depozitna stopa očekivano 2,75%). U petak odlučuje Banka Japana.",
   "calendarSource": {
-    "name": "Thrive in Markets (kalendar za 14. decembar)",
-    "url": "https://thriveinmarkets.com/calendar/2026-12-14/"
+    "name": "FXNX (ekonomski kalendar za 15. decembar)",
+    "url": "https://fxnx.com/en/blog/economic-calendar-tuesday-15-december-2026-gbp-unemployment"
   },
   "sources": [
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/gold-declines-to-near-3-700-as-hawkish-fed-outlook-weighs-202612140207"},
-    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-holds-3700-strong-dollar-headwind"},
-    {"name": "Kitco", "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"},
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/euro-gains-ground-on-ecb-rate-hike-odds-202612140054"},
-    {"name": "Free Malaysia Today (Reuters)", "url": "https://www.freemalaysiatoday.com/category/business/2026/12/14/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions"},
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/analysis/eur-usd-weekly-forecast-bears-seized-control-as-us-fed-hinted-at-more-hikes-202612111501"},
-    {"name": "Thrive in Markets", "url": "https://thriveinmarkets.com/calendar/2026-12-14/"}
+    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/gold-advances-to-3-700-as-sliding-bond-yields-counter-fed-hike-bets-and-bullish-usd-202612150426"},
+    {"name": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/15/gold-price-forecast-xau-usd-defends-3642-trendline-ahead-of-us-ppi/"},
+    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/gold-slumps-to-near-3-650-on-hawkish-fed-stance-us-ppi-data-looms-202612142326"},
+    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/euro-edges-lower-against-strengthening-us-dollar-ahead-of-looming-ecb-rate-decision-202612150112"},
+    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-downside-extends-to-trendline-support-near-10700-202612150547"},
+    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-below-3700-ahead-ppi"},
+    {"name": "FXNX", "url": "https://fxnx.com/en/blog/economic-calendar-tuesday-15-december-2026-gbp-unemployment"}
   ]
 }
