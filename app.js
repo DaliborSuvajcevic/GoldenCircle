@@ -268,7 +268,7 @@ const PUSH_FN = 'https://wikcdapfoqyswocfddog.supabase.co/functions/v1/push';
 const push = {ok: 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window, sub: null, morning: false, evening: false, busy: false, loaded: false};
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-const swReg = () => navigator.serviceWorker.register('sw.js?v=1');
+const swReg = () => navigator.serviceWorker.register('sw.js?v=2');
 const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 const pushLoad = async () => {
   if (!push.ok || !GCSync.user) { push.loaded = true; return; }
