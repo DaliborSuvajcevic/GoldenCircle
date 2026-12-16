@@ -1248,3 +1248,16 @@ document.addEventListener('load', e => {
     d.head.appendChild(st);
   } catch (_) {}
 }, true);
+
+// Snake u aplikaciji: nedeljna TOP 5 lista ide preko naloga (igra šalje poruke, aplikacija priča sa bazom)
+window.addEventListener('message', async e => {
+  const d = e.data, fr = document.querySelector('iframe.embed');
+  if (!d || typeof d.gc !== 'string' || e.origin !== location.origin || !fr || e.source !== fr.contentWindow) return;
+  if (!/^(easy|normal|hard)$/.test(d.speed || '')) return;
+  const reply = rows => fr.contentWindow.postMessage({gc: 'snake-top', speed: d.speed, rows}, location.origin);
+  if (!window.GCSync || !GCSync.user) return reply(null);
+  try {
+    if (d.gc === 'snake-score' && Number.isInteger(d.score) && d.score > 0) await GCSync.snakeSubmit(d.speed, d.score);
+    if (d.gc === 'snake-score' || d.gc === 'snake-top') reply(await GCSync.snakeTop(d.speed));
+  } catch (_) { reply(null); }
+});

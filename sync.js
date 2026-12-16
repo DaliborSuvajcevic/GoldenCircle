@@ -166,6 +166,9 @@ window.GCSync = (() => {
     pushGet: async endpoint => sb && user ? (await sb.from('push_subs').select('morning, evening').eq('endpoint', endpoint).maybeSingle()).data : null,
     pushSave: (sub, prefs) => call(sb.from('push_subs').upsert({endpoint: sub.endpoint, user_id: user.id, p256dh: sub.keys.p256dh, auth: sub.keys.auth, ...prefs})),
     pushDelete: endpoint => call(sb.from('push_subs').delete().eq('endpoint', endpoint)),
+    /* Snake: nedeljna TOP 5 lista */
+    snakeTop: speed => sb && user ? call(sb.rpc('snake_top', {p_speed: speed})) : Promise.resolve(null),
+    snakeSubmit: (speed, score) => sb && user ? call(sb.rpc('snake_submit', {p_speed: speed, p_score: score})) : Promise.resolve(null),
     signIn: (email, password) => call(sb.auth.signInWithPassword({email, password})),
     signUp: (email, password, name) => call(sb.auth.signUp({email, password, options: {data: {name}, emailRedirectTo: back()}})),
     reset: email => call(sb.auth.resetPasswordForEmail(email, {redirectTo: back()})),
