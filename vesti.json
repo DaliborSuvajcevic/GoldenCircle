@@ -1,35 +1,35 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "time": "07:30",
-  "headline": "Zlato se oporavlja ka 3.680 dolara posle pada na dvonedeljno dno, a evro se drži oko 1,0680 pred današnje podizanje kamate ECB-a.",
-  "summary": "Zlato je u sredu palo 1,7% i dotaklo oko 3.613 dolara, ali se u četvrtak u Aziji vratilo blizu 3.682 dolara jer dolar predahnjuje posle 21-mesečnog maksimuma. EUR/USD je u sredu prvi put od marta 2025. probio 1,0700, a sada je oko 1,0680. Danas u 14:15 ECB treba da podigne depozitnu stopu na 2,75%, a u 14:30 stižu zahtevi za naknadu za nezaposlene i Philly Fed indeks.",
+  "headline": "Zlato ponovo pada ispod 3.700 dolara i ide ka drugom nedeljnom gubitku, a evro se posle podizanja kamate ECB-a vratio iznad 1,0700.",
+  "summary": "Zlato se u petak ujutru trguje oko 3.672 dolara, jer očekivanja novih podizanja kamate Fed-a i globalno više kamate u 2027. godini ograničavaju rast. ECB je u četvrtak podigao depozitnu stopu na 2,75% i objavio jastrebove projekcije, pa se EUR/USD sa 21-mesečnog dna oporavio do oko 1,0735. Danas je u fokusu konačni indeks potrošačkog raspoloženja Univerziteta u Mičigenu u 16:00.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato se odbija od desetodnevnog dna",
-          "text": "Zlato se u četvrtak ujutru trguje oko 3.681,67 dolara, posle odbijanja od desetodnevnog minimuma od 3.613 dolara iz srede. Oporavku pomaže dolar koji se povlači sa 21-mesečnog vrha, dok su američki PMI indeksi bili slabiji od očekivanja. FXStreet ipak ostaje pri stavu da je svaki rast prilika za prodaju.",
+          "title": "Zlato vratilo pola četvrtkovog rasta",
+          "text": "Zlato je u petak u azijskoj sesiji ponovo ispod 3.700 dolara, oko 3.672,48 dolara, čime je izbrisalo polovinu oporavka iz četvrtka. Metal je na putu ka drugom uzastopnom nedeljnom gubitku. Pritisak dolazi od očekivanja viših kamata širom sveta u 2027, a dolar koji se povlači sa 21-mesečnog vrha ublažava pad.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-remains-a-sell-on-bounce-trade-202612170314"
+          "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-sellers-keep-lurking-above-3-700-202612180440"
         },
         {
-          "title": "Sreda: pad od 1,7% posle vrućeg baznog PPI-ja",
-          "text": "Zlato je u sredu tokom njujorškog jutra palo 63,03 dolara, odnosno 1,70%, na 3.640,08 dolara, uz dnevni minimum na 3.625,51 dolara. Bazne proizvođačke cene porasle su 0,4% u novembru, duplo više od prognoze od 0,2%, što je održalo očekivanja novih podizanja kamate Fed-a. Dolar je pritom blizu 21-mesečnog maksimuma.",
-          "source": "USAGOLD",
-          "url": "https://www.usagold.com/daily-precious-metals-market-report-december-16-2026/"
+          "title": "Jastrebov Fed koči svaki pokušaj rasta",
+          "text": "Prema CME FedWatch alatu, šansa za podizanje kamate Fed-a od 25 baznih poena u januaru veća je od 80%, uz mogući novi korak u martu. Predsednica Fed-a iz Klivlenda Bet Hamak očekuje još nekoliko podizanja u 2027. kako bi se inflacija vratila na 2%. Zahtevi za naknadu za nezaposlene pali su na 181 hiljadu, najniže od 1969, naspram očekivanih 194 hiljade.",
+          "source": "FXStreet",
+          "url": "https://www.fxstreet.com/news/gold-struggles-to-find-acceptance-above-3-700-as-fed-hike-bets-counter-softer-usd-202612180339"
         },
         {
-          "title": "Fed i geopolitika ograničavaju oporavak",
-          "text": "CME FedWatch pokazuje oko 80% šanse za novo podizanje kamate na januarskom sastanku Fed-a. Američka maloprodaja je u novembru bila nepromenjena, a bez automobila i goriva porasla je 0,7%. Na grafikonu od četiri sata otpori su na 3.705, 3.782 i 3.790 dolara, a podrška blizu 3.600 dolara.",
+          "title": "Centralne banke dižu kamate, zlato bez prinosa trpi",
+          "text": "ECB i Banka Japana su ove nedelje podigli kamate po 25 baznih poena, a stopa BoJ-a od 1,5% najviša je od 1995. Banka Engleske je zadržala stopu na 4%, ali ostavila prostor za podizanja u 2027. U decembru se zlato uglavnom kretalo između 3.600 i 3.850 dolara i više od petine je ispod avgustovskog vrha.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-recovers-further-from-two-week-low-fed-hike-bets-and-bullish-usd-to-cap-gains-202612170436"
+          "url": "https://www.fxstreet.com/news/fx-today-ecb-raises-boe-holds-and-the-boj-decides-on-friday-202612171749"
         },
         {
-          "title": "Tehnika: proboj klina, podrška na 3.671",
-          "text": "Na dnevnom grafikonu potvrđen je proboj naniže iz uzlaznog klina. Ključna podrška je 21-dnevni prosek na 3.671,31 dolara, a otpori su 50-dnevni prosek na 3.879,35 i bivša linija trenda na 3.883,30 dolara. Dnevni RSI je oko 45.",
+          "title": "Tehnika: 21-dnevni prosek na 3.673 dolara",
+          "text": "Cena se drži tik ispod 21-dnevnog proseka na 3.672,99 dolara, posle četvrtkovog proboja naniže iz uzlaznog klina. Otpori su 38,2% Fibonačija na 3.702 i zona 3.781 do 3.787 dolara, a podrška je blizu 3.598 dolara. Dnevni RSI je oko 44.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-remains-a-sell-on-bounce-trade-202612170314"
+          "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-sellers-keep-lurking-above-3-700-202612180440"
         }
       ]
     },
@@ -37,54 +37,77 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro probio 1,0700 prvi put od marta 2025.",
-          "text": "EUR/USD je u sredu pao ispod 1,0700 prvi put od marta 2025. i trgovao se tek iznad 1,0650. Par je oko 9% ispod avgustovskog vrha iznad 1,1700. Autor kao glavni razlog navodi razliku u kamatama: Fed je od 9. decembra na 4,00 do 4,25%, a ECB bi danas došao do 2,75%.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-falls-through-107-with-the-ecb-expected-to-raise-rates-202612162209"
+          "title": "ECB podigao depozitnu stopu na 2,75%",
+          "text": "ECB je u četvrtak podigao sve tri ključne kamatne stope za 25 baznih poena, pa je depozitna stopa sada 2,75%, kako su tržišta i očekivala. Ovo je treće podizanje otkako je počeo sukob SAD i Irana. Kristin Lagard nije dala smernice za naredne korake, a podaci iz prvog kvartala odrediće odluku u martu.",
+          "source": "FXStreet (Danske Bank)",
+          "url": "https://www.fxstreet.com/analysis/ecb-review-a-hike-and-hawkish-projections-202612171610"
         },
         {
-          "title": "Evro jača ka 1,0680 pred odluku ECB-a",
-          "text": "EUR/USD se u četvrtak u ranim azijskim satima oporavio blizu 1,0680. Kompozitni PMI evrozone za decembar pao je na 51,3, šestomesečni minimum, naspram očekivanih 52,0. BBH smatra da ECB neće isključiti nova podizanja, ali da bi naglasak na pooštrenim uslovima finansiranja bio golubiji signal i pritisnuo evro.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-gathers-strength-above-10650-ahead-of-ecb-rate-decicion-202612170157"
+          "title": "Nove projekcije: inflacija 3,1% u 2027.",
+          "text": "Nove projekcije ECB-a vide ukupnu inflaciju na 3,1% u 2027, naspram ranijih 2,5%, dok bazna inflacija treba da bude 2,8%. Povratak na cilj od 2,0% ne očekuje se pre 2029. Prema izvorima, većina članova saveta vidi prostor za još jedno podizanje, a prva prilika bi bila u martu.",
+          "source": "FXStreet (Danske Bank)",
+          "url": "https://www.fxstreet.com/analysis/ecb-review-a-hike-and-hawkish-projections-202612171610"
         },
         {
-          "title": "Tržište uračunalo 97,3% šanse za podizanje",
-          "text": "Prema podacima LSEG-a, verovatnoća da ECB danas podigne depozitnu stopu za 25 baznih poena na 2,75% iznosi oko 97,3%, a šansa za još jedno podizanje početkom 2027. oko 50%. Rabobank očekuje da je ovo poslednje podizanje u ciklusu i vidi prostor za slabljenje evra. Dnevni RSI je oko 28, u preprodatoj zoni.",
+          "title": "Evro se oporavlja od 21-mesečnog dna",
+          "text": "EUR/USD se u petak ujutru trguje oko 1,0735, posle oporavka od najnižeg nivoa u poslednjih 21 mesec iz srede. Rastu pomaže jastrebova poruka ECB-a i dolar koji se povlači, dok je dolar indeks u četvrtak bio malo iznad 106,00. Par je ipak na putu ka osmom uzastopnom nedeljnom gubitku.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-holds-gains-above-10650-but-maintaining-bearish-technical-bias-202612170537"
+          "url": "https://www.fxstreet.com/news/euro-extends-hawkish-ecb-inspired-recovery-from-ytd-low-vs-retreating-usd-202612180122"
         },
         {
-          "title": "Nivoi: podrška 1,0665, otpor 1,0795",
-          "text": "Prva podrška je donja Bolindžerova traka na 1,0665. Otpori su 1,0795 (maksimum od 14. decembra), srednja Bolindžerova traka blizu 1,0850 i psihološki nivo 1,1000.",
+          "title": "Nivoi: otpori 1,0755 i 1,0768",
+          "text": "Na grafikonu od četiri sata otpori su 38,2% Fibonačija na 1,0755, 50-periodni EMA na 1,0768 i 50% retracementa na 1,0782. Prva podrška je na 1,0720, a dublja na nedavnom dnu oko 1,0664, čiji bi proboj potvrdio silaznu sliku.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-holds-gains-above-10650-but-maintaining-bearish-technical-bias-202612170537"
+          "url": "https://www.fxstreet.com/news/euro-extends-hawkish-ecb-inspired-recovery-from-ytd-low-vs-retreating-usd-202612180122"
         }
       ]
     }
   ],
   "calendar": [
-    {"time": "10:00", "cur": "EUR", "event": "Nemačka: Ifo indeks poslovne klime (decembar)", "impact": "srednji", "note": "Prognoza 90,7, prethodno 90,6"},
-    {"time": "11:00", "cur": "EUR", "event": "Evrozona: konačna inflacija (novembar)", "impact": "srednji", "note": "Prognoza bazne inflacije 2,4%"},
-    {"time": "14:15", "cur": "EUR", "event": "ECB: odluka o kamatnim stopama (depozitna stopa)", "impact": "visok", "note": "Prognoza 2,75%, prethodno 2,50%; glavna stopa refinansiranja prognoza 2,90%, prethodno 2,65%"},
-    {"time": "14:30", "cur": "USD", "event": "Zahtevi za naknadu za nezaposlene (nedeljni)", "impact": "srednji", "note": "Prognoza 194 hiljade, prethodno 193 hiljade"},
-    {"time": "14:30", "cur": "USD", "event": "Philly Fed indeks proizvodnje (decembar)", "impact": "srednji", "note": "Prognoza 12, prethodno 6,3"},
-    {"time": "14:30", "cur": "USD", "event": "Početak gradnje i građevinske dozvole (novembar)", "impact": "nizak", "note": "Gradnja: prognoza 1,255 mil., prethodno 1,309 mil.; dozvole: prognoza 1,315 mil., prethodno 1,297 mil."},
-    {"time": "14:45", "cur": "EUR", "event": "Konferencija za medije Kristin Lagard (ECB)", "impact": "visok", "note": "Bez prognoze"},
-    {"time": "16:00", "cur": "USD", "event": "Prodaja kuća na čekanju (m/m, novembar)", "impact": "nizak", "note": "Prognoza 0,3%, prethodno -4,7%"}
+    {
+      "time": "16:00",
+      "cur": "USD",
+      "event": "Univerzitet u Mičigenu: indeks potrošačkog raspoloženja (konačni, decembar)",
+      "impact": "srednji",
+      "note": "Bez objavljene prognoze; preliminarna decembarska vrednost 55,7, konačna za novembar 51,5"
+    },
+    {
+      "time": "16:00",
+      "cur": "USD",
+      "event": "Univerzitet u Mičigenu: inflaciona očekivanja (konačna, decembar)",
+      "impact": "srednji",
+      "note": "Bez objavljene prognoze"
+    }
   ],
-  "ahead": "U petak se očekuje odluka Banke Japana, a u 16:00 po beogradskom vremenu stiže indeks potrošačkog raspoloženja Univerziteta u Mičigenu (prognoza 55,8, prethodno 55,7).",
+  "ahead": "Naredna nedelja je skraćena zbog Božića, pa je moguća slabija likvidnost. Za ECB, prema izvorima, prva prilika za novo podizanje kamate biće martovski sastanak.",
   "calendarSource": {
-    "name": "ND FX Bonus (dnevni pregled kalendara za 17. decembar)",
-    "url": "https://www.ndfxbonus.com/boe-ecb-rate-decision-daily-market-update-dec-17-2026/"
+    "name": "Finance Calendar (Michigan, 18. decembar)",
+    "url": "https://www.financecalendar.com/event/us-university-of-michigan-consumer-sentiment-december-2026/"
   },
   "sources": [
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-remains-a-sell-on-bounce-trade-202612170314"},
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/gold-recovers-further-from-two-week-low-fed-hike-bets-and-bullish-usd-to-cap-gains-202612170436"},
-    {"name": "USAGOLD", "url": "https://www.usagold.com/daily-precious-metals-market-report-december-16-2026/"},
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/euro-falls-through-107-with-the-ecb-expected-to-raise-rates-202612162209"},
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/euro-gathers-strength-above-10650-ahead-of-ecb-rate-decicion-202612170157"},
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-holds-gains-above-10650-but-maintaining-bearish-technical-bias-202612170537"},
-    {"name": "ND FX Bonus", "url": "https://www.ndfxbonus.com/boe-ecb-rate-decision-daily-market-update-dec-17-2026/"}
+    {
+      "name": "FXStreet",
+      "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-sellers-keep-lurking-above-3-700-202612180440"
+    },
+    {
+      "name": "FXStreet",
+      "url": "https://www.fxstreet.com/news/gold-struggles-to-find-acceptance-above-3-700-as-fed-hike-bets-counter-softer-usd-202612180339"
+    },
+    {
+      "name": "FXStreet",
+      "url": "https://www.fxstreet.com/news/fx-today-ecb-raises-boe-holds-and-the-boj-decides-on-friday-202612171749"
+    },
+    {
+      "name": "FXStreet",
+      "url": "https://www.fxstreet.com/news/euro-extends-hawkish-ecb-inspired-recovery-from-ytd-low-vs-retreating-usd-202612180122"
+    },
+    {
+      "name": "FXStreet",
+      "url": "https://www.fxstreet.com/analysis/ecb-review-a-hike-and-hawkish-projections-202612171610"
+    },
+    {
+      "name": "Finance Calendar",
+      "url": "https://www.financecalendar.com/event/us-university-of-michigan-consumer-sentiment-december-2026/"
+    }
   ]
 }
