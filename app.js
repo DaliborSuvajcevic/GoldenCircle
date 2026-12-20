@@ -822,13 +822,13 @@ const DS = {
     return `<p class="dgreet">${hi}, <b>${esc(callName())}</b>. ${sub}</p>
     ${stepCard()}
     <div class="dstats">
-      <a class="card dstat2" href="#disciplina"><div class="dht"><b>Zadaci danas</b><span>Disciplina</span></div>
+      <a class="card dstat2" href="#disciplina"><div class="dsh"><span class="dsi">${dIco('disciplina', 18)}</span><span class="dpl">Disciplina ›</span></div><b class="dsl">Zadaci danas</b>
         <div class="dbig">${dn}<small> od ${tot}</small></div><p class="dsm">${tot ? `<em>${Math.round(p)}%</em> urađeno danas` : 'Dodaj prvi zadatak za danas'}</p>
         <div class="dprog2"><i style="width:${tot ? p : 0}%"></i></div></a>
-      <a class="card dstat2" href="#disciplina"><div class="dht"><b>Niz dana</b><span>Istorija</span></div>
+      <a class="card dstat2" href="#disciplina"><div class="dsh"><span class="dsi">${dIco('krug', 18)}</span><span class="dpl">Istorija ›</span></div><b class="dsl">Niz dana</b>
         <div class="dbig">${st}<small> ${st === 1 ? 'dan' : 'dana'}</small></div><p class="dsm">Minimum ispunjen <em>${metN} od ${wd + 1}</em> ${wd + 1 === 1 ? 'dan' : 'dana'} ove nedelje${w == null ? '' : ` · prosek ${w}%`}</p>
         <div class="d7">${days.map((x, i) => `<i class="${x}" title="${['Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub', 'Ned'][i]}"></i>`).join('')}</div></a>
-      <a class="card dstat2" href="#dnevnik"><div class="dht"><b>Trading danas</b><span>Dnevnik</span></div>
+      <a class="card dstat2" href="#dnevnik"><div class="dsh"><span class="dsi">${dIco('trading', 18)}</span><span class="dpl">Dnevnik ›</span></div><b class="dsl">Trading danas</b>
         ${j && j.started ? `<div class="dbig">${pnl >= 0 ? '+' : '−'}${nf(Math.abs(pnl), 0)}<small> $</small></div><p class="dsm"><em>${j.todayCount}</em> od ${j.maxTrades} trejdova · rizik ${nf(j.todayRisk, 1)}%</p>
           <div class="dprog2"><i style="width:${Math.min(100, j.todayCount / j.maxTrades * 100)}%"></i></div>`
           : `<div class="dbig">0<small> trejdova</small></div><p class="dsm">Upiši prvi trejd u dnevnik</p><div class="dprog2"><i style="width:0"></i></div>`}</a>
@@ -1057,7 +1057,7 @@ const fit = () => {
   if (!de.classList.contains('desk') || b.classList.contains('embed-open') || b.classList.contains('auth-open')) return;
   const pl = parseFloat(getComputedStyle(view).paddingLeft) || 0;
   for (let i = 0; i < 3; i++) {
-    const z = parseFloat(view.style.zoom) || 1, H = view.parentElement.clientHeight;
+    const z = parseFloat(view.style.zoom) || 1, cs = getComputedStyle(view), H = view.parentElement.clientHeight - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom);
     const need = view.scrollHeight * z;
     if (need <= H + 1) break;
     const nz = z * H / need;

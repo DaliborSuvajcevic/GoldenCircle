@@ -809,3 +809,31 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .dc-edukacija.dcols>*,.dc-mindset.dcols>*{margin-bottom:22px}
   .ddalt{max-width:1180px}
 }
+
+/* ---------- računar v3.2: sadržaj u jednom panelu, kompaktne kartice unutra ---------- */
+@media (min-width:1024px){
+  .shell,html.desk .shell{background:#0B0B0B}
+  #view,body:not(.embed-open) #view{margin:14px 14px 14px 240px;padding:26px 30px 30px;border-radius:24px;background:var(--bg);border:1px solid #1E1E1E;gap:18px;height:calc(100vh - 28px)}
+  [data-theme=light] #view{border-color:#E4DCCB}
+  [data-theme=light] .shell{background:#0B0B0B}
+  body.embed-open #view{margin:0 0 0 240px;border-radius:0;border:0;padding:0;height:100vh}
+  #view>*{max-width:1240px}
+  #view .card{border-radius:16px;padding:18px 20px;background:var(--card);border:1px solid var(--line)}
+  :root:not([data-theme=light]){--card:#181818;--line:#262626}
+  .dstats,.dmain2,.dg2x,.dprods,.dkrug,.dstack,.dcolr{gap:14px}
+  #view .dc-vesti{gap:14px}
+  .dsh{display:flex;align-items:center;justify-content:space-between}
+  .dsi{width:36px;height:36px;border-radius:50%;background:var(--hi);color:var(--goldText);display:grid;place-items:center}
+  .dpl{font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--ink);color:var(--bg)}
+  .dstat2:hover .dpl{background:#FFB132;color:#111111}
+  .dsl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:16px}
+  #view .dstat2 .dbig{margin-top:2px;font-size:30px}
+  .dgreet{margin-top:-8px}
+}
+@media (min-width:1024px){
+  #view .card.dmc{background:#F7F3EA;border-color:#F7F3EA}
+  [data-theme=light] #view .card.dmc{background:#111111;border-color:#111111}
+  #view .card.dprod.hi{background:#F7F3EA;border-color:#F7F3EA}
+  [data-theme=light] #view .card.dprod.hi{background:#111111;border-color:#111111}
+}
+@media (min-width:1024px){ #view .card.inv{background:var(--inv);color:var(--invInk);border-color:var(--inv)} #view .card.hi:not(.dprod){background:var(--hi)} }
