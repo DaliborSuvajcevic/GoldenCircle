@@ -838,8 +838,9 @@ const DS = {
         <div class="dtasks">${taskList(d)}</div>${addForm()}
       </section>
       <div class="dcolr">
-        <section class="card" aria-label="Vesti dana"><div class="dht"><b>Vesti dana</b><a href="#vesti">Sve vesti</a></div>
-          ${nw.length ? nw.map(x => `<a class="dnw2" href="#vesti"><span class="dsym">${esc(x.sym)}</span><b>${esc(x.title)}</b><small>${esc(x.source)} · ${esc(newsDate(news))}</small></a>`).join('') : `<p class="empty">${news === null ? 'Učitavam vesti…' : 'Vesti trenutno nisu dostupne.'}</p>`}
+        <section class="card dnews" aria-label="Vesti dana">
+          <div class="dsh"><span class="dnh"><span class="dsi">${dIco('vesti', 18)}</span><span><b>Vesti dana</b><small>${news ? esc(newsDate(news)) + (news.time ? ' · ' + esc(news.time) : '') : ''}</small></span></span><a class="dpl" href="#vesti">Sve vesti ›</a></div>
+          ${nw.length ? nw.map(x => `<a class="dnw3" href="#vesti"><span class="dsym">${esc(x.sym)}</span><b>${esc(x.title)}</b><p>${esc(x.text || '')}</p><small>${esc(x.source)}</small></a>`).join('') : `<p class="empty">${news === null ? 'Učitavam vesti…' : 'Vesti trenutno nisu dostupne.'}</p>`}
         </section>
         ${c ? `<a class="card dmc" href="#masterclass"><span><span class="eyebrow">GOLDEN MASTERCLASS</span><b>Strategija i mentorstvo</b><small>Prvih 10 kupaca 150 €, posle toga 250 €</small></span><span class="dmcb">Pogledaj</span></a>` : ''}
       </div>
