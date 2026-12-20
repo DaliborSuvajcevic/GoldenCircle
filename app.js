@@ -22,7 +22,7 @@ const LINKS = {
   clarity: 'https://goldenboyy.gumroad.com/l/wfoepq'
 };
 /* Golden Circle set ikonica: 24px mreža, linija 1.6, zaobljeni krajevi (icons/set/*.svg) */
-const ICONS = {"pocetna": "<path d=\"M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-4.5a2.5 2.5 0 0 0-5 0V20H5a1 1 0 0 1-1-1z\"/>", "disciplina": "<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M8.5 3.5v4M15.5 3.5v4M4 10h16M9.5 15l1.8 1.8 3.4-3.6\"/>", "trading": "<path d=\"M6.5 6v3M6.5 16v3M12 3v2M12 12v4M17.5 7.5v2.5M17.5 14v3.5\"/><rect x=\"5\" y=\"9\" width=\"3\" height=\"7\" rx=\".8\"/><rect x=\"10.5\" y=\"5\" width=\"3\" height=\"7\" rx=\".8\"/><rect x=\"16\" y=\"10\" width=\"3\" height=\"4\" rx=\".8\"/>", "biznis": "<rect x=\"3.5\" y=\"7.5\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17M12 11.5v2\"/>", "krug": "<circle cx=\"12.00\" cy=\"5.40\" r=\"2.2\"/><circle cx=\"18.66\" cy=\"10.24\" r=\"2.2\"/><circle cx=\"16.11\" cy=\"18.06\" r=\"2.2\"/><circle cx=\"7.89\" cy=\"18.06\" r=\"2.2\"/><circle cx=\"5.34\" cy=\"10.24\" r=\"2.2\"/><circle cx=\"12\" cy=\"12.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>", "vesti": "<path d=\"M17 18V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.5h-3\"/><path d=\"M7.5 9h6M7.5 12.5h6M7.5 16h3.5\"/>", "mindset": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M15 9l-1.8 4.2L9 15l1.8-4.2z\"/>", "masterclass": "<path d=\"M2.5 9.5 12 5l9.5 4.5L12 14z\"/><path d=\"M6.5 11.5V16c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.5M21.5 9.5v5\"/>", "kalkulator": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><rect x=\"8\" y=\"6\" width=\"8\" height=\"3.5\" rx=\".5\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>", "meni": "<path d=\"M4 7h16M4 12h16M4 17h10\"/>"};
+const ICONS = {"pocetna": "<path d=\"M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-4.5a2.5 2.5 0 0 0-5 0V20H5a1 1 0 0 1-1-1z\"/>", "disciplina": "<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M8.5 3.5v4M15.5 3.5v4M4 10h16M9.5 15l1.8 1.8 3.4-3.6\"/>", "trading": "<path d=\"M6.5 6v3M6.5 16v3M12 3v2M12 12v4M17.5 7.5v2.5M17.5 14v3.5\"/><rect x=\"5\" y=\"9\" width=\"3\" height=\"7\" rx=\".8\"/><rect x=\"10.5\" y=\"5\" width=\"3\" height=\"7\" rx=\".8\"/><rect x=\"16\" y=\"10\" width=\"3\" height=\"4\" rx=\".8\"/>", "biznis": "<rect x=\"3.5\" y=\"7.5\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17M12 11.5v2\"/>", "krug": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/>", "vesti": "<path d=\"M17 18V6a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9.5h-3\"/><path d=\"M7.5 9h6M7.5 12.5h6M7.5 16h3.5\"/>", "mindset": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M15 9l-1.8 4.2L9 15l1.8-4.2z\"/>", "masterclass": "<path d=\"M2.5 9.5 12 5l9.5 4.5L12 14z\"/><path d=\"M6.5 11.5V16c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.5M21.5 9.5v5\"/>", "kalkulator": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><rect x=\"8\" y=\"6\" width=\"8\" height=\"3.5\" rx=\".5\"/><path d=\"M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>", "meni": "<path d=\"M4 7h16M4 12h16M4 17h10\"/>"};
 const ico = k => `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">${ICONS[k]}</svg>`;
 const CHEV = '<svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 const CHECK = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
@@ -779,14 +779,9 @@ const DESK = matchMedia('(min-width: 1024px)');
 const isDesk = () => DESK.matches;
 const deskAct = () => EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'edukacija' ? 'trading' : current);
 const dateLong = () => new Date().toLocaleDateString('sr-Latn-RS', {weekday: 'long', day: 'numeric', month: 'long'});
-const deskTop = () => {
-  const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'edukacija' ? 'trading' : current === 'mindset' ? 'pocetna' : current);
-  const light = gc.theme === 'light';
-  return `<header class="dtop"><nav class="dtabs" aria-label="Brzi meni">${[['pocetna', 'Početna'], ['disciplina', 'Disciplina'], ['trading', 'Trading'], ['vesti', 'Vesti']].map(([k, n]) => `<a href="#${k}"${k === act ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-    <span class="dsp"></span><span class="date">${dateLong()}</span>
-    <div class="dseg" role="group" aria-label="Tema"><button type="button" data-a="theme" data-v="light" aria-pressed="${light}">Svetla</button><button type="button" data-a="theme" data-v="dark" aria-pressed="${!light}">Tamna</button></div>
-    <a class="dmenu${current === 'meni' ? ' on' : ''}" href="#meni" aria-label="Meni i podešavanja" title="Meni i podešavanja"><span class="dav">${esc((String(gc.name || '').trim()[0] || '·').toLocaleUpperCase('sr-Latn'))}</span><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.meni}</svg></a></header>`;
-};
+const DTITLE = {pocetna: 'Početna', disciplina: 'Disciplina', trading: 'Trading', vesti: 'Vesti', edukacija: 'Edukacija', biznis: 'Biznis', krug: 'Krug', masterclass: 'Masterclass', mindset: 'Mindset', meni: 'Podešavanja'};
+const deskTop = () => `<header class="dtop"><h1 class="dtitle">${DTITLE[current] || ''}</h1><span class="dsp"></span><span class="date">${dateLong()}</span>
+    <button type="button" class="dkb" data-a="focus-add">+ Zadatak</button><a class="dkb gold" href="#dnevnik">+ Novi trejd</a></header>`;
 const dIco = (k, s = 22) => `<svg class="dico" aria-hidden="true" viewBox="0 0 24 24" width="${s}" height="${s}">${ICONS[k]}</svg>`;
 const ring = (p, label, sub, cls = '') => {
   const r = 26, c = 2 * Math.PI * r, v = p == null ? 0 : Math.max(0, Math.min(100, p));
@@ -814,42 +809,39 @@ const DS = {
     const h = new Date().getHours();
     const hi = h < 12 ? 'Dobro jutro' : h < 18 ? 'Dobar dan' : 'Dobro veče';
     const d = pDay(today()) || pNew(today());
-    const s = sessions(), j = journal(), c = campaign(), w = week(), st = streak();
-    const sub = s.noTrade ? 'Danas nema trgovanja. Iskoristi dan za pregled i plan za sledeću nedelju.'
+    const s = sessions(), j = journal(), c = campaign(), w = week(), st = streak(), min = pSettings().minDay;
+    const sub = s.noTrade ? 'Danas nema trgovanja, iskoristi dan za pregled i plan za sledeću nedelju.'
       : s.active ? `${s.active.name} sesija je u toku, još ${dur(s.active.to - belgrade().min)}.`
       : s.next ? `${s.next.name} sesija počinje za ${dur(s.next.from - belgrade().min)}.` : 'Sesije su završene za danas. Vreme za dnevnik i večernji pregled.';
     const nw = news ? news.instruments.map(ins => ins.items && ins.items[0] ? {sym: ins.symbol, ...ins.items[0]} : null).filter(Boolean).slice(0, 2) : [];
-    return `<section class="dhero">
-      <div><h1 class="dh1">${hi}, <i>${esc(callName())}.</i><br>Šta je plan za danas?</h1><p class="sub dsub">${sub}</p></div>
-      <div class="dqa">
-        <button type="button" class="dq dash" data-a="focus-add"><span class="dsq solid">+</span>Novi zadatak</button>
-        <a class="dq" href="#dnevnik"><span class="dsq">${dIco('trading')}</span><span><b>Novi trejd</b><small>Upis u dnevnik</small></span></a>
-        <a class="dq" href="#trading"><span class="dsq">${dIco('kalkulator')}</span><span><b>Kalkulator</b><small>Veličina pozicije XAU/USD</small></span></a>
-        <a class="dq" href="#mindset"><span class="dsq">${dIco('mindset')}</span><span><b>Mindset</b><small>Principi i navike</small></span></a>
-      </div></section>
+    const t = today(), wd = (new Date(t + 'T12:00').getDay() + 6) % 7, mon = addDays(t, -wd);
+    const days = [0, 1, 2, 3, 4, 5, 6].map(i => { const k = addDays(mon, i); return k > t ? '' : k === t ? (okDay(k, min) ? 'g' : 'n') : okDay(k, min) ? 'f' : ''; });
+    const metN = days.filter(x => x === 'f' || x === 'g').length;
+    const p = pct(d), dn = doneN(d), tot = d.tasks.length;
+    const pnl = j ? j.todayPnl : 0;
+    return `<p class="dgreet">${hi}, <b>${esc(callName())}</b>. ${sub}</p>
     ${stepCard()}
-    <div class="dg3 dfill">
-      <section class="card" aria-label="Vesti dana"><div class="dht"><b>Vesti dana</b><a href="#vesti">Sve vesti</a></div>
-        ${nw.length ? nw.map((x, i) => `<a class="dnw${i === 0 ? ' front' : ''}" href="#vesti"><span class="dsym">${esc(x.sym)}</span><b>${esc(x.title)}</b>${i === 0 ? `<small>${esc(x.source)} · ${esc(newsDate(news))}</small>` : ''}</a>`).join('') : `<p class="empty">${news === null ? 'Učitavam vesti…' : 'Vesti trenutno nisu dostupne.'}</p>`}
-      </section>
-      <section class="card" aria-label="Poslednji trejdovi"><div class="dht"><b>Poslednji trejdovi</b><a href="#dnevnik">Dnevnik</a></div>
-        ${j && j.last.length ? `<div class="dmini"><span><small>Danas</small><b>${j.todayCount} / ${j.maxTrades}</b></span><span><small>Rizik</small><b>${nf(j.todayRisk, 1)}%</b></span><span><small>P/L</small><b class="${j.todayPnl >= 0 ? 'gold' : ''}">${j.todayPnl >= 0 ? '+' : '−'}${nf(Math.abs(j.todayPnl), 0)} $</b></span></div>${tradeRows(j)}`
-          : `<div class="dempty"><span class="dsq">${dIco('trading', 22)}</span><b>Još nema trejdova</b><small>Upiši prvi trejd i ovde ćeš videti rezultat dana.</small></div>`}
-        <a class="dadd" href="#dnevnik"><span class="dsq solid sm">+</span>Dodaj trejd</a>
-      </section>
-      <section class="card" aria-label="Kalendar"><div class="dht"><b>${['Januar','Februar','Mart','April','Maj','Jun','Jul','Avgust','Septembar','Oktobar','Novembar','Decembar'][new Date().getMonth()]} ${new Date().getFullYear()}</b><a href="#vesti">Kalendar</a></div>
-        ${weekStrip()}${calItems()}
-      </section>
+    <div class="dstats">
+      <a class="card dstat2" href="#disciplina"><div class="dht"><b>Zadaci danas</b><span>Disciplina</span></div>
+        <div class="dbig">${dn}<small> od ${tot}</small></div><p class="dsm">${tot ? `<em>${Math.round(p)}%</em> urađeno danas` : 'Dodaj prvi zadatak za danas'}</p>
+        <div class="dprog2"><i style="width:${tot ? p : 0}%"></i></div></a>
+      <a class="card dstat2" href="#disciplina"><div class="dht"><b>Niz dana</b><span>Istorija</span></div>
+        <div class="dbig">${st}<small> ${st === 1 ? 'dan' : 'dana'}</small></div><p class="dsm">Minimum ispunjen <em>${metN} od ${wd + 1}</em> ${wd + 1 === 1 ? 'dan' : 'dana'} ove nedelje${w == null ? '' : ` · prosek ${w}%`}</p>
+        <div class="d7">${days.map((x, i) => `<i class="${x}" title="${['Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub', 'Ned'][i]}"></i>`).join('')}</div></a>
+      <a class="card dstat2" href="#dnevnik"><div class="dht"><b>Trading danas</b><span>Dnevnik</span></div>
+        ${j && j.started ? `<div class="dbig">${pnl >= 0 ? '+' : '−'}${nf(Math.abs(pnl), 0)}<small> $</small></div><p class="dsm"><em>${j.todayCount}</em> od ${j.maxTrades} trejdova · rizik ${nf(j.todayRisk, 1)}%</p>
+          <div class="dprog2"><i style="width:${Math.min(100, j.todayCount / j.maxTrades * 100)}%"></i></div>`
+          : `<div class="dbig">0<small> trejdova</small></div><p class="dsm">Upiši prvi trejd u dnevnik</p><div class="dprog2"><i style="width:0"></i></div>`}</a>
     </div>
-    <div class="dg3b dfill">
-      <section class="card" aria-label="Zadaci za danas"><div class="dht"><b>Zadaci za danas</b><a href="#disciplina">Disciplina</a></div>
+    <div class="dmain2 dfill">
+      <section class="card" aria-label="Zadaci za danas"><div class="dht"><b>Zadaci za danas</b><a href="#disciplina">Sve</a></div>
         <div class="dtasks">${taskList(d)}</div>${addForm()}
       </section>
-      ${c ? `<a class="dpromo" href="#masterclass"><span class="dsq dark">${dIco('masterclass', 28)}</span><b>Golden Masterclass</b><small>Prvih 10 kupaca: 150 €.<br>Posle toga 250 €.</small><span class="dbtn">Pogledaj ponudu</span></a>`
-        : `<a class="dpromo" href="#biznis"><span class="dsq dark">${dIco('biznis', 28)}</span><b>Proizvodi brenda</b><small>Masterclass, Golden Clarity<br>i Golden Starter Kit.</small><span class="dbtn">Pogledaj</span></a>`}
       <div class="dcolr">
-        <div class="dduo">${ring(pct(d), 'DANAS', `${doneN(d)} od ${d.tasks.length} zadataka`)}${ring(w, 'NEDELJA', `Niz: ${st} ${st === 1 ? 'dan' : 'dana'}`, 'alt')}</div>
-        <a class="card inv offer-card" href="#mindset" aria-label="Misao dana, otvori Mindset"><span class="eyebrow">MISAO DANA</span><p class="quote">${THOUGHTS[dayOfYear() % THOUGHTS.length]}</p></a>
+        <section class="card" aria-label="Vesti dana"><div class="dht"><b>Vesti dana</b><a href="#vesti">Sve vesti</a></div>
+          ${nw.length ? nw.map(x => `<a class="dnw2" href="#vesti"><span class="dsym">${esc(x.sym)}</span><b>${esc(x.title)}</b><small>${esc(x.source)} · ${esc(newsDate(news))}</small></a>`).join('') : `<p class="empty">${news === null ? 'Učitavam vesti…' : 'Vesti trenutno nisu dostupne.'}</p>`}
+        </section>
+        ${c ? `<a class="card dmc" href="#masterclass"><span><span class="eyebrow">GOLDEN MASTERCLASS</span><b>Strategija i mentorstvo</b><small>Prvih 10 kupaca 150 €, posle toga 250 €</small></span><span class="dmcb">Pogledaj</span></a>` : ''}
       </div>
     </div>`;
   },
@@ -935,10 +927,10 @@ DS.krug = () => {
     <section class="card dkhero"><img src="crown.png" alt="The Golden Circle kruna"><h1 class="dh1">Build the person.<br><i>Build the life.</i></h1><p class="sub dsub">Pet koraka The Golden Circle. Svaki gradi sledeći.</p>
       <div class="dpath">${pillars.map(([p, d], i) => `<div><i>${i + 1}</i><span><b>${p}</b><small>${d}</small></span></div>`).join('')}</div></section>
     <section class="dtiles" aria-label="Ekosistem">
-      ${tile('#snake', false, dIco('krug', 22), 'Snake', 'Igra The Golden Circle')}
-      ${tile(LINKS.discord, true, dIco('mindset', 22), 'Discord', 'Zajednica The Golden Circle')}
-      ${tile(LINKS.instagram, true, dIco('vesti', 22), 'Instagram', '@onegoldenboyy')}
-      ${tile('#kartica', false, dIco('biznis', 22), 'Kontakt', 'Digitalna kartica')}
+      ${tile('#snake', false, `<svg class="dico" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M4 16c0-3 3-3 5-3s5 0 5-3-3-3-5-3"/><path d="M14 10c3 0 6 1 6 4s-3 4-6 4H8"/><circle cx="8.5" cy="7" r=".6"/></svg>`, 'Snake', 'Igra The Golden Circle')}
+      ${tile(LINKS.discord, true, `<svg class="dico" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M7 7c3-1 7-1 10 0l2 9c-2 1.5-4 2-4 2l-1-2c-1 .3-3 .3-4 0l-1 2s-2-.5-4-2z"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/></svg>`, 'Discord', 'Zajednica The Golden Circle')}
+      ${tile(LINKS.instagram, true, `<svg class="dico" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5h.01"/></svg>`, 'Instagram', '@onegoldenboyy')}
+      ${tile('#kartica', false, `<svg class="dico" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><rect x="3.5" y="6" width="17" height="12" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M14 10h4M14 13h3"/></svg>`, 'Kontakt', 'Digitalna kartica')}
     </section></div>`;
 };
 DS.biznis = () => {
@@ -951,9 +943,12 @@ DS.biznis = () => {
   <div class="dprods">${P.map(([h, ext, ic, n, d, pr, cta, hi]) => `<a class="dprod${hi ? ' hi' : ''}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="dsq${hi ? ' dark' : ''}">${dIco(ic, 26)}</span><b>${n}</b><small>${d}</small><span class="dprice">${pr}</span><span class="dbtn2">${cta}</span></a>`).join('')}</div>`;
 };
 const railSync = () => {
-  const act = deskAct();
-  document.querySelectorAll('.rail a[data-tab]').forEach(a => a.dataset.tab === act ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const av = $('#rail-av'); if (av) av.textContent = (String(gc.name || '').trim()[0] || '·').toLocaleUpperCase('sr-Latn');
+  const act = current === 'meni' ? 'meni' : current === 'masterclass' ? 'biznis' : current === 'mindset' ? 'pocetna' : (EMBEDS[current] || current);
+  let on = null;
+  document.querySelectorAll('.rail a[data-tab]').forEach(a => { if (a.dataset.tab === act) { a.setAttribute('aria-current', 'page'); on = a; } else a.removeAttribute('aria-current'); });
+  const sp = $('.rail-spot'); if (sp) { sp.style.opacity = on ? 1 : 0; if (on) sp.style.transform = `translateY(${on.offsetTop}px)`; }
+  const nm = String(gc.name || '').trim();
+  const av = $('#rail-av'); if (av) av.innerHTML = `<span class="dav">${esc((nm[0] || '·').toLocaleUpperCase('sr-Latn'))}</span><span><b>${esc(nm.split(/\s+/)[0] || 'Nalog')}</b><small>${gc.theme === 'light' ? 'Svetla tema' : 'Tamna tema'}</small></span>`;
 };
 
 /* ---------- nalog: prijava, registracija, nova lozinka ---------- */
@@ -1160,7 +1155,7 @@ view.addEventListener('click', e => {
   } else if (a === 'tpl-del') {
     const s = pSettingsRaw(); s.template.splice(+b.dataset.i, 1); write(P + 'settings', s); render(true);
   } else if (a === 'focus-add') {
-    $('#nt')?.focus();
+    if ($('#nt')) $('#nt').focus(); else { location.hash = '#pocetna'; setTimeout(() => $('#nt')?.focus(), 120); }
   } else if (a === 'theme') {
     gc.theme = b.dataset.v === 'light' ? 'light' : 'dark'; saveGc(); applyTheme(); render(true);
   }
