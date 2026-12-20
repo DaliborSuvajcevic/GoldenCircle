@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@500;600&display=swap">
+<title>Lekcija 1 · Svećica</title>
+<style>
+:root{--bg:#111111;--card:#1A1A1A;--line:#2B2B2B;--gold:#FFB132;--cream:#F7F3EA;--muted:#A39B8B;--red:#E07A5F;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:44px;height:auto}
+.top small{font-size:13px;color:var(--gold);font-weight:600;display:block}
+.top b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px}
+.nav{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -16px 16px;padding:0 16px 4px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;scroll-snap-align:start;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.nav button.on{background:var(--gold);border-color:var(--gold);color:#111}
+.nav span{opacity:.6;margin-right:6px}
+h2{font-size:32px;line-height:1.08;margin-bottom:6px}
+.lead{color:var(--muted);font-size:16px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:0 16px;border-radius:10px;background:var(--gold);color:#111;font-weight:700;font-size:14px}
+.ghost{padding:0 14px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.chip{padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(255,177,50,.08)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:12px}
+.seg button{border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);padding:0 4px}
+.seg button.on{border-color:var(--gold);color:var(--gold)}
+input[type=range]{flex:1;accent-color:var(--gold);min-height:44px}
+.txt{font-size:16px}
+.txt b{color:var(--gold)}
+.muted{color:var(--muted)}
+.g{color:var(--gold)}.r{color:var(--red)}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.pager button{flex:1}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.step{min-height:72px;margin-top:12px;font-size:16px}
+.step b{display:block;color:var(--gold);font-weight:700;margin-bottom:2px}
+
+
+.sl{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:14px}
+.sl output{text-align:right;color:var(--gold);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:8px 4px;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:16px;color:var(--cream)}
+
+
+.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ans.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ans button{border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;padding:6px}
+.ans button.ok{border-color:var(--gold);background:rgba(255,177,50,.12);color:var(--gold)}
+.ans button.bad{border-color:var(--red);color:var(--red)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;text-align:center}
+.score div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px}
+.score b{display:block;font-size:20px;color:var(--gold)}
+.score span{font-size:12px;color:var(--muted)}
+.fb{margin-top:12px;font-size:15px}
+.seq{font-family:ui-monospace,Menlo,monospace;font-size:16px;margin-bottom:8px}
+.rule{margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+
+
+.tfl{display:grid;gap:6px;margin-top:12px}
+.tfl button{display:flex;justify-content:space-between;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-weight:600}
+.tfl button.on{border-color:var(--gold);color:var(--gold)}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.1;margin-top:10px}
+
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.fields input[type=number]{font:inherit;font-size:16px;color:var(--cream);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
+.calc{margin-top:14px;display:grid;gap:6px}
+.calc div{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.calc div b{font-family:ui-monospace,Menlo,monospace}
+.calc .res{border-color:var(--gold)}
+.calc .res b{color:var(--gold);font-size:20px}
+
+.eyebrow{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:6px}</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Golden Masterclass · Lekcija 1 od 8</p>
+<h2>Svećica</h2>
+<p class="lead">Svaka svećica ima telo i fitilje. Vrh fitilja je gornja likvidnost, dno fitilja donja likvidnost. Pomeraj vrednosti i gledaj kako se menja.</p>
+<div class="card">
+  <svg id="cv" viewBox="0 0 360 250" role="img" aria-label="Anatomija svećice"></svg>
+  <div class="stats" id="cstats"></div>
+  <div class="row" style="flex-direction:column;align-items:stretch;gap:0">
+    <label class="sl">Otvaranje<input type="range" id="so" min="5" max="95" value="40"><output id="vo"></output></label>
+    <label class="sl">Zatvaranje<input type="range" id="sc" min="5" max="95" value="70"><output id="vc"></output></label>
+    <label class="sl">Vrh (high)<input type="range" id="sh" min="5" max="100" value="85"><output id="vh"></output></label>
+    <label class="sl">Dno (low)<input type="range" id="slw" min="0" max="95" value="22"><output id="vl"></output></label>
+  </div>
+  <div class="row" id="cpre">
+    <button class="chip" data-p="35,75,82,30">Bullish</button>
+    <button class="chip" data-p="75,35,80,28">Bearish</button>
+    <button class="chip" data-p="52,53,82,24">Doji</button>
+    <button class="chip" data-p="70,78,80,18">Dugačak donji fitilj</button>
+  </div>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">Edukativni sadržaj, nije finansijski savet. Trgovanje nosi rizik gubitka novca.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1));
+const GOLD='#FFB132',CREAM='#F7F3EA',RED='#E07A5F',MUT='#A39B8B',BG='#111111',BEAR='#CFC6B4',LINE='#2B2B2B';
+const fmt=(v,d=2)=>v.toLocaleString('sr-RS',{minimumFractionDigits:0,maximumFractionDigits:d});
+function cnd(x,bw,o,h,l,c,y){const up=c>=o,col=up?GOLD:BEAR,t=y(Math.max(o,c)),bh=Math.max(1.5,Math.abs(y(o)-y(c)));
+  return `<line x1="${x}" x2="${x}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x-bw/2}" y="${t}" width="${bw}" height="${bh}" rx="1.5" fill="${up?GOLD:BG}" stroke="${col}" stroke-width="1.2"/>`;}
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" fill="${o.c||CREAM}" font-size="${o.s||11}" font-weight="${o.w||700}" text-anchor="${o.a||'start'}" font-family="Inter,sans-serif">${s}</text>`;
+const dot=(x,y,c=GOLD,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".9" stroke="${BG}" stroke-width="2"/>`;
+const poly=(pts,c=CREAM,w=1.6,d='')=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${d?`stroke-dasharray="${d}"`:''} points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+const ln=(x1,y1,x2,y2,c=CREAM,w=1,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const grid=(W,H)=>[1,2,3].map(i=>ln(0,H*i/4,W,H*i/4,'#1F1F1F')).join('');
+
+/* ---------- 1 SVEĆICA ---------- */
+const cs={o:40,c:70,h:85,l:22};
+function drawC(){
+  const o=cs.o,c=cs.c,h=Math.max(cs.h,o,c),l=Math.min(cs.l,o,c);
+  const y=v=>230-v*2,x=150,bw=60,up=c>=o;
+  let s=grid(360,250);
+  s+=cnd(x,bw,o,h,l,c,y);
+  const bt=Math.max(o,c),bb=Math.min(o,c);
+  s+=ln(x+6,y(h),206,y(h),GOLD,1,'3 3')+T(212,y(h)+4,'Gornja likvidnost',{c:GOLD});
+  s+=ln(x+6,y(l),206,y(l),GOLD,1,'3 3')+T(212,y(l)+4,'Donja likvidnost',{c:GOLD});
+  s+=T(x+bw/2+10,y((bt+bb)/2)+4,'Telo',{c:CREAM,w:600});
+  s+=T(x-bw/2-10,y(o)+4,'Otvaranje',{a:'end',c:MUT,w:600})+T(x-bw/2-10,y(c)+(Math.abs(o-c)<6?(c>o?-10:14):4),'Zatvaranje',{a:'end',c:MUT,w:600});
+  $('cv').innerHTML=s;
+  ['o','c','h','l'].forEach(k=>$('v'+k).textContent={o,c,h,l}[k]);
+  $('cstats').innerHTML=`<div>Tip<b class="${up?'g':''}">${o===c?'Doji':up?'Bullish':'Bearish'}</b></div><div>Gornji fitilj<b>${h-bt}</b></div><div>Donji fitilj<b>${bb-l}</b></div>`;
+}
+[['so','o'],['sc','c'],['sh','h'],['slw','l']].forEach(([id,k])=>$(id).addEventListener('input',e=>{cs[k]=+e.target.value;drawC();}));
+$('cpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;const [o,c,h,l]=b.dataset.p.split(',').map(Number);Object.assign(cs,{o,c,h,l});$('so').value=o;$('sc').value=c;$('sh').value=h;$('slw').value=l;drawC();};
+drawC();
+
+}
+</script>
+</body>
+</html>

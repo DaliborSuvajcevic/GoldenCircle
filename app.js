@@ -122,9 +122,9 @@ const CAMPAIGN = {spots: 10};
 const DM = 'https://ig.me/m/onegoldenboyy';
 const OFFERS = [
   {id: 'beta', name: 'Masterclass + mentorstvo', price: '150 €', old: '', when: 'Samo za prvih 10 kupaca, uz kod PRVIH10', tag: 'PRVIH 10', code: 'PRVIH10', url: 'https://goldenboyy.gumroad.com/l/nwidl/PRVIH10', cta: 'Kupi za 150 €',
-   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Samo 10 mesta']},
+   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Edukacija u aplikaciji: 8 interaktivnih lekcija', 'Samo 10 mesta']},
   {id: 'main', name: 'Masterclass + mentorstvo', price: '250 €', old: '', when: 'Cena za sve kupce posle prvih 10', tag: 'REDOVNA CENA', url: 'https://goldenboyy.gumroad.com/l/nwidl', cta: 'Kupi za 250 €',
-   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat']}
+   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Edukacija u aplikaciji: 8 interaktivnih lekcija']}
 ];
 const offerOpen = () => true;
 const campaign = () => ({spots: CAMPAIGN.spots});
@@ -220,6 +220,57 @@ const embed = (label, url, back, title) => `<div class="embed-top"><a class="rou
   <iframe class="embed" src="${url}" title="${title}" loading="eager"></iframe>`;
 const EMBEDS = Object.assign(Object.create(null), {dnevnik: 'trading', kartica: 'krug', snake: 'krug'});
 
+/* ---------- EDUKACIJA (Golden Masterclass lekcije) ----------
+   Lekcije 1 i 2 su javne (edukacija/N.html). Lekcije 3 do 8 su u bazi (edu_lessons) i baza ih daje
+   samo nalogu čiji mail ima aktivan pristup (entitlements, upisuje ga Gumroad funkcija posle kupovine).
+   Lekcija se prikazuje u iframe-u sa sandbox="allow-scripts", bez pristupa podacima aplikacije. */
+const EDU = [
+  ['Svećica', 'Telo, fitilji i likvidnost'],
+  ['Trend i struktura', 'HH, HL, LL, LH i range, sa vežbom'],
+  ['Formacije svećica', 'Engulfing, morning i evening star'],
+  ['Osnovni pojmovi', 'BOS, CHoCH, likvidnost i FVG'],
+  ['Potvrda promene BOS', 'Od pada do ulaza iz zone 85%'],
+  ['Order Block i likvidnost', 'Uzimanje likvidnosti i ulaz u OB'],
+  ['Timeframe pravilo', 'Koliko svećica ima u kom TF-u'],
+  ['Rizik i veličina lota', 'Kalkulator rizika, lota i RR']];
+const EDU_FREE = 2;
+for (let i = 1; i <= EDU.length; i++) EMBEDS['l' + i] = 'trading';
+const edu = {access: null, busy: false, cache: Object.create(null)};
+const eduCheck = () => {
+  if (edu.access !== null || edu.busy) return;
+  edu.busy = true;
+  GCSync.eduAccess().catch(() => false).then(a => { edu.access = !!a; edu.busy = false; if (current === 'edukacija' || /^l\d$/.test(current)) render(true); });
+};
+const eduCard = () => `<a class="card offer-card slim" href="#edukacija" aria-label="Edukacija, Golden Masterclass lekcije">
+      <span style="min-width:0"><span class="eyebrow">${ico('masterclass')}EDUKACIJA</span>
+      <span class="serif" style="font-size:19px;display:block;margin-top:4px">${EDU.length} interaktivnih lekcija</span>
+      <span class="muted" style="font-size:13px">Svećice, struktura, BOS, OB, rizik</span></span>
+      ${CHEV}
+    </a>`;
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
+const eduTop = (n) => `<div class="embed-top"><a class="round" href="#edukacija" aria-label="Nazad na Edukaciju"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <span class="eyebrow">LEKCIJA ${n} OD ${EDU.length}</span><img src="crown.png" alt="The Golden Circle kruna" style="width:30px;height:30px;object-fit:contain"></div>`;
+const eduLesson = n => {
+  const t = EDU[n - 1][0];
+  if (n <= EDU_FREE) return eduTop(n) + `<iframe class="embed" sandbox="allow-scripts" src="edukacija/${n}.html?v=1" title="Lekcija ${n}: ${t}"></iframe>`;
+  eduCheck();
+  if (edu.access === null) return eduTop(n) + '<div class="edu-lock"><p class="muted">Proveravam pristup…</p></div>';
+  if (!edu.access) return eduTop(n) + `<div class="edu-lock">${LOCK}<h2 class="serif">${esc(t)}</h2>
+      <p class="muted">Ova lekcija je deo Golden Masterclassa. Lekcije 1 i 2 su besplatne.</p>
+      <a class="btn" href="#masterclass">Pogledaj Masterclass</a>
+      <p class="muted" style="font-size:12px">Već si kupio? Prijavi se u aplikaciju istim mailom koji si koristio na Gumroadu.</p></div>`;
+  return eduTop(n) + `<iframe class="embed" sandbox="allow-scripts" data-edu="${n}" title="Lekcija ${n}: ${esc(t)}"></iframe>`;
+};
+const eduFill = () => {
+  const fr = view.querySelector('iframe[data-edu]'); if (!fr) return;
+  const n = +fr.dataset.edu;
+  const put = h => { if (fr.isConnected) fr.srcdoc = h; };
+  if (edu.cache[n]) return put(edu.cache[n]);
+  GCSync.eduLesson(n).then(h => { edu.cache[n] = h; put(h); })
+    .catch(() => { if (fr.isConnected) fr.outerHTML = '<div class="edu-lock"><p class="muted">Lekcija trenutno ne može da se učita. Proveri internet i pokušaj ponovo.</p></div>'; });
+};
+
+
 
 /* ---------- vokativ (pravilo brenda: ime u obraćanju uvek u vokativu) ---------- */
 const KEEP_A = ['ana','anja','sanja','tanja','lena','ena','nina','tina','ina','ema','sara','lara','mia','lea','iva','eva','una','ida','nika','mila','jana','dina','kaja','luka','saša','maša','daša'];
@@ -297,6 +348,8 @@ const pushSet = async (kind, on) => {
 };
 
 const screens = {
+  l1: () => eduLesson(1), l2: () => eduLesson(2), l3: () => eduLesson(3), l4: () => eduLesson(4),
+  l5: () => eduLesson(5), l6: () => eduLesson(6), l7: () => eduLesson(7), l8: () => eduLesson(8),
   pocetna() {
     const h = new Date().getHours();
     const hi = h < 12 ? 'Dobro jutro' : h < 18 ? 'Dobar dan' : 'Dobro veče';
@@ -450,6 +503,7 @@ const screens = {
         : '<p class="empty">Dnevnik nema podataka na ovom uređaju. Unosi se pojavljuju ovde kad aplikacija i dnevnik rade na istoj adresi.</p>'}
       <a class="btn ghost" href="#dnevnik">Novi unos</a>
     </section>
+    ${eduCard()}
     <p class="muted" style="font-size:12px;margin:0">Alati su edukativni i nisu finansijski savet. Proveri vrednosti kod brokera pre ulaska.</p>`;
   },
 
@@ -508,6 +562,26 @@ const screens = {
   dnevnik() { return embed('TRADING JOURNAL', LINKS.journal, 'trading', 'Golden Trading Journal'); },
   kartica() { return embed('KONTAKT', LINKS.card, 'krug', 'Digitalna kartica'); },
   snake() { return embed('SNAKE', LINKS.snake, 'krug', 'Snake'); },
+
+  edukacija() {
+    eduCheck();
+    const a = edu.access;
+    return `<header class="top"><a class="round" href="#trading" aria-label="Nazad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <span class="eyebrow">EDUKACIJA</span><img src="crown.png" alt="The Golden Circle kruna"></header>
+    <div><h1>Edukacija</h1><p class="sub">Golden Masterclass · ${EDU.length} interaktivnih lekcija</p></div>
+    ${a === false ? `<section class="card hi" aria-label="Pristup">
+      <span class="eyebrow">${ico('masterclass')}PRISTUP</span>
+      <span style="font-size:14px">Lekcije 1 i 2 su besplatne. Svih ${EDU.length} lekcija dobijaš uz Golden Masterclass.</span>
+      <a class="btn" href="#masterclass">Pogledaj Masterclass</a>
+      <span class="muted" style="font-size:12px">Već si kupio? Prijavi se u aplikaciju istim mailom koji si koristio na Gumroadu.</span>
+    </section>` : ''}
+    <section class="list" aria-label="Lekcije">
+      <span class="eyebrow">LEKCIJE</span>
+      ${EDU.map(([t, d], i) => { const n = i + 1, open = n <= EDU_FREE || a;
+        return `<a class="item" href="#l${n}"><span class="t"><b>${n}. ${t}</b><small>${d}</small></span><span class="p">${n <= EDU_FREE && !a ? 'Besplatno' : open ? CHEV : a === null ? '' : LOCK}</span></a>`; }).join('')}
+    </section>
+    <p class="muted" style="font-size:12px;margin:0">Edukativni sadržaj, nije finansijski savet. Trgovanje nosi rizik gubitka uloženog kapitala.</p>`;
+  },
 
   vesti() {
     const back = `<header class="top"><a class="round" href="#pocetna" aria-label="Nazad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
@@ -703,10 +777,10 @@ const screens = {
    Telefon koristi screens; računar koristi DS kad postoji, ostali ekrani idu u centralnu kolonu. */
 const DESK = matchMedia('(min-width: 1024px)');
 const isDesk = () => DESK.matches;
-const deskAct = () => EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current);
+const deskAct = () => EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'edukacija' ? 'trading' : current);
 const dateLong = () => new Date().toLocaleDateString('sr-Latn-RS', {weekday: 'long', day: 'numeric', month: 'long'});
 const deskTop = () => {
-  const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'mindset' ? 'pocetna' : current);
+  const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'edukacija' ? 'trading' : current === 'mindset' ? 'pocetna' : current);
   const light = gc.theme === 'light';
   return `<header class="dtop"><nav class="dtabs" aria-label="Brzi meni">${[['pocetna', 'Početna'], ['disciplina', 'Disciplina'], ['trading', 'Trading'], ['vesti', 'Vesti']].map(([k, n]) => `<a href="#${k}"${k === act ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
     <span class="dsp"></span><span class="date">${dateLong()}</span>
@@ -809,6 +883,7 @@ const DS = {
       </div>
       <div class="dstack">
         <section class="card" aria-label="Kalendar"><div class="dht"><b>Kalendar · danas</b><a href="#vesti">Vesti dana</a></div>${calItems()}</section>
+        ${eduCard()}
         <section class="card" aria-label="Alati"><div class="dht"><b>Alati</b><span class="muted">Partner: preporuka preko partnerskog linka</span></div>
           ${TOOLS.map(t => `<div class="tool"><span class="t"><b>${esc(t.name)}${t.partner ? '<span class="ptag">partner</span>' : ''}</b><small>${esc(t.desc)}</small></span><span class="tl">${t.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(t.name)} ${esc(l)}">${t.links.length > 1 ? esc(l) : ''}${EXT}</a>`).join('')}</span></div>`).join('')}</section>
       </div>
@@ -979,10 +1054,11 @@ const render = (keepScroll) => {
   document.body.classList.toggle('menu-open', current === 'meni' || current === 'prijava');
   document.body.classList.toggle('embed-open', current in EMBEDS);
   document.documentElement.classList.toggle('nobar', (current === 'meni' || current === 'prijava' || current in EMBEDS));
-  const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : ['mindset', 'vesti'].includes(current) ? 'pocetna' : current);
+  const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'edukacija' ? 'trading' : ['mindset', 'vesti'].includes(current) ? 'pocetna' : current);
   document.querySelectorAll('.tabbar a').forEach(a => a.dataset.tab === act ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   { const tb = document.querySelector('.tabbar'), ix = [...tb.querySelectorAll('a')].findIndex(a => a.dataset.tab === act); tb.classList.toggle('none', ix < 0); if (ix >= 0) tb.style.setProperty('--i', ix); }
   if (current === 'trading') updateCalc();
+  if (/^l\d$/.test(current)) eduFill();
   fit();
   if (keepScroll) window.scrollTo(0, y);
 };
@@ -1006,7 +1082,7 @@ const route = () => {
   if (location.hash !== '#meni') menuSub = '';
   if (location.hash === '#meni' && !push.loaded) pushLoad().then(() => current === 'meni' && render(true));
   const h = location.hash.slice(1);
-  current = ['meni', 'masterclass', 'mindset', 'vesti'].includes(h) || h in EMBEDS || TABS.includes(h) ? h : 'pocetna';
+  current = ['meni', 'masterclass', 'mindset', 'vesti', 'edukacija'].includes(h) || h in EMBEDS || TABS.includes(h) ? h : 'pocetna';
   if (GCSync.ready && !GCSync.user) { current = 'auth'; render(); window.scrollTo(0, 0); return; }
   if (!gc.name) { if (current !== 'pocetna') wanted = current; current = 'prijava'; }
   if (TABS.includes(current)) lastTab = current;
@@ -1178,6 +1254,7 @@ DESK.addEventListener('change', () => { if (toolsOpen) setTools(false); render(t
 applyTheme();
 GCSync.onChange(() => { Object.assign(gc, read(GC, {})); if (!gc.calc) gc.calc = {}; applyTheme(); if (idle() && current !== 'auth') render(true); });
 GCSync.onAuth(ev => {
+  if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED') { edu.access = null; edu.cache = Object.create(null); }
   if (ev === 'PASSWORD_RECOVERY') { authSet('newpass'); current = 'auth'; render(); }
 });
 view.innerHTML = '<div class="aload"><img src="crown.png" alt=""></div>';

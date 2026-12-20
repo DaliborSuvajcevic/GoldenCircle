@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@500;600&display=swap">
+<title>Lekcija 2 · Trend i struktura</title>
+<style>
+:root{--bg:#111111;--card:#1A1A1A;--line:#2B2B2B;--gold:#FFB132;--cream:#F7F3EA;--muted:#A39B8B;--red:#E07A5F;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font:16px/1.55 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:44px;height:auto}
+.top small{font-size:13px;color:var(--gold);font-weight:600;display:block}
+.top b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px}
+.nav{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -16px 16px;padding:0 16px 4px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;scroll-snap-align:start;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.nav button.on{background:var(--gold);border-color:var(--gold);color:#111}
+.nav span{opacity:.6;margin-right:6px}
+h2{font-size:32px;line-height:1.08;margin-bottom:6px}
+.lead{color:var(--muted);font-size:16px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:0 16px;border-radius:10px;background:var(--gold);color:#111;font-weight:700;font-size:14px}
+.ghost{padding:0 14px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.chip{padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(255,177,50,.08)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:12px}
+.seg button{border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);padding:0 4px}
+.seg button.on{border-color:var(--gold);color:var(--gold)}
+input[type=range]{flex:1;accent-color:var(--gold);min-height:44px}
+.txt{font-size:16px}
+.txt b{color:var(--gold)}
+.muted{color:var(--muted)}
+.g{color:var(--gold)}.r{color:var(--red)}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.pager button{flex:1}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+.step{min-height:72px;margin-top:12px;font-size:16px}
+.step b{display:block;color:var(--gold);font-weight:700;margin-bottom:2px}
+
+
+.sl{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:14px}
+.sl output{text-align:right;color:var(--gold);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:8px 4px;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:16px;color:var(--cream)}
+
+
+.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ans.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ans button{border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;padding:6px}
+.ans button.ok{border-color:var(--gold);background:rgba(255,177,50,.12);color:var(--gold)}
+.ans button.bad{border-color:var(--red);color:var(--red)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;text-align:center}
+.score div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px}
+.score b{display:block;font-size:20px;color:var(--gold)}
+.score span{font-size:12px;color:var(--muted)}
+.fb{margin-top:12px;font-size:15px}
+.seq{font-family:ui-monospace,Menlo,monospace;font-size:16px;margin-bottom:8px}
+.rule{margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+
+
+.tfl{display:grid;gap:6px;margin-top:12px}
+.tfl button{display:flex;justify-content:space-between;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-weight:600}
+.tfl button.on{border-color:var(--gold);color:var(--gold)}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.1;margin-top:10px}
+
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.fields input[type=number]{font:inherit;font-size:16px;color:var(--cream);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
+.calc{margin-top:14px;display:grid;gap:6px}
+.calc div{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.calc div b{font-family:ui-monospace,Menlo,monospace}
+.calc .res{border-color:var(--gold)}
+.calc .res b{color:var(--gold);font-size:20px}
+
+.eyebrow{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:6px}</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Golden Masterclass · Lekcija 2 od 8</p>
+<h2>Trend i struktura</h2>
+<p class="lead">Uptrend pravi HH i HL, downtrend LL i LH. Range nema jasan niz. Gledaj jednu sveću i jedan swing u isto vreme.</p>
+<div class="seg" id="tmode"><button data-m="learn" class="on">Uči</button><button data-m="quiz">Vežbaj</button></div>
+<div id="tlearn">
+  <div class="card">
+    <div class="seg" id="tseg"><button data-t="up" class="on">Uptrend</button><button data-t="down">Downtrend</button><button data-t="range">Range</button></div>
+    <svg id="tc" viewBox="0 0 360 240" role="img" aria-label="Grafikon trenda"></svg>
+    <div class="row"><button class="btn" id="tplay">Pusti sveću po sveću</button><input type="range" id="tslider" min="1" max="40" value="40" aria-label="Broj sveća"></div>
+    <div class="row"><button class="chip on" id="tlab">Oznake swingova</button><button class="chip on" id="tline">Linije</button><button class="ghost" id="tnew">Novi grafikon</button></div>
+  </div>
+  <div class="card" id="tinfo"></div>
+</div>
+<div id="tquiz" hidden>
+  <div class="card">
+    <div class="score"><div><b id="qOk">0/0</b><span>Tačno</span></div><div><b id="qSt">0</b><span>Niz</span></div><div><b id="qBe">0</b><span>Najbolji niz</span></div></div>
+    <svg id="qc" viewBox="0 0 360 240" role="img" aria-label="Grafikon za vežbu"></svg>
+    <div class="ans" id="qans"><button data-t="up">Uptrend</button><button data-t="down">Downtrend</button><button data-t="range">Range</button></div>
+    <div class="fb" id="qfb"></div>
+    <div class="row"><button class="btn" id="qnext" hidden>Sledeći grafikon</button></div>
+  </div>
+</div>
+<p class="note" style="text-align:center;margin-top:24px">Edukativni sadržaj, nije finansijski savet. Trgovanje nosi rizik gubitka novca.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1));
+const GOLD='#FFB132',CREAM='#F7F3EA',RED='#E07A5F',MUT='#A39B8B',BG='#111111',BEAR='#CFC6B4',LINE='#2B2B2B';
+const fmt=(v,d=2)=>v.toLocaleString('sr-RS',{minimumFractionDigits:0,maximumFractionDigits:d});
+function cnd(x,bw,o,h,l,c,y){const up=c>=o,col=up?GOLD:BEAR,t=y(Math.max(o,c)),bh=Math.max(1.5,Math.abs(y(o)-y(c)));
+  return `<line x1="${x}" x2="${x}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x-bw/2}" y="${t}" width="${bw}" height="${bh}" rx="1.5" fill="${up?GOLD:BG}" stroke="${col}" stroke-width="1.2"/>`;}
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" fill="${o.c||CREAM}" font-size="${o.s||11}" font-weight="${o.w||700}" text-anchor="${o.a||'start'}" font-family="Inter,sans-serif">${s}</text>`;
+const dot=(x,y,c=GOLD,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".9" stroke="${BG}" stroke-width="2"/>`;
+const poly=(pts,c=CREAM,w=1.6,d='')=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${d?`stroke-dasharray="${d}"`:''} points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+const ln=(x1,y1,x2,y2,c=CREAM,w=1,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const grid=(W,H)=>[1,2,3].map(i=>ln(0,H*i/4,W,H*i/4,'#1F1F1F')).join('');
+
+/* ---------- 2 TREND ---------- */
+const mono=a=>a.every((v,i)=>!i||v>a[i-1])||a.every((v,i)=>!i||v<a[i-1]);
+function pivots(t){
+  const p=[];
+  if(t==='up'){let L=R(14,22),H=L+R(18,26);p.push({v:L,t:'L'},{v:H,t:'H'});
+    for(let i=0;i<2;i++){const nL=Math.min(L+R(6,12),H-6),nH=H+R(7,13);p.push({v:nL,t:'L'},{v:nH,t:'H'});L=nL;H=nH;}
+    p.push({v:Math.min(L+R(6,12),H-6),t:'L'});}
+  else if(t==='down'){let H=R(80,88),L=H-R(18,26);p.push({v:H,t:'H'},{v:L,t:'L'});
+    for(let i=0;i<2;i++){const nH=Math.max(H-R(6,12),L+6),nL=L-R(7,13);p.push({v:nH,t:'H'},{v:nL,t:'L'});H=nH;L=nL;}
+    p.push({v:Math.max(H-R(6,12),L+6),t:'H'});}
+  else{const sup=R(30,36),res=sup+R(26,32),f=Math.random()<.5?'L':'H';let hs,ls;
+    do{hs=[0,0,0,0].map(()=>res-R(0,4.5));ls=[0,0,0,0].map(()=>sup+R(0,4.5));}while(mono(hs.slice(0,f==='H'?4:3))||mono(ls.slice(0,f==='L'?4:3)));
+    let hi=0,li=0;for(let i=0;i<7;i++){const isL=(i%2===0)===(f==='L');p.push(isL?{v:ls[li++],t:'L'}:{v:hs[hi++],t:'H'});}}
+  return p;
+}
+function build(t){
+  const P=pivots(t),C=[];let close=P[0].t==='L'?P[0].v+R(10,14):P[0].v-R(10,14);
+  function leg(A,B,n,mark){const top=Math.max(A,B),bot=Math.min(A,B),amp=top-bot;
+    for(let k=1;k<=n;k++){const o=close;let c=A+(B-A)*(k/n)+(k<n?R(-1,1)*amp*.14:0);c=Math.min(top-.3,Math.max(bot+.3,c));
+      let h=Math.min(top,Math.max(o,c)+R(.2,1.8)),l=Math.max(bot,Math.min(o,c)-R(.2,1.8));
+      if(k===n&&mark){if(B>A){h=B;c=Math.min(c,B-R(.6,1.8));}else{l=B;c=Math.max(c,B+R(.6,1.8));}}
+      h=Math.max(h,o,c);l=Math.min(l,o,c);C.push({o,c,h,l});close=c;}}
+  leg(close,P[0].v,3,true);P[0].i=C.length-1;
+  for(let j=1;j<P.length;j++){leg(P[j-1].v,P[j].v,RI(4,7),true);P[j].i=C.length-1;}
+  const a=P[P.length-1],b=P[P.length-2];leg(a.v,a.v+(b.v-a.v)*(t==='range'?.5:.78),RI(3,4),false);
+  let lh=null,ll=null;P.forEach(p=>{if(p.t==='H'){p.lab=lh==null?'H':(p.v>lh?'HH':'LH');lh=p.v;}else{p.lab=ll==null?'L':(p.v>ll?'HL':'LL');ll=p.v;}});
+  return {t,P,C};
+}
+function drawT(svg,d,o){
+  const W=360,H=240,PT=24,PB=26,C=d.C,n=C.length,vis=Math.min(o.vis??n,n),full=vis===n;
+  const mn=Math.min(...C.map(c=>c.l)),mx=Math.max(...C.map(c=>c.h)),y=v=>PT+(mx-v)/(mx-mn)*(H-PT-PB);
+  const st=(W-8)/n,x=i=>4+st*(i+.5),bw=Math.max(2,st*.58);
+  let s=grid(W,H);const conf=d.P.filter(p=>p.i+2<vis||(full&&p.i<n));
+  if(o.lines&&full){
+    if(d.t==='range'){const res=Math.max(...d.P.filter(p=>p.t==='H').map(p=>p.v)),sup=Math.min(...d.P.filter(p=>p.t==='L').map(p=>p.v));
+      s+=ln(0,y(res),W,y(res),CREAM,1,'4 4')+T(W-6,y(res)-6,'OTPOR',{a:'end',c:MUT,s:10})+ln(0,y(sup),W,y(sup),CREAM,1,'4 4')+T(W-6,y(sup)+14,'PODRŠKA',{a:'end',c:MUT,s:10});}
+    else{const k=d.t==='up'?'L':'H',ps=d.P.filter(p=>p.t===k),a=ps[0],b=ps[ps.length-1],off=d.t==='up'?-1.5:1.5,sl=(b.v-a.v)/(b.i-a.i);
+      s+=ln(x(a.i),y(a.v+off),x(n-1),y(a.v+off+sl*(n-1-a.i)),d.t==='up'?GOLD:RED,1.5);}
+  }
+  if(o.labels&&conf.length>1)s+=poly(conf.map(p=>[x(p.i),y(p.v)]),GOLD,1,'3 3').replace('stroke-width','stroke-opacity=".4" stroke-width');
+  for(let i=0;i<vis;i++){const c=C[i];s+=cnd(x(i),bw,c.o,c.h,c.l,c.c,y);}
+  if(o.labels)conf.forEach(p=>{const col=/^H[HL]$/.test(p.lab)?GOLD:/^L[HL]$/.test(p.lab)?RED:MUT;s+=T(x(p.i),p.t==='H'?y(p.v)-8:y(p.v)+17,p.lab,{a:'middle',c:col,w:800});});
+  svg.innerHTML=s;
+}
+const TINFO={
+  up:`<div class="seq g">HH → HL → HH → HL</div><p class="txt"><b>HH</b> = Higher High, viši vrh<br><b>HL</b> = Higher Low, više dno</p><div class="rule">Ako i vrhovi i dna rastu: <b class="g">Uptrend</b></div>`,
+  down:`<div class="seq r">LL → LH → LL → LH</div><p class="txt"><b class="r">LL</b> = Lower Low, niže dno<br><b class="r">LH</b> = Lower High, niži vrh</p><div class="rule">Ako i vrhovi i dna padaju: <b class="r">Downtrend</b></div>`,
+  range:`<div class="seq">Vrh ↔ Dno ↔ Vrh ↔ Dno</div><p class="txt">Cena se kreće između <b>otpora</b> i <b>podrške</b>. Oznake se mešaju bez jasnog niza.</p><div class="rule">Nema jasnog HH/HL ili LL/LH niza: <b>Range, nema trenda</b></div>`};
+const TL={t:'up',d:null,lab:true,line:true,vis:0,tm:null};
+function tNew(){tStop();TL.d=build(TL.t);$('tslider').max=TL.d.C.length;TL.vis=TL.d.C.length;$('tslider').value=TL.vis;tR();$('tinfo').innerHTML=TINFO[TL.t];}
+function tR(){drawT($('tc'),TL.d,{labels:TL.lab,lines:TL.line,vis:TL.vis});}
+function tStop(){clearInterval(TL.tm);TL.tm=null;$('tplay').textContent='Pusti sveću po sveću';}
+$('tplay').onclick=()=>{if(TL.tm)return tStop();if(TL.vis>=TL.d.C.length)TL.vis=1;$('tplay').textContent='Pauza';
+  TL.tm=setInterval(()=>{TL.vis++;$('tslider').value=TL.vis;tR();if(TL.vis>=TL.d.C.length)tStop();},160);};
+$('tslider').oninput=()=>{tStop();TL.vis=+$('tslider').value;tR();};
+$('tseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;TL.t=b.dataset.t;$('tseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));tNew();};
+$('tlab').onclick=()=>{TL.lab=!TL.lab;$('tlab').classList.toggle('on',TL.lab);tR();};
+$('tline').onclick=()=>{TL.line=!TL.line;$('tline').classList.toggle('on',TL.line);tR();};
+$('tnew').onclick=tNew;
+$('tmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.m==='quiz';$('tmode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('tlearn').hidden=q;$('tquiz').hidden=!q;tStop();};
+let S={ok:0,total:0,streak:0,best:0};try{const v=JSON.parse(localStorage.getItem('tgc-trend-score')||'null');if(v)S=v;}catch(e){}
+const sv=()=>{try{localStorage.setItem('tgc-trend-score',JSON.stringify(S));}catch(e){}};
+const sc=()=>{$('qOk').textContent=S.ok+'/'+S.total;$('qSt').textContent=S.streak;$('qBe').textContent=S.best;};
+const Q={d:null,done:false},NM={up:'Uptrend',down:'Downtrend',range:'Range'};
+function qNew(){Q.d=build(['up','down','range'][RI(0,2)]);Q.done=false;drawT($('qc'),Q.d,{labels:false,lines:false});$('qfb').innerHTML='';$('qnext').hidden=true;$('qans').querySelectorAll('button').forEach(b=>{b.disabled=false;b.className='';});}
+$('qans').onclick=e=>{const b=e.target.closest('button');if(!b||Q.done)return;Q.done=true;const ok=b.dataset.t===Q.d.t;
+  S.total++;if(ok){S.ok++;S.streak++;S.best=Math.max(S.best,S.streak);}else S.streak=0;sv();sc();
+  $('qans').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.t===Q.d.t)x.classList.add('ok');else if(x===b)x.classList.add('bad');});
+  drawT($('qc'),Q.d,{labels:true,lines:true});
+  const hs=Q.d.P.filter(p=>p.t==='H'&&p.lab.length===2).map(p=>p.lab).join(' → '),ls=Q.d.P.filter(p=>p.t==='L'&&p.lab.length===2).map(p=>p.lab).join(' → ');
+  const why={up:'I vrhovi i dna rastu.',down:'I vrhovi i dna padaju.',range:'Vrhovi i dna nemaju jasan niz.'}[Q.d.t];
+  $('qfb').innerHTML=`<b class="${ok?'g':'r'}">${ok?'Tačno.':'Netačno.'}</b> Ovo je <b>${NM[Q.d.t]}</b>. ${why}<br><span class="mono muted">Vrhovi: ${hs}<br>Dna: ${ls}</span>`;$('qnext').hidden=false;};
+$('qnext').onclick=qNew;
+tNew();qNew();sc();
+
+}
+</script>
+</body>
+</html>

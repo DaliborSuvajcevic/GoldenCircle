@@ -166,6 +166,13 @@ window.GCSync = (() => {
     pushGet: async endpoint => sb && user ? (await sb.from('push_subs').select('morning, evening').eq('endpoint', endpoint).maybeSingle()).data : null,
     pushSave: (sub, prefs) => call(sb.from('push_subs').upsert({endpoint: sub.endpoint, user_id: user.id, p256dh: sub.keys.p256dh, auth: sub.keys.auth, ...prefs})),
     pushDelete: endpoint => call(sb.from('push_subs').delete().eq('endpoint', endpoint)),
+    /* Edukacija: da li nalog ima pristup (red u entitlements po mailu) i sadržaj zaključane lekcije */
+    eduAccess: async () => {
+      if (!sb || !user) return false;
+      const {data, error} = await sb.from('entitlements').select('product').eq('product', 'masterclass').eq('active', true).limit(1);
+      return !error && !!(data && data.length);
+    },
+    eduLesson: id => call(sb.from('edu_lessons').select('html').eq('id', id).single()).then(d => d.html),
     /* Snake: nedeljna TOP 5 lista */
     snakeTop: speed => sb && user ? call(sb.rpc('snake_top', {p_speed: speed})) : Promise.resolve(null),
     snakeSubmit: (speed, score) => sb && user ? call(sb.rpc('snake_submit', {p_speed: speed, p_score: score})) : Promise.resolve(null),
