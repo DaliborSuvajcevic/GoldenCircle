@@ -914,6 +914,26 @@ const DS = {
     </div>`;
   }
 };
+DS.vesti = () => {
+  if (news === null) return '<p class="muted">Učitavam vesti…</p>';
+  if (!news) return '<p class="sub">Vesti trenutno nisu dostupne. Proveri internet vezu i pokušaj ponovo.</p>';
+  const fresh = news.date === today();
+  const cal = news.calendar || [];
+  return `<p class="dgreet"><b>${esc(newsDate(news))} · ${esc(news.time)}</b> · XAU/USD i EUR/USD, jutarnji pregled${fresh ? '' : ' · Novo izdanje stiže radnim danima u 07:30'}</p>
+  <div class="dvtop">
+    <section class="card inv dvsum" aria-label="Ukratko"><span class="eyebrow">UKRATKO</span><h2>${esc(news.headline)}</h2><p>${esc(news.summary)}</p></section>
+    <section class="card dvcal" aria-label="Kalendar za danas">
+      <div class="dsh"><span class="dnh"><span class="dsi">${dIco('disciplina', 18)}</span><span><b>Kalendar danas</b><small>Beogradsko vreme</small></span></span>${news.calendarSource ? `<a class="dpl" href="${safeUrl(news.calendarSource.url)}" target="_blank" rel="noopener">Izvor ↗</a>` : ''}</div>
+      ${cal.length ? cal.map(e => `<div class="dvev"><b>${esc(e.time)}</b><span><span>${esc(e.event)}</span><small><i class="dvimp${e.impact === 'visok' ? ' hi' : ''}">${esc(e.cur)} · ${esc(e.impact)}</i>${e.note ? esc(e.note) : ''}</small></span></div>`).join('') : '<p class="empty">Nema važnih objava danas.</p>'}
+      ${news.ahead ? `<p class="dvahead">${esc(news.ahead)}</p>` : ''}
+    </section>
+  </div>
+  <div class="dvcols">${news.instruments.map(ins => `<section class="card" aria-label="${esc(ins.symbol)}">
+    <div class="dsh"><span class="dnh"><span class="dsi">${dIco('trading', 18)}</span><span><b>${esc(ins.symbol)}</b><small>${(ins.items || []).length} ${(ins.items || []).length === 1 ? 'vest' : 'vesti'}</small></span></span></div>
+    ${(ins.items || []).map(it => `<article class="dvit"><b>${esc(it.title)}</b><p>${esc(it.text)}</p><a href="${safeUrl(it.url)}" target="_blank" rel="noopener">Izvor: ${esc(it.source)} ↗</a></article>`).join('')}
+  </section>`).join('')}</div>
+  <p class="muted" style="font-size:12px;margin:0">Vesti su sažeci na srpskom prema navedenim izvorima, sa linkom na original. Edukativni sadržaj, nije finansijski savet. Trgovanje nosi rizik gubitka uloženog kapitala.</p>`;
+};
 DS.krug = () => {
   const pillars = [['MINDSET', 'Kako misliš'], ['DISCIPLINE', 'Šta radiš svaki dan'], ['SKILLS', 'Šta znaš da uradiš'], ['CREATION', 'Šta stvaraš'], ['FREEDOM', 'Kuda te to vodi']];
   const tile = (href, ext, ico, t, d) => `<a class="dtile" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="dsq">${ico}</span><span class="dtt"><b>${t}</b><small>${d}</small></span>${CHEV}</a>`;
