@@ -872,3 +872,26 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .dvit a{font-size:12px;font-weight:600;color:var(--goldText);text-decoration:none;align-self:flex-start}
   .dvit a:hover{text-decoration:underline}
 }
+@media (min-width:1024px){
+  .dvsum h2{font-size:21px}
+  .dvsum p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .dvev{padding:9px 0}
+  .dvit{display:block;padding:11px 14px;margin-top:8px;text-decoration:none;color:inherit;transition:border-color .2s}
+  .dvit:hover{border-color:var(--gold)}
+  .dvt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .dvt b{font:500 15px/1.3 'Playfair Display',Georgia,serif}
+  .dvt small{flex:none;font-size:11px;font-weight:600;color:var(--goldText)}
+  .dvit p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dvcols .card,.dvtop .card{padding:16px 18px}
+}
+@media (min-width:1024px){
+  .dv3{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .dvleft{display:flex;flex-direction:column;gap:14px}
+  .dv3>section .dsh{margin-bottom:2px}
+  .dvsum p{-webkit-line-clamp:4}
+  .dvsum h2{font-size:19px}
+  .dvev small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dvahead{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .dvt{flex-direction:column;gap:2px}
+  .dvt small{order:2}
+}

@@ -920,7 +920,7 @@ DS.vesti = () => {
   const fresh = news.date === today();
   const cal = news.calendar || [];
   return `<p class="dgreet"><b>${esc(newsDate(news))} · ${esc(news.time)}</b> · XAU/USD i EUR/USD, jutarnji pregled${fresh ? '' : ' · Novo izdanje stiže radnim danima u 07:30'}</p>
-  <div class="dvtop">
+  <div class="dv3"><div class="dvleft">
     <section class="card inv dvsum" aria-label="Ukratko"><span class="eyebrow">UKRATKO</span><h2>${esc(news.headline)}</h2><p>${esc(news.summary)}</p></section>
     <section class="card dvcal" aria-label="Kalendar za danas">
       <div class="dsh"><span class="dnh"><span class="dsi">${dIco('disciplina', 18)}</span><span><b>Kalendar danas</b><small>Beogradsko vreme</small></span></span>${news.calendarSource ? `<a class="dpl" href="${safeUrl(news.calendarSource.url)}" target="_blank" rel="noopener">Izvor ↗</a>` : ''}</div>
@@ -928,9 +928,9 @@ DS.vesti = () => {
       ${news.ahead ? `<p class="dvahead">${esc(news.ahead)}</p>` : ''}
     </section>
   </div>
-  <div class="dvcols">${news.instruments.map(ins => `<section class="card" aria-label="${esc(ins.symbol)}">
+  ${news.instruments.map(ins => `<section class="card" aria-label="${esc(ins.symbol)}">
     <div class="dsh"><span class="dnh"><span class="dsi">${dIco('trading', 18)}</span><span><b>${esc(ins.symbol)}</b><small>${(ins.items || []).length} ${(ins.items || []).length === 1 ? 'vest' : 'vesti'}</small></span></span></div>
-    ${(ins.items || []).map(it => `<article class="dvit"><b>${esc(it.title)}</b><p>${esc(it.text)}</p><a href="${safeUrl(it.url)}" target="_blank" rel="noopener">Izvor: ${esc(it.source)} ↗</a></article>`).join('')}
+    ${(ins.items || []).map(it => `<a class="dvit" href="${safeUrl(it.url)}" target="_blank" rel="noopener" title="${esc(it.text)}"><span class="dvt"><b>${esc(it.title)}</b><small>${esc(it.source)} ↗</small></span><p>${esc(it.text)}</p></a>`).join('')}
   </section>`).join('')}</div>
   <p class="muted" style="font-size:12px;margin:0">Vesti su sažeci na srpskom prema navedenim izvorima, sa linkom na original. Edukativni sadržaj, nije finansijski savet. Trgovanje nosi rizik gubitka uloženog kapitala.</p>`;
 };
@@ -1082,7 +1082,7 @@ const fit = () => {
     const need = view.scrollHeight * z;
     if (need <= H + 1) break;
     const nz = z * H / need;
-    if (nz < 0.9) { view.style.zoom = ''; view.style.height = ''; view.style.paddingLeft = ''; break; } // radije skrol nego sitna slova
+    if (nz < (current === 'vesti' ? 0.72 : 0.9)) { view.style.zoom = ''; view.style.height = ''; view.style.paddingLeft = ''; break; } // radije skrol nego sitna slova
     view.style.zoom = nz; view.style.height = (H / nz) + 'px'; view.style.paddingLeft = (pl / nz) + 'px'; // razmak od trake ostaje isti
   }
 };
