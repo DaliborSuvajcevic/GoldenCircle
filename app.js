@@ -248,11 +248,13 @@ const eduCard = () => `<a class="card offer-card slim" href="#edukacija" aria-la
       ${CHEV}
     </a>`;
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
-const eduTop = (n) => `<div class="embed-top"><a class="round" href="#edukacija" aria-label="Nazad na Edukaciju"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+const eduTop = (n) => isDesk() ? eduBar(n) : `<div class="embed-top"><a class="round" href="#edukacija" aria-label="Nazad na Edukaciju"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
     <span class="eyebrow">LEKCIJA ${n} OD ${EDU.length}</span><img src="crown.png" alt="The Golden Circle kruna" style="width:30px;height:30px;object-fit:contain"></div>`;
+const eduBar = n => `<div class="dlbar"><a class="dkb" href="#edukacija">‹ Sve lekcije</a><span class="dlnum">${EDU[n - 1][1]}</span><span class="dsp"></span>
+  ${n > 1 ? `<a class="dkb" href="#l${n - 1}">‹ ${n - 1}. ${EDU[n - 2][0]}</a>` : ''}${n < EDU.length ? `<a class="dkb gold" href="#l${n + 1}">${n + 1}. ${EDU[n][0]} ›</a>` : ''}</div>`;
 const eduLesson = n => {
   const t = EDU[n - 1][0];
-  if (n <= EDU_FREE) return eduTop(n) + `<iframe class="embed" sandbox="allow-scripts" src="edukacija/${n}.html?v=1" title="Lekcija ${n}: ${t}"></iframe>`;
+  if (n <= EDU_FREE) return eduTop(n) + (isDesk() ? `<iframe class="embed" sandbox="allow-scripts" data-edu="${n}" title="Lekcija ${n}: ${t}"></iframe>` : `<iframe class="embed" sandbox="allow-scripts" src="edukacija/${n}.html?v=1" title="Lekcija ${n}: ${t}"></iframe>`);
   eduCheck();
   if (edu.access === null) return eduTop(n) + '<div class="edu-lock"><p class="muted">Proveravam pristup…</p></div>';
   if (!edu.access) return eduTop(n) + `<div class="edu-lock">${LOCK}<h2 class="serif">${esc(t)}</h2>
@@ -261,12 +263,29 @@ const eduLesson = n => {
       <p class="muted" style="font-size:12px">Već si kupio? Prijavi se u aplikaciju istim mailom koji si koristio na Gumroadu.</p></div>`;
   return eduTop(n) + `<iframe class="embed" sandbox="allow-scripts" data-edu="${n}" title="Lekcija ${n}: ${esc(t)}"></iframe>`;
 };
+const EDU_DESK = `<style>@media (min-width:900px){
+main{max-width:1160px!important;padding:20px 30px 8px!important}
+main>.eyebrow,main>h2:first-of-type{display:none}
+.lead{max-width:780px;margin-bottom:12px!important}
+.card:has(>svg){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:22px;align-items:start}
+.card:has(>svg)>*{grid-column:2}
+.card:has(>svg)>svg{grid-column:1;grid-row:1/span 30;max-height:calc(100vh - 330px);width:100%}
+.card:has(>svg)>.row:first-of-type,.card:has(>svg)>.stats{margin-top:0}
+.note{margin-top:6px!important}
+main>div:has(>.card>svg){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+main>div:has(>.card>svg)>.card{margin:0}
+main>div:has(>.card>svg)>.card:only-child{grid-column:1/-1}
+main>div:has(>.card>svg)>.card:not(:only-child):has(>svg){display:block}
+main>div:has(>.card>svg)>.card:not(:only-child)>svg{max-height:calc(100vh - 380px)}
+}</style>`;
+const eduDesk = h => isDesk() ? String(h).replace(/<\/head>/i, EDU_DESK + '</head>') : h;
 const eduFill = () => {
   const fr = view.querySelector('iframe[data-edu]'); if (!fr) return;
   const n = +fr.dataset.edu;
-  const put = h => { if (fr.isConnected) fr.srcdoc = h; };
+  const put = h => { if (fr.isConnected) fr.srcdoc = eduDesk(h); };
   if (edu.cache[n]) return put(edu.cache[n]);
-  GCSync.eduLesson(n).then(h => { edu.cache[n] = h; put(h); })
+  const load = n <= EDU_FREE ? fetch(`edukacija/${n}.html?v=2`).then(r => { if (!r.ok) throw 0; return r.text(); }) : GCSync.eduLesson(n);
+  load.then(h => { edu.cache[n] = h; put(h); })
     .catch(() => { if (fr.isConnected) fr.outerHTML = '<div class="edu-lock"><p class="muted">Lekcija trenutno ne može da se učita. Proveri internet i pokušaj ponovo.</p></div>'; });
 };
 
@@ -780,7 +799,7 @@ const isDesk = () => DESK.matches;
 const deskAct = () => EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'edukacija' ? 'trading' : current);
 const dateLong = () => new Date().toLocaleDateString('sr-Latn-RS', {weekday: 'long', day: 'numeric', month: 'long'});
 const DTITLE = {pocetna: 'Početna', disciplina: 'Disciplina', trading: 'Trading', vesti: 'Vesti', edukacija: 'Edukacija', biznis: 'Biznis', krug: 'Krug', masterclass: 'Masterclass', mindset: 'Mindset', meni: 'Podešavanja'};
-const deskTop = () => `<header class="dtop"><h1 class="dtitle">${DTITLE[current] || ''}</h1><span class="dsp"></span><span class="date">${dateLong()}</span>
+const deskTop = () => `<header class="dtop"><h1 class="dtitle">${/^l\d$/.test(current) ? `${current.slice(1)}. ${EDU[+current.slice(1) - 1][0]}` : DTITLE[current] || ''}</h1><span class="dsp"></span><span class="date">${dateLong()}</span>
     <button type="button" class="dkb" data-a="focus-add">+ Zadatak</button><a class="dkb gold" href="#dnevnik">+ Novi trejd</a></header>`;
 const dIco = (k, s = 22) => `<svg class="dico" aria-hidden="true" viewBox="0 0 24 24" width="${s}" height="${s}">${ICONS[k]}</svg>`;
 const ring = (p, label, sub, cls = '') => {
@@ -934,6 +953,27 @@ DS.vesti = () => {
   </section>`).join('')}</div>
   <p class="muted" style="font-size:12px;margin:0">Vesti su sažeci na srpskom prema navedenim izvorima, sa linkom na original. Edukativni sadržaj, nije finansijski savet. Trgovanje nosi rizik gubitka uloženog kapitala.</p>`;
 };
+DS.edukacija = () => {
+  eduCheck();
+  const a = edu.access, open = a ? EDU.length : EDU_FREE;
+  const LKI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  return `<p class="dgreet"><b>Golden Masterclass</b> · ${EDU.length} interaktivnih lekcija, od osnova svećice do rizika i veličine lota</p>
+  <div class="de2">
+    <div class="dvleft">
+      <section class="card ${a ? '' : 'inv'} deacc" aria-label="Pristup">
+        <span class="eyebrow">PRISTUP</span>
+        <div class="dbig">${open}<small> od ${EDU.length} lekcija</small></div>
+        <div class="dprog2"><i style="width:${open / EDU.length * 100}%"></i></div>
+        <p>${a ? 'Imaš pristup svim lekcijama.' : `Lekcije 1 i 2 su besplatne. Svih ${EDU.length} dobijaš uz Golden Masterclass.`}</p>
+        ${a ? '' : '<a class="dmcb" href="#masterclass">Pogledaj Masterclass</a><small>Već si kupio? Prijavi se istim mailom koji si koristio na Gumroadu.</small>'}
+      </section>
+      <a class="card destart" href="#l1"><span class="dsi">${dIco('masterclass', 18)}</span><span><b>Počni od prve lekcije</b><small>1. ${EDU[0][0]} · ${EDU[0][1]}</small></span><span class="dpl">Otvori ›</span></a>
+      <p class="muted" style="font-size:12px;margin:0">Edukativni sadržaj, nije finansijski savet. Trgovanje nosi rizik gubitka uloženog kapitala.</p>
+    </div>
+    <div class="degrid">${EDU.map(([t, d], i) => { const n = i + 1, ok = n <= EDU_FREE || a;
+      return `<a class="card deles${ok ? '' : ' lock'}" href="#l${n}"><span class="den">${n}</span><span class="det"><b>${t}</b><small>${d}</small></span><span class="des">${n <= EDU_FREE && !a ? '<i>Besplatno</i>' : ok ? 'Otvori ›' : a === null ? '' : LKI}</span></a>`; }).join('')}</div>
+  </div>`;
+};
 DS.krug = () => {
   const pillars = [['MINDSET', 'Kako misliš'], ['DISCIPLINE', 'Šta radiš svaki dan'], ['SKILLS', 'Šta znaš da uradiš'], ['CREATION', 'Šta stvaraš'], ['FREEDOM', 'Kuda te to vodi']];
   const tile = (href, ext, ico, t, d) => `<a class="dtile" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="dsq">${ico}</span><span class="dtt"><b>${t}</b><small>${d}</small></span>${CHEV}</a>`;
@@ -957,7 +997,7 @@ DS.biznis = () => {
   <div class="dprods">${P.map(([h, ext, ic, n, d, pr, cta, hi]) => `<a class="dprod${hi ? ' hi' : ''}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="dsq${hi ? ' dark' : ''}">${dIco(ic, 26)}</span><b>${n}</b><small>${d}</small><span class="dprice">${pr}</span><span class="dbtn2">${cta}</span></a>`).join('')}</div>`;
 };
 const railSync = () => {
-  const act = current === 'meni' ? 'meni' : current === 'masterclass' ? 'biznis' : current === 'mindset' ? 'pocetna' : (EMBEDS[current] || current);
+  const act = current === 'meni' ? 'meni' : current === 'masterclass' ? 'biznis' : current === 'mindset' ? 'pocetna' : /^l\d$/.test(current) ? 'edukacija' : (EMBEDS[current] || current);
   let on = null;
   document.querySelectorAll('.rail a[data-tab]').forEach(a => { if (a.dataset.tab === act) { a.setAttribute('aria-current', 'page'); on = a; } else a.removeAttribute('aria-current'); });
   const sp = $('.rail-spot'); if (sp) { sp.style.opacity = on ? 1 : 0; if (on) sp.style.transform = `translateY(${on.offsetTop}px)`; }
@@ -1056,13 +1096,14 @@ const render = (keepScroll) => {
   document.body.classList.remove('auth-open');
   const desk = isDesk() && current !== 'prijava';
   document.documentElement.classList.toggle('desk', isDesk());
-  view.innerHTML = !desk ? screens[current]() : current in EMBEDS ? screens[current]() : deskTop() + (DS[current] ? DS[current]() : `<div class="dcol dcols dc-${current}">${screens[current]()}</div>`);
+  const lesD = desk && /^l\d$/.test(current);
+  view.innerHTML = !desk ? screens[current]() : lesD ? deskTop() + `<div class="dles">${screens[current]()}</div>` : current in EMBEDS ? screens[current]() : deskTop() + (DS[current] ? DS[current]() : `<div class="dcol dcols dc-${current}">${screens[current]()}</div>`);
   railSync();
   view.classList.toggle('home', !desk && current === 'pocetna');
   view.classList.toggle('trd', !desk && current === 'trading');
   document.body.classList.toggle('menu-open', current === 'meni' || current === 'prijava');
-  document.body.classList.toggle('embed-open', current in EMBEDS);
-  document.documentElement.classList.toggle('nobar', (current === 'meni' || current === 'prijava' || current in EMBEDS));
+  document.body.classList.toggle('embed-open', current in EMBEDS && !lesD);
+  document.documentElement.classList.toggle('nobar', (current === 'meni' || current === 'prijava' || (current in EMBEDS && !lesD)));
   const act = EMBEDS[current] || (current === 'masterclass' ? 'biznis' : current === 'edukacija' ? 'trading' : ['mindset', 'vesti'].includes(current) ? 'pocetna' : current);
   document.querySelectorAll('.tabbar a').forEach(a => a.dataset.tab === act ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   { const tb = document.querySelector('.tabbar'), ix = [...tb.querySelectorAll('a')].findIndex(a => a.dataset.tab === act); tb.classList.toggle('none', ix < 0); if (ix >= 0) tb.style.setProperty('--i', ix); }
@@ -1076,6 +1117,7 @@ const fit = () => {
   view.style.zoom = ''; view.style.height = ''; view.style.paddingLeft = '';
   const de = document.documentElement, b = document.body;
   if (!de.classList.contains('desk') || b.classList.contains('embed-open') || b.classList.contains('auth-open')) return;
+  if (view.querySelector('.dles')) return;
   const pl = parseFloat(getComputedStyle(view).paddingLeft) || 0;
   for (let i = 0; i < 3; i++) {
     const z = parseFloat(view.style.zoom) || 1, cs = getComputedStyle(view), H = view.parentElement.clientHeight - parseFloat(cs.marginTop) - parseFloat(cs.marginBottom);

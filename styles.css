@@ -895,3 +895,37 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .dvt{flex-direction:column;gap:2px}
   .dvt small{order:2}
 }
+@media (min-width:1024px){
+  .de2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:start}
+  .deacc{display:flex;flex-direction:column;gap:10px}
+  .deacc .dbig{margin:2px 0 0}
+  .deacc p{margin:0;font-size:13.5px;line-height:1.5}
+  .deacc small{font-size:11.5px;opacity:.7;line-height:1.5}
+  .deacc .dmcb{align-self:flex-start;text-decoration:none;margin-top:4px}
+  .card.inv .dprog2{background:var(--invTrack)}
+  a.destart{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .destart>span:nth-child(2){flex:1}
+  .destart b{display:block;font-size:14px;font-weight:600}
+  .destart small{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+  .destart:hover,.deles:hover{border-color:var(--gold)!important}
+  .degrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  a.deles{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-height:92px}
+  .den{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:500 17px 'Playfair Display',Georgia,serif;color:var(--goldText);border:1.5px solid var(--gold)}
+  .deles.lock .den{color:var(--faint);border-color:var(--line)}
+  .det{flex:1;min-width:0}
+  .det b{display:block;font-size:14.5px;font-weight:600}
+  .det small{display:block;font-size:12px;color:var(--faint);margin-top:3px}
+  .deles.lock .det b{color:var(--muted)}
+  .des{flex:none;font-size:12px;font-weight:600;color:var(--muted)}
+  .des i{font-style:normal;color:var(--goldText);background:var(--hi);padding:4px 9px;border-radius:999px}
+  .des svg{width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}
+@media (min-width:1024px){ #view a.deles,#view a.destart{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left} #view .deacc .dbig small{font-size:15px} }
+@media (min-width:1024px){
+  #view:has(.dles){overflow:hidden}
+  #view .dles{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;margin-top:-4px}
+  .dlbar{display:flex;align-items:center;gap:10px}
+  .dlnum{font-size:13px;color:var(--muted);margin-left:6px}
+  .dles iframe.embed{flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:16px;background:#111111}
+  .dles .edu-lock{flex:1;border:1px solid var(--line);border-radius:16px;background:var(--card);max-width:none}
+}
