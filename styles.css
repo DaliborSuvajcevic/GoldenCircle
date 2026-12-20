@@ -783,3 +783,29 @@ button.srow,a.srow,label.srow{cursor:pointer}
   body.menu-open .dc-meni>header.top:not(:has(img)){display:flex}
   #view .dc-edukacija>header.top+div>h1{display:none}
 }
+
+/* ---------- računar v3.1: više prostora, manje kolona (telefon se ne menja) ---------- */
+@media (min-width:1024px){
+  #view,body:not(.embed-open) #view{gap:24px;padding:30px 48px 40px 288px}
+  #view>*{width:100%;max-width:1180px;margin-left:auto;margin-right:auto}
+  #view .card{padding:22px 24px}
+  .dstats,.dmain2,.dg2x,.dprods,.dkrug,.dstack,.dcolr{gap:22px}
+  .dg2x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .dg2x .stats{gap:14px}
+  .dgreet{margin-top:-10px}
+  .dht{margin-bottom:6px}
+  .dtasks{margin-top:4px}
+  .dnw2{padding:14px 0}
+  #view .dc-vesti{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  #view .dc-vesti>section:nth-of-type(1){grid-column:1;grid-row:auto}
+  #view .dc-vesti>section:nth-of-type(4){grid-column:2;grid-row:auto}
+  #view .dc-vesti>section:nth-of-type(2){grid-column:1;grid-row:auto}
+  #view .dc-vesti>section:nth-of-type(3){grid-column:2;grid-row:auto}
+  #view .dc-vesti>p:last-child{grid-column:1/-1}
+  #view .dc-vesti>section:nth-of-type(1){order:1} #view .dc-vesti>section:nth-of-type(4){order:2}
+  #view .dc-vesti>section:nth-of-type(2){order:3} #view .dc-vesti>section:nth-of-type(3){order:4} #view .dc-vesti>p:last-child{order:5}
+  .dc-mindset.dcols{columns:2 380px;column-gap:22px}
+  .dc-edukacija.dcols{columns:2 380px;column-gap:22px}
+  .dc-edukacija.dcols>*,.dc-mindset.dcols>*{margin-bottom:22px}
+  .ddalt{max-width:1180px}
+}

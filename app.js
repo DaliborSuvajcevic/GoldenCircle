@@ -850,7 +850,7 @@ const DS = {
     const bal = gc.calc.balance ?? (j && j.balance > 0 ? Math.round(j.balance * 100) / 100 : '');
     const risk = gc.calc.risk ?? 1, sl = gc.calc.sl ?? 200;
     return `<div class="dhead"><h1 class="dh1">Trading</h1><span class="muted" style="font-size:13px">Edukativni alati, nije finansijski savet.</span></div>
-    <div class="dg3c">
+    <div class="dg2x">
       <div class="dstack">
         <section class="card" aria-label="Sesije"><div class="dht"><b>Sesije · beogradsko vreme</b><span class="muted">${s.noTrade || ''}</span></div>
           <div class="sessions">${s.list.map(x => `<div class="sess ${x.on ? 'on' : ''}"><span>${x.name}</span><b>${x.range}</b><small>${x.state}</small></div>`).join('')}</div></section>
@@ -861,9 +861,6 @@ const DS = {
             <label>SL (pipa)<input class="field" id="c-sl" inputmode="decimal" value="${esc(sl)}"></label>
           </div><div id="c-out"></div>
           ${j && j.balance > 0 && gc.calc.balance == null ? '<span class="muted" style="font-size:12px">Balans je preuzet iz dnevnika.</span>' : ''}</section>
-
-      </div>
-      <div class="dstack">
         <section class="card" aria-label="Dnevnik"><div class="dht"><b>Dnevnik · danas</b><a href="#dnevnik">Ceo dnevnik</a></div>
           ${j ? `<div class="stats">
             <div class="dstat"><span class="eyebrow">TREJDOVI</span><b>${j.todayCount} / ${j.maxTrades}</b></div>
@@ -871,7 +868,6 @@ const DS = {
             <div class="dstat"><span class="eyebrow">P/L</span><b class="${j.todayPnl >= 0 ? 'gold' : ''}">${j.todayPnl >= 0 ? '+' : '−'}${nf(Math.abs(j.todayPnl), 2)} $</b></div></div>
             ${tradeRows(j)}` : '<p class="empty">Dnevnik još nema podataka na ovom uređaju.</p>'}
           <div class="dbtns"><a class="btn" href="#dnevnik">+ Novi unos</a><a class="btn ghost" href="#dnevnik">Ceo dnevnik</a></div></section>
-
       </div>
       <div class="dstack">
         <section class="card" aria-label="Kalendar"><div class="dht"><b>Kalendar · danas</b><a href="#vesti">Vesti dana</a></div>${calItems()}</section>
@@ -889,7 +885,7 @@ const DS = {
     const head = `<div class="dhead"><h1 class="dh1">Disciplina</h1>${tabs}<a class="btn ghost" href="#meni">Podešavanja</a></div>`;
     if (discTab) return `${head}<div class="ddalt ddalt${discTab}">${screens.disciplina().split('<!--body-->')[1]}</div>`;
     return `${head}
-    <div class="dg3c">
+    <div class="dg2x">
       <div class="dstack">
         <div class="stats">
           <div class="card dstat"><span class="eyebrow">DANAS</span><b>${doneN(d)} / ${d.tasks.length}</b></div>
@@ -897,12 +893,9 @@ const DS = {
           <div class="card dstat"><span class="eyebrow">NEDELJA</span><b>${w == null ? '–' : w + '%'}</b></div></div>
         <section class="card" aria-label="Zadaci za danas"><div class="dht"><b>Zadaci za danas</b><span class="muted">Dodir označava urađeno</span></div>
           <div class="dtasks">${taskList(d)}</div>${addForm()}</section>
-      </div>
-      <div class="dstack">
         <section class="card" aria-label="Poslednjih 7 dana"><div class="dht"><b>Poslednjih 7 dana</b><span class="muted">% urađenih zadataka, zlatno od ${min}%</span></div>
           <div class="dbars">${days.map(x => `<div><span class="dv">${x.v == null ? '' : x.v + '%'}</span><i class="${x.v != null && x.v >= min ? 'g' : ''}" style="height:${x.v == null ? 4 : Math.max(4, x.v)}%"></i><small>${x.n}</small></div>`).join('')}</div></section>
         ${stepCard()}
-        <a class="card dlink" href="#mindset"><span class="eyebrow">MISAO DANA</span><p class="quote">${THOUGHTS[dayOfYear() % THOUGHTS.length]}</p></a>
       </div>
       <div class="dstack">
       <section class="card" aria-label="Ocena dana"><div class="dht"><b>Kako je prošao dan</b><span class="muted">Ocena od 1 do 5</span></div>
@@ -1067,7 +1060,8 @@ const fit = () => {
     const z = parseFloat(view.style.zoom) || 1, H = view.parentElement.clientHeight;
     const need = view.scrollHeight * z;
     if (need <= H + 1) break;
-    const nz = Math.max(0.55, z * H / need);
+    const nz = z * H / need;
+    if (nz < 0.9) { view.style.zoom = ''; view.style.height = ''; view.style.paddingLeft = ''; break; } // radije skrol nego sitna slova
     view.style.zoom = nz; view.style.height = (H / nz) + 'px'; view.style.paddingLeft = (pl / nz) + 'px'; // razmak od trake ostaje isti
   }
 };
