@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
   } catch (e) { console.error(e); return text('gumroad unreachable', 503); } // 503: Gumroad ponavlja ping
   if (!sale) return text('not verified', 404);
 
-  const sid = String(sale.sale_id ?? sale.id ?? '');
+  const sid = String(sale.sale_id ?? '');
   if (sid && sid !== saleId) return text('sale mismatch', 409);
   const permalink = String(sale.product_permalink ?? sale.permalink ?? '').split('/').pop();
   if (sale.product_id && sale.product_id !== PRODUCT_ID && permalink !== PRODUCT_PERMALINK) return text('ignored: other product');
