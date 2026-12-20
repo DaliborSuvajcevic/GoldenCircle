@@ -1,7 +1,9 @@
 // The Golden Circle: Gumroad Ping -> pristup Edukaciji (Supabase Edge Function "gumroad", bez JWT provere).
-// Gumroad šalje POST (form) na .../functions/v1/gumroad?k=TAJNA posle kupovine (i refunda, ako je uključen).
-// Funkcija ne veruje telu poruke: prodaju ponovo čita preko Gumroad API-ja i tek onda upisuje ili gasi pristup.
-// Tajne u Supabase (Edge Functions > Secrets): GUMROAD_TOKEN (Gumroad access token), GUMROAD_PING_SECRET (bilo koji dug nasumičan tekst).
+// Gumroad šalje POST (form) na .../functions/v1/gumroad posle kupovine.
+// Funkcija ne veruje telu poruke: prodaju ponovo čita preko Gumroad API-ja sa tvojim tokenom i tek onda upisuje
+// ili gasi pristup. Lažna poruka zato ne može da da pristup: prodaja mora stvarno da postoji na tvom nalogu.
+// Tajna u Supabase (Edge Functions > Secrets): GUMROAD_TOKEN (Gumroad access token).
+// Opciono GUMROAD_PING_SECRET: ako je podešena, adresa mora da ima ?k=ta_vrednost.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
@@ -21,7 +23,7 @@ async function getSale(id: string) {
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return text('ok');
   const secret = Deno.env.get('GUMROAD_PING_SECRET');
-  if (!secret || new URL(req.url).searchParams.get('k') !== secret) return text('forbidden', 403);
+  if (secret && new URL(req.url).searchParams.get('k') !== secret) return text('forbidden', 403);
 
   const form = await req.formData().catch(() => null);
   const saleId = String(form?.get('sale_id') ?? '').trim();
