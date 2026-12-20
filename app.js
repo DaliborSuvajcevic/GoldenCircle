@@ -117,21 +117,17 @@ const STANDARDS = ['Disciplina pre motivacije.', 'Doslednost pre trenutnog entuz
 /* iz materijala „Disciplina pre motivacije“, The Golden Circle */
 const THOUGHTS = ['Motivacija dolazi i odlazi. Disciplina ostaje.', 'Odlaganje je obećanje koje sebi dajemo da se danas osećamo bolje.', 'Kada prestaneš da kriviš druge, počinješ da rasteš.', 'Nije važno šta radiš jednom. Važno je šta radiš svakog dana.', 'Ljudi ne propadaju zbog manjka prilika. Propadaju zbog manjka fokusa.', 'Bolje platiti lekciju nego zanimaciju.', 'Znanje bez akcije nema vrednost.', 'Život se menja kada primeniš ono što već znaš.', 'Mali koraci, veliki rezultati.', 'Problem nikad nije dan u nedelji. Problem je odluka koju izbegavamo.', 'Veliki rezultati zahtevaju vreme.', 'Greške, gubici i padovi su deo procesa.'];
 const dayOfYear = () => { const n = new Date(); return Math.floor((n - new Date(n.getFullYear(), 0, 0)) / 864e5); };
-const CAMPAIGN = {start: '2026-11-19', days: 30, end: '2026-12-18', offerEnd: '2026-12-30', spots: 10};
+/* Masterclass ponuda bez roka (od 20.12.2026): prvih 10 kupaca 150 € uz kod PRVIH10, posle toga 250 € */
+const CAMPAIGN = {spots: 10};
 const DM = 'https://ig.me/m/onegoldenboyy';
 const OFFERS = [
   {id: 'beta', name: 'Masterclass + mentorstvo', price: '150 €', old: '', when: 'Samo za prvih 10 kupaca, uz kod PRVIH10', tag: 'PRVIH 10', code: 'PRVIH10', url: 'https://goldenboyy.gumroad.com/l/nwidl/PRVIH10', cta: 'Kupi za 150 €',
    inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Samo 10 mesta']},
-  {id: 'main', name: 'Masterclass', price: '250 €', old: '300 €', when: 'Cena važi do 30.12.', tag: 'DO 30.12.', url: 'https://goldenboyy.gumroad.com/l/nwidl', cta: 'Kupi za 250 €',
-   inc: ['Golden Masterclass, kompletna trading strategija', 'Jedan dan, jedan sat mentorstva', 'Cena 250 € umesto 300 €, samo do 30.12.']}
+  {id: 'main', name: 'Masterclass', price: '250 €', old: '', when: 'Cena za sve kupce posle prvih 10', tag: 'REDOVNA CENA', url: 'https://goldenboyy.gumroad.com/l/nwidl', cta: 'Kupi za 250 €',
+   inc: ['Golden Masterclass, kompletna trading strategija', 'Jedan dan, jedan sat mentorstva']}
 ];
-const offerOpen = () => { const t = today(); return t >= CAMPAIGN.start && t <= CAMPAIGN.offerEnd; };
-const campaign = () => {
-  const t = today();
-  if (t < CAMPAIGN.start || t > CAMPAIGN.offerEnd) return null;
-  const n = Math.round((new Date(t + 'T12:00') - new Date(CAMPAIGN.start + 'T12:00')) / 864e5) + 1;
-  return {day: Math.min(n, CAMPAIGN.days), over: n > CAMPAIGN.days};
-};
+const offerOpen = () => true;
+const campaign = () => ({spots: CAMPAIGN.spots});
 
 /* ---------- delovi UI ---------- */
 const top = (title, extra = '') => `<header class="top">
@@ -337,7 +333,7 @@ const screens = {
     </a>
 
     ${c ? `<a class="card hi offer-card slim" href="#masterclass" aria-label="Golden Masterclass, pogledaj ponudu">
-      <span><span class="eyebrow">${ico('masterclass')}MASTERCLASS · ${c.over ? 'POSLEDNJI DANI' : `DAN ${c.day} / ${CAMPAIGN.days}`}</span>
+      <span><span class="eyebrow">${ico('masterclass')}MASTERCLASS · PRVIH 10 PO 150 €</span>
       <span class="serif" style="font-size:19px;display:block;margin-top:4px">Golden Masterclass <span class="gold">od 150 €</span></span></span>
       ${CHEV}
     </a>` : ''}`;
@@ -462,7 +458,7 @@ const screens = {
     <div><h1>Biznis</h1><p class="sub">Proizvodi The Golden Circle.</p></div>
     <section class="list" aria-label="Proizvodi">
       <span class="eyebrow">PROIZVODI</span>
-      <a class="item" href="#masterclass"><span class="t"><b>Golden Masterclass</b><small>Prvih 10: 150 € · do 30.12.: 250 €</small></span><span class="p">250 €</span></a>
+      <a class="item" href="#masterclass"><span class="t"><b>Golden Masterclass</b><small>Prvih 10: 150 € · posle toga 250 €</small></span><span class="p">250 €</span></a>
       <a class="item" href="${LINKS.clarity}"><span class="t"><b>Golden Clarity</b><small>PDF za kreatore</small></span><span class="p">19,99 €</span></a>
       <a class="item" href="${LINKS.starter}"><span class="t"><b>Golden Starter Kit</b><small>Forex za početnike</small></span><span class="p">Besplatno</span></a>
     </section>`;
@@ -491,11 +487,10 @@ const screens = {
     return `<header class="top"><a class="round" href="#${esc(lastTab)}" aria-label="Nazad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
       <span class="eyebrow">MASTERCLASS</span><img src="crown.png" alt="The Golden Circle kruna"></header>
     <div><h1>Golden Masterclass</h1><p class="sub">Forex edukacija i mentorstvo · The Golden Circle</p></div>
-    ${c ? `<section class="card" aria-label="Trajanje kampanje">
-      <div class="row"><span class="eyebrow">KAMPANJA</span><span style="font-size:13px">${c.over ? 'Završena 18.12.' : `Dan ${c.day} od ${CAMPAIGN.days}`}</span></div>
-      <div class="track"><i style="width:${c.day / CAMPAIGN.days * 100}%"></i></div>
-      <span class="muted" style="font-size:12px">Kampanja traje od 19.11. do 18.12. Ponuda važi do 30.12.</span>
-    </section>` : '<p class="warn">Ponuda je završena.</p>'}
+    <section class="card" aria-label="Uslovi ponude">
+      <span class="eyebrow">USLOVI PONUDE</span>
+      <span style="font-size:14px">Prvih ${CAMPAIGN.spots} kupaca dobija Masterclass sa mesec dana mentorstva po ceni od 150 €. Kada se tih ${CAMPAIGN.spots} mesta popuni, cena za sve ostale je 250 €.</span>
+    </section>
     ${OFFERS.map(x => {
       return `<section class="card ${x.id === 'beta' ? 'hi' : ''}" aria-label="${x.name}" style="${open ? '' : 'opacity:.55'}">
         <div class="row"><span class="eyebrow">${x.name.toUpperCase()}</span><span class="tag">${x.tag}</span></div>
@@ -776,7 +771,7 @@ const DS = {
       <section class="card" aria-label="Zadaci za danas"><div class="dht"><b>Zadaci za danas</b><a href="#disciplina">Disciplina</a></div>
         <div class="dtasks">${taskList(d)}</div>${addForm()}
       </section>
-      ${c ? `<a class="dpromo" href="#masterclass"><span class="dsq dark">${dIco('masterclass', 28)}</span><b>Golden Masterclass</b><small>${c.over ? 'Poslednji dani ponude.' : `Dan ${c.day} od ${CAMPAIGN.days} kampanje.`}<br>Cena od 150 €.</small><span class="dbtn">Pogledaj ponudu</span></a>`
+      ${c ? `<a class="dpromo" href="#masterclass"><span class="dsq dark">${dIco('masterclass', 28)}</span><b>Golden Masterclass</b><small>Prvih 10 kupaca: 150 €.<br>Posle toga 250 €.</small><span class="dbtn">Pogledaj ponudu</span></a>`
         : `<a class="dpromo" href="#biznis"><span class="dsq dark">${dIco('biznis', 28)}</span><b>Proizvodi brenda</b><small>Masterclass, Golden Clarity<br>i Golden Starter Kit.</small><span class="dbtn">Pogledaj</span></a>`}
       <div class="dcolr">
         <div class="dduo">${ring(pct(d), 'DANAS', `${doneN(d)} od ${d.tasks.length} zadataka`)}${ring(w, 'NEDELJA', `Niz: ${st} ${st === 1 ? 'dan' : 'dana'}`, 'alt')}</div>
@@ -874,10 +869,10 @@ DS.krug = () => {
 DS.biznis = () => {
   const c = campaign();
   const P = [
-    ['#masterclass', false, 'masterclass', 'Golden Masterclass', 'Forex edukacija i mentorstvo. Prvih 10: 150 €, do 30.12.: 250 €.', 'od 150 €', 'Pogledaj ponudu', true],
+    ['#masterclass', false, 'masterclass', 'Golden Masterclass', 'Forex edukacija i mentorstvo. Prvih 10: 150 €, posle toga 250 €.', 'od 150 €', 'Pogledaj ponudu', true],
     [LINKS.clarity, true, 'mindset', 'Golden Clarity', 'PDF sa AI promptovima za kreatore: jasnoća brenda, sadržaj i zarada.', '19,99 €', 'Kupi', false],
     [LINKS.starter, true, 'vesti', 'Golden Starter Kit', 'Forex vodič za početnike.', 'Besplatno', 'Preuzmi', false]];
-  return `<div class="dhead"><div><h1 class="dh1">Biznis</h1><p class="sub">Proizvodi The Golden Circle.</p></div>${c ? `<span class="dpill">${dIco('masterclass', 16)} Kampanja · dan ${c.day} / ${CAMPAIGN.days}</span>` : ''}</div>
+  return `<div class="dhead"><div><h1 class="dh1">Biznis</h1><p class="sub">Proizvodi The Golden Circle.</p></div>${c ? `<span class="dpill">${dIco('masterclass', 16)} Prvih 10 po 150 €</span>` : ''}</div>
   <div class="dprods">${P.map(([h, ext, ic, n, d, pr, cta, hi]) => `<a class="dprod${hi ? ' hi' : ''}" href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="dsq${hi ? ' dark' : ''}">${dIco(ic, 26)}</span><b>${n}</b><small>${d}</small><span class="dprice">${pr}</span><span class="dbtn2">${cta}</span></a>`).join('')}</div>`;
 };
 const railSync = () => {
