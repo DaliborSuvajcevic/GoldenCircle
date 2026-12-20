@@ -123,8 +123,8 @@ const DM = 'https://ig.me/m/onegoldenboyy';
 const OFFERS = [
   {id: 'beta', name: 'Masterclass + mentorstvo', price: '150 €', old: '', when: 'Samo za prvih 10 kupaca, uz kod PRVIH10', tag: 'PRVIH 10', code: 'PRVIH10', url: 'https://goldenboyy.gumroad.com/l/nwidl/PRVIH10', cta: 'Kupi za 150 €',
    inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Samo 10 mesta']},
-  {id: 'main', name: 'Masterclass', price: '250 €', old: '', when: 'Cena za sve kupce posle prvih 10', tag: 'REDOVNA CENA', url: 'https://goldenboyy.gumroad.com/l/nwidl', cta: 'Kupi za 250 €',
-   inc: ['Golden Masterclass, kompletna trading strategija', 'Jedan dan, jedan sat mentorstva']}
+  {id: 'main', name: 'Masterclass + mentorstvo', price: '250 €', old: '', when: 'Cena za sve kupce posle prvih 10', tag: 'REDOVNA CENA', url: 'https://goldenboyy.gumroad.com/l/nwidl', cta: 'Kupi za 250 €',
+   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat']}
 ];
 const offerOpen = () => true;
 const campaign = () => ({spots: CAMPAIGN.spots});
@@ -489,7 +489,7 @@ const screens = {
     <div><h1>Golden Masterclass</h1><p class="sub">Forex edukacija i mentorstvo · The Golden Circle</p></div>
     <section class="card" aria-label="Uslovi ponude">
       <span class="eyebrow">USLOVI PONUDE</span>
-      <span style="font-size:14px">Prvih ${CAMPAIGN.spots} kupaca dobija Masterclass sa mesec dana mentorstva po ceni od 150 €. Kada se tih ${CAMPAIGN.spots} mesta popuni, cena za sve ostale je 250 €.</span>
+      <span style="font-size:14px">Oba paketa su ista: Masterclass i mesec dana mentorstva, 3 puta nedeljno po 1 sat. Prvih ${CAMPAIGN.spots} kupaca plaća 150 €. Kada se tih ${CAMPAIGN.spots} mesta popuni, cena za sve ostale je 250 €.</span>
     </section>
     ${OFFERS.map(x => {
       return `<section class="card ${x.id === 'beta' ? 'hi' : ''}" aria-label="${x.name}" style="${open ? '' : 'opacity:.55'}">
