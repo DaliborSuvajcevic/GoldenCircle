@@ -1298,6 +1298,11 @@ setInterval(() => { if ((current === 'pocetna' || current === 'trading') && idle
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadNews(); if (idle()) render(true); } });
 window.addEventListener('storage', e => { if (e.key && (e.key.startsWith('process:') || e.key === 'gtj:v2') && idle()) render(true); });
 window.addEventListener('hashchange', route);
+{ // Telefon: traka se smanji dok skroluješ nadole, vrati se kad kreneš nagore
+  let lastY = 0; const tb = document.querySelector('.tabbar');
+  addEventListener('scroll', () => { const y = window.scrollY, dy = y - lastY; if (Math.abs(dy) < 6) return; tb.classList.toggle('mini', dy > 0 && y > 40 && y + innerHeight < document.documentElement.scrollHeight - 4); lastY = y; }, {passive: true});
+  addEventListener('hashchange', () => { tb.classList.remove('mini'); lastY = 0; });
+}
 DESK.addEventListener('change', () => { if (toolsOpen) setTools(false); render(true); });
 
 applyTheme();
