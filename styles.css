@@ -968,3 +968,6 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .dg3d .dcol3 .q textarea.field{flex:1;height:auto;min-height:34px;padding:8px 12px}
   .dg3d .dcol3 .btn{margin-top:2px}
 }
+/* Mala kruna u ikonici Krug: bleđa dok stavka nije izabrana */
+.kcrown{opacity:.5;transition:opacity .2s}
+[aria-current] .kcrown{opacity:1}
