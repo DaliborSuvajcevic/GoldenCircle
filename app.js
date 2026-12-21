@@ -1009,6 +1009,7 @@ const railSync = () => {
 let authMode = 'login', authMsg = '', authEmail = '', authBusy = false;
 const AUTH_PTS = [['disciplina', 'Zadaci i večernji pregled'], ['trading', 'Kalkulator rizika i dnevnik trejdova'], ['vesti', 'Vesti za XAU/USD i EUR/USD svakog jutra']];
 const GO = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M15 7l5 5-5 5"/></svg>';
+const ARRL = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M10 7l-5 5 5 5"/></svg>';
 const authField = (id, label, type, ac, extra = '') => `<label class="af" for="${id}"><span>${label}</span><input id="${id}" type="${type}" autocomplete="${ac}" ${extra}></label>`;
 const authScreen = () => {
   const err = authMsg ? `<p class="aerr" role="alert">${esc(authMsg)}</p>` : '';
@@ -1023,7 +1024,7 @@ const authScreen = () => {
       ${err}
       <div class="abot"><span class="anote">Pravljenjem naloga prihvataš<br><a href="legal.html#uslovi">Uslove</a> i <a href="legal.html#privatnost">Privatnost</a></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Napravi${GO}</button></div>
     </form>`;
-    backBtn = ['login', 'Već imaš nalog? Prijava', '←'];
+    backBtn = ['login', 'Već imaš nalog? Prijava', ARRL];
   } else if (authMode === 'reset') {
     card = `<form class="acard" data-f="auth-reset" novalidate>
       <div class="ahd"><h2>Nova lozinka</h2>${crown}</div>
@@ -1032,7 +1033,7 @@ const authScreen = () => {
       ${err}
       <div class="abot"><span></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Pošalji${GO}</button></div>
     </form>`;
-    backBtn = ['login', 'Nazad na prijavu', '←'];
+    backBtn = ['login', 'Nazad na prijavu', ARRL];
   } else if (authMode === 'newpass') {
     card = `<form class="acard" data-f="auth-newpass" novalidate>
       <div class="ahd"><h2>Postavi lozinku</h2>${crown}</div>
@@ -1047,7 +1048,7 @@ const authScreen = () => {
       <p class="atext">Poslali smo link na <b>${esc(authEmail)}</b>. Otvori ga na ovom uređaju i nalog je spreman.</p>
       <p class="atext muted2">Ako mail ne stigne za par minuta, pogledaj i folder Spam.</p>
     </div>`;
-    backBtn = ['login', 'Nazad na prijavu', '←'];
+    backBtn = ['login', 'Nazad na prijavu', ARRL];
   } else {
     card = `<form class="acard" data-f="auth-login" novalidate>
       <div class="ahd"><h2>Prijava</h2>${crown}</div>

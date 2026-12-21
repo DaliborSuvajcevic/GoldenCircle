@@ -949,3 +949,4 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .aback .aplus{top:0;width:28px;height:28px;font-size:15px;border-color:#5c5850}
   .aback[data-v="signup"]{display:none}
 }
+.aplus svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
