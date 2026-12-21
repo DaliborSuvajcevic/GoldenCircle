@@ -743,7 +743,7 @@ const screens = {
       </label>
       <button class="btn" type="submit">Uđi</button>
     </form>
-    <p class="muted" style="font-size:12px;text-align:center;margin:0">Ime i svi podaci ostaju samo na ovom uređaju.<br><a href="legal.html#privatnost">Politika privatnosti</a> · <a href="legal.html#uslovi">Uslovi korišćenja</a></p>`;
+    <p class="muted" style="font-size:12px;text-align:center;margin:0">${GCSync.user ? 'Ime i podaci se čuvaju u tvom nalogu.' : 'Dok se ne prijaviš, ime i podaci ostaju samo na ovom uređaju.'}<br><a href="legal.html#privatnost">Politika privatnosti</a> · <a href="legal.html#uslovi">Uslovi korišćenja</a></p>`;
   },
 
   meni() {
@@ -1021,7 +1021,7 @@ const authScreen = () => {
       ${authField('a-email', 'Email', 'email', 'email', `value="${esc(authEmail)}" required`)}
       ${authField('a-pass', 'Lozinka (najmanje 8 znakova)', 'password', 'new-password', 'minlength="8" required')}
       ${err}
-      <div class="abot"><span class="anote">Pravljenjem naloga prihvataš<br><a href="legal.html#uslovi">Uslove korišćenja</a></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Napravi${GO}</button></div>
+      <div class="abot"><span class="anote">Pravljenjem naloga prihvataš<br><a href="legal.html#uslovi">Uslove</a> i <a href="legal.html#privatnost">Privatnost</a></span><button class="ago" type="submit"${authBusy ? ' disabled' : ''}>Napravi${GO}</button></div>
     </form>`;
     backBtn = ['login', 'Već imaš nalog? Prijava', '←'];
   } else if (authMode === 'reset') {

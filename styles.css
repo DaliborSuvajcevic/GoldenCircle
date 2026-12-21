@@ -359,6 +359,14 @@ body.auth-open #view{max-width:none;padding:0}
   .aback{width:calc(100% - 20px)}
 }
 @media (min-width:1024px){ .atitle i{white-space:nowrap} .ahero{width:auto;max-width:560px} }
+/* Manji laptop i tablet položen (1024 do 1279): naslov i kartica staju jedno pored drugog bez preklapanja */
+@media (min-width:1024px) and (max-width:1279px){
+  .auth{gap:40px;padding:32px 56px 32px 32px}
+  .ahero{max-width:420px}
+  .atitle{font-size:44px}
+  .asub{font-size:15px;max-width:380px}
+  .astack{width:400px}
+}
 /* ---------- računar v2: bez spoljnog skrola, meni gore desno, blokovi u kolonama ---------- */
 @media (min-width:1024px){
   html.desk,html.desk body{height:100%;overflow:hidden}
@@ -817,6 +825,8 @@ button.srow,a.srow,label.srow{cursor:pointer}
   [data-theme=light] #view{border-color:#E4DCCB}
   [data-theme=light] .shell{background:#0B0B0B}
   body.embed-open #view{margin:0 0 0 240px;border-radius:0;border:0;padding:0;height:100vh}
+  /* Prijava nema bočnu traku: panel zauzima celu širinu (ranije pomeren 240px udesno, pa se lomio na 1024) */
+  body.auth-open #view,body.auth-open:not(.embed-open) #view{margin:14px;border-color:#1E1E1E}
   #view>*{max-width:1240px}
   #view .card{border-radius:16px;padding:18px 20px;background:var(--card);border:1px solid var(--line)}
   :root:not([data-theme=light]){--card:#181818;--line:#262626}
