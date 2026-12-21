@@ -939,3 +939,13 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .dles iframe.embed{flex:1;min-height:0;width:100%;border:1px solid var(--line);border-radius:16px;background:#111111}
   .dles .edu-lock{flex:1;border:1px solid var(--line);border-radius:16px;background:var(--card);max-width:none}
 }
+/* Prijava na računaru: kartica bez preklapanja, dugme unutar kartice, drugi korak kao obična veza ispod */
+@media (min-width:1024px){
+  .astack{padding-right:0}
+  .acard{margin-left:0}
+  .abot{margin-right:0}
+  .aback{width:100%;margin-top:14px;padding:16px 20px;border-radius:18px;background:transparent;border:1px solid #262626;font-size:14px}
+  .aback:hover{border-color:#3a3a3a;background:rgba(247,243,234,.03)}
+  .aback .aplus{top:0;width:28px;height:28px;font-size:15px;border-color:#5c5850}
+  .aback[data-v="signup"]{display:none}
+}
