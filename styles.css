@@ -950,3 +950,21 @@ button.srow,a.srow,label.srow{cursor:pointer}
   .aback[data-v="signup"]{display:none}
 }
 .aplus svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* Disciplina na računaru: tri kolone koje staju u panel, bez skrola */
+@media (min-width:1024px){
+  .dg3d{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.05fr);gap:14px;align-items:stretch;flex:1 0 auto}
+  .dg3d>.card,.dg3d .dcol2,.dg3d .dcol2>.card{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .dg3d .dcol2{gap:14px}
+  .dg3d .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .dg3d .dstat{padding:14px 16px;gap:2px}
+  .dg3d .dstat b{font-size:21px}
+  .dg3d .dweek{flex:1}
+  .dg3d .dweek .dbars{flex:1;height:auto;min-height:96px}
+  .dg3d .dtasks{gap:6px;margin-top:0}
+  .dg3d .task{min-height:0;padding:9px 12px;border-radius:12px}
+  .dg3d .dcol3{gap:8px}
+  .dg3d .dht{white-space:nowrap;gap:10px}
+  .dg3d .dcol3 label.q{flex:1;gap:5px;font-size:14.5px;min-height:0}
+  .dg3d .dcol3 .q textarea.field{flex:1;height:auto;min-height:34px;padding:8px 12px}
+  .dg3d .dcol3 .btn{margin-top:2px}
+}
