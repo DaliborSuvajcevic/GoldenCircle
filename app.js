@@ -1190,7 +1190,7 @@ view.addEventListener('click', e => {
     authSet(b.dataset.v);
   } else if (a === 'logout') {
     if (!confirm('Odjavi se sa ovog uređaja? Tvoji podaci ostaju sačuvani u nalogu.')) return;
-    GCSync.signOut().then(() => { for (const k of Object.keys(gc)) delete gc[k]; Object.assign(gc, {theme: 'dark', calc: {}, name: ''}); applyTheme(); authSet('login'); });
+    GCSync.signOut().then(() => { for (const k of Object.keys(gc)) delete gc[k]; Object.assign(gc, {theme: 'dark', calc: {}, name: ''}); applyTheme(); current = 'auth'; history.replaceState(null, '', location.pathname + '#pocetna'); authSet('login'); window.scrollTo(0, 0); });
   } else if (a === 'rate') {
     const v = +b.dataset.v; mutateToday(d => { d.rating = d.rating === v ? 0 : v; }); render(true);
   } else if (a === 'review-open') {
