@@ -1,35 +1,29 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "time": "07:30",
-  "headline": "Zlato u Aziji vraća rast i pada nazad ka 3.650 dolara zbog opklada na januarsko podizanje kamate Fed-a, a EUR/USD se drži oko 1,0680 posle pada od preko 0,5% u petak.",
-  "summary": "Zlato je u ranoj azijskoj sesiji skočilo do oko 3.685 dolara na slabijem dolaru, ali se do jutra vratilo oko 3.650 dolara jer CME FedWatch daje 83,8% šanse za novo podizanje kamate Fed-a u januaru. EUR/USD se oporavlja oko 1,0680, a tehnička slika ostaje silazna dok je par ispod 1,0800. Danas je u fokusu flash indeks potrošačkog poverenja evrozone u 16:00, a glavni događaj nedelje je američki PCE u sredu.",
+  "headline": "Zlato pada na tronedeljno dno blizu 3.600 dolara jer je prinos na američke desetogodišnje obveznice ponovo iznad 5%, a EUR/USD se drži oko 1,0687 pod pretnjom desetog uzastopnog nedeljnog pada.",
+  "summary": "Zlato je u ranoj azijskoj sesiji u utorak palo do oko 3.620 dolara, a kupci brane zonu od 3.600 dolara dok CME FedWatch daje 82,7% šanse za januarsko podizanje kamate Fed-a. EUR/USD je oko 1,0687, posle devet nedelja pada zaredom, a Nordea rast dolara vezuje za priliv kapitala u američku AI imovinu. Danas je u 16:00 indeks potrošačkog poverenja Conference Board-a, a sutra u 14:30 ključni PCE za novembar.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Slabiji dolar podigao zlato do 3.685 dolara",
-          "text": "Zlato se u ponedeljak u ranoj azijskoj sesiji oporavilo do blizu 3.685 dolara, uz podršku slabijeg dolara. Rast koče uporna inflacija i očekivanja novih podizanja kamate, posle poslednjeg poteza Fed-a kojim je raspon podignut na 4,00% do 4,25%. Prema OCBC-u, podrške su na 3.610 i 3.580, a otpori na 3.745 i 3.800 dolara. Australijska centralna banka saopštila je da je od septembra prodala 36 tona zlata, skoro polovinu svojih rezervi.",
+          "title": "Rast prinosa gura zlato ka 3.600 dolara",
+          "text": "Zlato je u ranoj azijskoj sesiji u utorak skliznulo do oko 3.620 dolara, najniže u poslednje tri nedelje. Prinos na desetogodišnje američke obveznice vratio se iznad 5%, a dvogodišnji je porastao više od 4 bazna poena na 4,86%. CME FedWatch daje 82,7% šanse za podizanje kamate od 25 baznih poena u januaru i 59% za još jedno u martu.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-rises-above-3-650-on-softer-us-dollar-traders-await-key-us-inflation-dara-202612210054"
+          "url": "https://www.fxstreet.com/news/gold-falls-to-near-3-600-on-higher-us-yields-ahead-of-us-pce-inflation-data-202612212320"
         },
         {
-          "title": "Opklade na Fed brišu jutarnji rast",
-          "text": "Do jutra je zlato vratilo dobitke i trguje se oko 3.650 dolara, posle pokušaja proboja ka zoni od 3.700 dolara. Tržište i zvaničnici Fed-a naginju ka još dva podizanja od po 25 baznih poena, u januaru i martu. Investitori čekaju sredu, kada stižu PCE indeks cena i konačni BDP za treći kvartal.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-surrenders-modest-gains-as-fed-rate-hike-bets-outweigh-softer-usd-and-cap-upside-202612210444"
+          "title": "Geopolitika ne pomaže, kupci brane 3.600",
+          "text": "Zlato je našlo oslonac blizu 3.600 dolara posle dodira tronedeljnog dna, ali je kretanje već dve nedelje u silaznom kanalu. Na Bliskom istoku tenzije rastu: Revolucionarna garda Irana tvrdi da je gađala raketama Patriot bateriju SAD u bazi Ali Al Salem u Kuvajtu, a saudijska PVO oborila je dronove Huta usmerene ka Rijadu. Prema analizi, otpor je zona oko 3.700 dolara, podrška donja ivica kanala oko 3.582, a RSI je blizu 38.",
+          "source": "FXStreet (preko TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/gold-hangs-near-three-week-low-bulls-trying-to-defend-3-600-as-focus-remains-on-us-pce-202612220409"
         },
         {
-          "title": "Drugi uzastopni nedeljni pad zlata",
-          "text": "Spot zlato je u petak u 13:24 po beogradskom vremenu bilo 1,1% niže, na 3.655,27 dolara, uz nedeljni gubitak od skoro 2%. Februarski fjučersi su pali 1,7% na 3.672,90 dolara. Prema CME FedWatch alatu šansa za januarsko podizanje kamate bila je 85%, a dolar je bio na putu ka najdužem nizu rasta u više od tri godine.",
-          "source": "Kitco (Reuters)",
-          "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/gold-heads-second-straight-weekly-fall-hawkish-fed-signals-dollar"
-        },
-        {
-          "title": "Tehnika: otpor 3.705, podrška 3.598 dolara",
-          "text": "Na grafikonu od četiri sata prvi otpor je zona oko 3.705 dolara, zatim 3.789 (50% retracementa) i 3.874 dolara (61,8% Fibonačija). Podrška je na 3.598 dolara (23,6% Fibonačija), a dublja na dnu od 3.428 dolara. Prodavci traže zadržavanje cene ispod 3.650 dolara, dok je RSI oko 45.",
+          "title": "OCBC: dolar, prinosi i Fed pritiskaju zlato",
+          "text": "OCBC ocenjuje da jak dolar, viši prinosi i očekivanja zatezanja Fed-a i dalje opterećuju zlato i očekuje trgovanje u oba smera. Podrške su na 3.610 i 3.580 dolara, a otpori na 3.680, 3.745 i 3.800 dolara, uz RSI oko 41. Džim Vajkof iz American Gold Exchange navodi rast prinosa kao dodatni negativan faktor za metale.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-surrenders-modest-gains-as-fed-rate-hike-bets-outweigh-softer-usd-and-cap-upside-202612210444"
+          "url": "https://www.fxstreet.com/news/gold-falls-to-near-3-600-on-higher-us-yields-ahead-of-us-pce-inflation-data-202612212320"
         }
       ]
     },
@@ -37,28 +31,22 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro se oporavlja oko 1,0680",
-          "text": "EUR/USD se u ponedeljak tokom azijske sesije kreće oko 1,0680, posle pada od više od 0,5% u prethodnom trgovačkom danu. Fed je podigao kamatu za 25 baznih poena i najavio najmanje još dva podizanja u 2027, a CME FedWatch daje 83,8% šanse za januarski potez. Predsednik Fed-a iz Njujorka Džon Vilijams smatra da veštačka inteligencija podiže tražnju i cene, što verovatno traži čvršću politiku.",
+          "title": "Evro pred desetom uzastopnom nedeljom pada",
+          "text": "EUR/USD se na početku evropske sesije u utorak kreće oko 1,0687, uz rast od 0,21% u odnosu na prošlonedeljno zatvaranje. Par je zabeležio devet uzastopnih nedeljnih gubitaka, a dolar je za 30 dana dobio 2,70% prema evru. Dolar indeks je oko 106,25, blizu 21-mesečnog vrha od 106,65 sa prošle nedelje.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-gains-as-us-dollar-struggles-despite-hawkish-fed-outlook-202612210039"
+          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-ai-inflows-into-us-warn-of-10th-straight-weekly-loss-202612220549"
         },
         {
-          "title": "Nordea: jastrebovi ECB-a dostigli vrhunac",
-          "text": "Decembarsko podizanje bilo je treće ovogodišnje za ECB, uz upozorenje da bi posledice rata sa Iranom mogle da odlože povratak inflacije na 2% do 2029. Tržište i dalje vidi veliku šansu za novo podizanje do marta. Nordea ipak ocenjuje da je jastrebovski ton ECB-a u odnosu na Fed dostigao vrhunac, pa očekuje podršku dolaru.",
+          "title": "AI priliv u SAD jača dolar",
+          "text": "Nordea kao glavni pokretač snage dolara vidi priliv kapitala u američku imovinu povezanu sa veštačkom inteligencijom, dok je politički rizik pao u drugi plan. Danske Bank očekuje pad EUR/USD na 1,05 u narednih 12 meseci, a evro dodatno opterećuje fiskalni rizik Francuske. Na nedeljnom grafikonu RSI je 21,3, u zoni preprodatosti, podrška je na 1,0587, a otpori na 1,0889 i 1,0907.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-gains-as-us-dollar-struggles-despite-hawkish-fed-outlook-202612210039"
+          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-ai-inflows-into-us-warn-of-10th-straight-weekly-loss-202612220549"
         },
         {
-          "title": "Tehnika: podrške 1,0640 i 1,0600",
-          "text": "Par nije uspeo da se vrati iznad 1,0800, pao je ispod 1,0700 i trguje se ispod 100 i 200 perioda SMA na grafikonu od četiri sata, uz povratak do 1,0665. Podrške su 1,0640, 1,0615 i 1,0600, a dnevno zatvaranje ispod 1,0600 otvorilo bi put ka 1,0500. Otpori su 1,0720 do 1,0725, zatim ključni nivo 1,0800 i 1,0840.",
+          "title": "Elliott analiza: pad gubi snagu kod 1,06 do 1,07",
+          "text": "Gregor Horvat iz Wavetraders-a vidi važnu podršku u zoni 1,0600 do 1,0700, gde bi mogla da se vrati tražnja. Bikovska RSI divergencija na grafikonu od četiri sata ukazuje da silazni zamah slabi posle petotalasnog pada sa oko 1,1270. Trend ostaje silazan, ali je moguć korektivni oporavak u naredna tri meseca.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/analysis/eur-usd-downward-slide-could-have-further-room-to-run-202612210507"
-        },
-        {
-          "title": "Evro prati američke podatke ove nedelje",
-          "text": "Evro je prošle nedelje pao na 21-mesečno dno uprkos podizanju depozitne stope ECB-a na 2,75%. Pošto evropskih podataka gotovo nema, kretanje para zavisiće od američke statistike. Bazni PCE za novembar očekuje se na 3,3% godišnje, uz mesečni rast od 0,2% posle 0,3%.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729"
+          "url": "https://www.fxstreet.com/analysis/eur-usd-approaches-key-support-as-bearish-momentum-starts-to-fade-202612211619"
         }
       ]
     }
@@ -66,45 +54,48 @@
   "calendar": [
     {
       "time": "16:00",
-      "cur": "EUR",
-      "event": "Evrozona: potrošačko poverenje (flash, decembar)",
-      "impact": "srednji",
-      "note": "Prognoza -17; novembar -16,9"
+      "cur": "USD",
+      "event": "SAD: potrošačko poverenje Conference Board (decembar)",
+      "impact": "visok",
+      "note": "Prognoza 101,5; novembar 103,3"
+    },
+    {
+      "time": "16:00",
+      "cur": "USD",
+      "event": "SAD: Richmond Fed indeks prerađivačke industrije (decembar)",
+      "impact": "nizak",
+      "note": "Prethodno 3"
     }
   ],
-  "ahead": "U sredu u 14:30 stižu američki PCE za novembar, konačni BDP za treći kvartal i porudžbine trajnih dobara, a u četvrtak zahtevi za naknadu za nezaposlene. U četvrtak su sesije skraćene, a u petak su tržišta u SAD i Evropi zatvorena zbog Božića.",
+  "ahead": "U sredu u 14:30 stižu američki PCE za novembar (bazni: prognoza 0,2% mesečno i 3,3% godišnje), konačni BDP za treći kvartal, porudžbine trajnih dobara i zahtevi za naknadu za nezaposlene. U četvrtak su sesije u SAD i delu Evrope skraćene, a u petak je Njujorška berza zatvorena zbog Božića.",
   "calendarSource": {
-    "name": "FXEmpire (ekonomski kalendar, evrozona)",
-    "url": "https://www.fxempire.com/tools/economic-calendar/euro-area/consumer-confidence"
+    "name": "ZeroHedge (pregled ključnih događaja nedelje)",
+    "url": "https://www.zerohedge.com/markets/key-events-holiday-shortened-week-core-pce-gdp-and-durable-goods"
   },
   "sources": [
     {
       "name": "FXStreet",
-      "url": "https://www.fxstreet.com/news/gold-rises-above-3-650-on-softer-us-dollar-traders-await-key-us-inflation-dara-202612210054"
+      "url": "https://www.fxstreet.com/news/gold-falls-to-near-3-600-on-higher-us-yields-ahead-of-us-pce-inflation-data-202612212320"
+    },
+    {
+      "name": "FXStreet (preko TMGM)",
+      "url": "https://www.tmgm.com/en/analysis/market-news/article/gold-hangs-near-three-week-low-bulls-trying-to-defend-3-600-as-focus-remains-on-us-pce-202612220409"
     },
     {
       "name": "FXStreet",
-      "url": "https://www.fxstreet.com/news/gold-surrenders-modest-gains-as-fed-rate-hike-bets-outweigh-softer-usd-and-cap-upside-202612210444"
-    },
-    {
-      "name": "Kitco (Reuters)",
-      "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/gold-heads-second-straight-weekly-fall-hawkish-fed-signals-dollar"
+      "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-ai-inflows-into-us-warn-of-10th-straight-weekly-loss-202612220549"
     },
     {
       "name": "FXStreet",
-      "url": "https://www.fxstreet.com/news/euro-gains-as-us-dollar-struggles-despite-hawkish-fed-outlook-202612210039"
+      "url": "https://www.fxstreet.com/analysis/eur-usd-approaches-key-support-as-bearish-momentum-starts-to-fade-202612211619"
     },
     {
-      "name": "FXStreet",
-      "url": "https://www.fxstreet.com/analysis/eur-usd-downward-slide-could-have-further-room-to-run-202612210507"
+      "name": "ZeroHedge",
+      "url": "https://www.zerohedge.com/markets/key-events-holiday-shortened-week-core-pce-gdp-and-durable-goods"
     },
     {
-      "name": "FXStreet",
-      "url": "https://www.fxstreet.com/analysis/forecasting-the-upcoming-week-us-pce-inflation-before-the-christmas-break-202612181729"
-    },
-    {
-      "name": "FXEmpire",
-      "url": "https://www.fxempire.com/tools/economic-calendar/euro-area/consumer-confidence"
+      "name": "GazeWire",
+      "url": "https://gazewire.com/economy/us-consumer-confidence-anchors-a-crowded-dec-22-data-slate"
     }
   ]
 }
