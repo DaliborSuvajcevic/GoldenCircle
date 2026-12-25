@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "time": "07:30",
-  "headline": "Zlato se posle PCE podataka vratilo iznad 3.600 dolara, a EUR/USD miruje blizu 1,0680 u tankoj trgovini uoči Božića.",
-  "summary": "Bazni PCE za novembar porastao je 0,2% mesečno i 3,4% godišnje, najviše u tri godine, pa CME FedWatch sada daje 86,1% šanse za januarsko podizanje kamate Fed-a. Zlato je ipak preokrenulo jutarnji pad i jutros se drži oko 3.620 do 3.630 dolara, dok EUR/USD u azijskoj sesiji trguje između 1,0670 i 1,0690. Danas nema važnih podataka za evro i dolar, a američke berze rade skraćeno, pa se očekuje slaba likvidnost.",
+  "headline": "Zlato je Badnji dan završilo na 3.635 dolara uz slabiji dolar, a EUR/USD se drži blizu 1,0680 dok su tržišta zatvorena za Božić.",
+  "summary": "Spot zlato je u četvrtak dodalo 0,3% i u 15:31 po njujorškom vremenu bilo na 3.635,80 dolara, uz dnevni vrh od 3.663,30, jer je dolar popustio a produženo je primirje u trgovini SAD i Kine. EUR/USD je u skraćenoj sesiji trgovao između 1,0672 i 1,0694, i dalje blizu godišnjih minimuma. Danas su zbog Božića zatvorena tržišta u SAD i Evropi, nema podataka za evro i dolar, a CME fjučersi ponovo počinju u ponoć između nedelje i ponedeljka po beogradskom vremenu.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato se oporavilo iznad 3.600 dolara uprkos PCE podacima",
-          "text": "Zlato je u ranoj azijskoj sesiji u četvrtak oko 3.620 dolara, i dalje blizu najnižeg nivoa u četiri nedelje. Ukupni PCE u novembru iznosi 3,8% godišnje, ispod revidiranih 3,9% za oktobar ali iznad očekivanih 3,7%, dok je bazni PCE porastao na 3,4% sa 3,3%, kako se i čekalo. CME FedWatch je povećao šanse za podizanje kamate od 25 baznih poena u januaru na 86,1% sa 83,0%, a fondovi zlata su u decembru do sada imali neto priliv od oko devet tona.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-recovers-above-3-600-despite-soft-us-pce-inflation-data-202612232319"
+          "title": "Zlato na Badnji dan zatvorilo u plusu",
+          "text": "Spot zlato je u četvrtak u 15:31 po njujorškom vremenu (21:31 po beogradskom) bilo na 3.635,80 dolara po unci, uz rast od 10,90 dolara ili 0,3%, a dnevni vrh bio je 3.663,30 dolara. Srebro je dobilo 1,2% na 42,50 dolara. Fjučers na zlato je na 3.646,70 dolara i beleži treću uzastopnu nedelju pada, a u odnosu na isti dan prošle godine niži je za 19%.",
+          "source": "The Company Chronicle",
+          "url": "https://thecompanychronicle.com/story/gold-silver-rise-christmas-eve-down-from-year-ago-december-24-2026"
         },
         {
-          "title": "Kitco: metal preokrenuo jutarnji pad, plus 0,63%",
-          "text": "Prema Kitco-u, zlato je u sredu u 16:32 po njujorškom vremenu (22:32 po beogradskom) bilo na 3.621,10 dolara po unci, uz rast od 22,60 dolara ili 0,63%, a srebro na 41,91 dolar uz rast od 1,09%. Bazni PCE porastao je 0,2% mesečno, a ukupni 0,1%. BDP za treći kvartal potvrđen je na 4,3%, porudžbine trajnih dobara pale su 1,6%, a zahtevi za naknadu za nezaposlene ostali su na 181 hiljadu, ispod očekivanih 190 hiljada.",
-          "source": "Kitco",
-          "url": "https://www.kitco.com/news/article/2026-12-23/precious-metals-recover-wall-street-rallies-investors-weigh-mixed-us"
+          "title": "Kitco: slabiji dolar i trgovinsko primirje podržali metale",
+          "text": "Kitco je u jutarnjem izveštaju za četvrtak naveo da su zlato i srebro na početku američke sesije nastavili oporavak započet u sredu, a srebro je bilo jače od zlata. Razlozi su zastoj u rastu dolara, produženje primirja SAD i Kine do 10. jula 2027. i pozicioniranje investitora pred praznik. Prema CME FedWatch, šanse za januarsko podizanje kamate Fed-a od 25 baznih poena su oko 85%, a prinos na desetogodišnje obveznice SAD je blizu 5%.",
+          "source": "Kitco (preko Cbonds)",
+          "url": "https://cbonds.com/news/4249865/"
         },
         {
-          "title": "Tehnika: ispod svih ključnih proseka, ton i dalje negativan",
-          "text": "FXStreet beleži da je zlato odskočilo od mesečnog dna na 3.568 dolara, uz podršku slabijeg dolara, boljeg raspoloženja na berzama i produženja trgovinskog sporazuma SAD i Kine iz Busana do 10. jula 2027. Prvi otpor je 21-dnevni prosek na 3.680 dolara, zatim 50-dnevni na 3.826 i 100-dnevni na 4.080 dolara, uz RSI od 42,6. TD Securities upozorava da je moguć test podrške ispod 3.600, a potom i ispod 3.450 dolara.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-holds-3-600-amid-thin-trading-on-christmas-eve-202612240322"
+          "title": "Tehnika: otpor 3.702, podrška 3.598 dolara",
+          "text": "FX Leaders je u četvrtak ujutru beležio zlato oko 3.654 dolara, uz rast od oko 0,8% u azijskoj sesiji, posle odskoka od utorkovog dna kod 3.568 dolara. Ključni otpor je 3.701,51 dolar, nivo 38,2% novembarskog pada sa oko 4.148 na 3.428 dolara, a dnevno zatvaranje iznad njega otvara put ka 3.788,95. Podrške su 3.598,38, zatim 3.497,50 i 3.428 dolara, dok je RSI na 43,94.",
+          "source": "FX Leaders",
+          "url": "https://www.fxleaders.com/news/2026/12/24/gold-price-forecast-xau-usd-shrugs-off-hot-pce-eyes-3702/"
         }
       ]
     },
@@ -31,28 +31,22 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro stabilan oko 1,0670 u predprazničnoj trgovini",
-          "text": "EUR/USD se u azijskim satima u četvrtak drži oko 1,0670, bez promene posle blagog pada dan ranije, u uskom rasponu i tankom tržištu pred Božić. Veće šanse za januarsko podizanje kamate Fed-a, sada 86,1%, podržavaju dolar. Sa druge strane, Tramp je posle sastanka sa izraelskim premijerom rekao da nema neposrednih planova za nove udare na Iran, što može da pomogne evru kao rizičnijoj valuti.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-steadies-in-thin-pre-holiday-trade-as-inflation-geopolitics-clash-202612240117"
+          "title": "Evro blago viši, ali ostaje blizu godišnjeg dna",
+          "text": "EUR/USD je u četvrtak oko 8:22 po GMT (9:22 po beogradskom) bio na 1,0680, uz rast od 0,04%, posle dnevnog raspona od 1,0672 do 1,0694. ECB je prošle nedelje podigla depozitnu stopu za 25 baznih poena na 2,75% i povećala prognozu inflacije za 2027. na 3,1% sa 2,5%. Evro je od početka godine izgubio više od 9% prema dolaru i ide ka najgoroj godini u poslednjih 11 godina.",
+          "source": "Economies.com",
+          "url": "https://www.economies.com/forex/eur-usd-news/euro-edges-higher-but-remains-close-to-annual-lows-against-dollar-51341"
         },
         {
-          "title": "Dolar blago popušta, ali ostaje blizu 21-mesečnog vrha",
-          "text": "Par je kasnije u azijskoj sesiji blago porastao do oko 1,0687, jer je indeks dolara DXY pao 0,1% na oko 106,25. DXY je i dalje blizu 21-mesečnog maksimuma od 106,65 iz prošle nedelje. Prema CME FedWatch, tržište je sve sigurnije u podizanje kamate u januaru i vidi više od 60% šanse za još jedno u martu.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-looks-fragile-near-its-immediate-support-level-near-10660-202612240403"
+          "title": "Dolar popušta jer američki podaci više ne iznenađuju",
+          "text": "Fawad Razaqzada iz FOREX.com ističe da je dolar oslabio od srede popodne, jer su bazni PCE i konačni BDP stigli u skladu sa očekivanjima. Citi indeks ekonomskih iznenađenja za SAD pao je od početka decembra sa oko 71 na 36, najniže od sredine oktobra. Par se drži iznad 1,0600, a prvi znak preokreta bio bi proboj silazne linije trenda kod oko 1,0770, dok je 21-dnevni EMA na 1,0795 do 1,0800.",
+          "source": "FOREX.com",
+          "url": "https://www.forex.com/ie/news-and-analysis/eur-usd-forecast-dollar-eases-as-us-data-surprises-fade-at-christmas/"
         },
         {
-          "title": "Tehnika: podrška 1,0664, otpor 1,0784",
-          "text": "Na dnevnom grafikonu prvi otpor je 20-dnevni EMA na 1,0784, a ključna podrška je oko 1,0664. Probijanje te podrške moglo bi da otvori put ka 1,0600. RSI je na 35, slab ali izvan zone preprodatosti, pa je kratkoročni ton i dalje negativan.",
+          "title": "RoboForex: medveđi scenario ostaje osnovni",
+          "text": "Analitičari RoboForex-a na FXStreet-u navode da je par pao do 1,0663 i konsoliduje se iznad tog nivoa, uz moguć korektivni odskok ka 1,0690. Otpor je 1,0719, a podrška 1,0664. Probijanje podrške otvorilo bi ciljeve 1,0619 i 1,0592, a srednjoročni cilj je zona 1,0526 do 1,0539.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-looks-fragile-near-its-immediate-support-level-near-10660-202612240403"
-        },
-        {
-          "title": "Danske Bank očekuje nova podizanja u januaru i martu",
-          "text": "Danske Bank podseća da je Fed u decembru jednoglasno podigao kamatu za 25 baznih poena na raspon od 4,00% do 4,25%. Banka očekuje nova podizanja u januaru i martu, a zapisnik sa decembarskog sastanka vidi kao ključni test spremnosti kreatora politike na dalja povećanja. MUFG ocenjuje da su inflacioni pritisci u poslednja tri meseca popustili.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-steadies-in-thin-pre-holiday-trade-as-inflation-geopolitics-clash-202612240117"
+          "url": "https://www.fxstreet.com/analysis/eur-usd-under-christmas-pressure-could-the-euro-hit-fresh-lows-before-year-end-202612240825"
         }
       ]
     }
@@ -60,56 +54,31 @@
   "calendar": [
     {
       "time": "ceo dan",
-      "cur": "EUR",
-      "event": "Nemačka: praznik (Badnji dan), banke zatvorene",
+      "cur": "USD",
+      "event": "SAD: Božić, berze i tržište obveznica zatvoreni",
       "impact": "nizak",
-      "note": "Mnoge evropske berze zatvorene ili rade skraćeno; nema zakazanih podataka za evrozonu"
+      "note": "Nema zakazanih podataka; CME fjučersi na zlato ponovo rade od ponedeljka 28. decembra u 00:00 po beogradskom vremenu (nedelja 23:00 GMT)"
     },
     {
-      "time": "19:00",
-      "cur": "USD",
-      "event": "SAD: skraćeni rad berzi",
+      "time": "ceo dan",
+      "cur": "EUR",
+      "event": "Evrozona: Božić, većina tržišta zatvorena",
       "impact": "nizak",
-      "note": "Berze zatvaraju u 19:00, tržište obveznica u 20:00; nema zakazanih podataka, očekuje se nagli pad likvidnosti u drugom delu dana"
+      "note": "Nema zakazanih podataka za evrozonu; očekuje se izuzetno slaba likvidnost"
     }
   ],
-  "ahead": "U petak su zbog Božića zatvorena tržišta u SAD, Velikoj Britaniji i evrozoni, pa se ne očekuju veći pokreti. Naredne nedelje stižu preliminarni trgovinski bilans robe SAD 28. decembra i podaci ECB o kreditima i novčanoj masi M3 30. decembra.",
+  "ahead": "U ponedeljak su neka tržišta zatvorena zbog Boxing Day-a, pa likvidnost ostaje slaba. Najvažniji događaj naredne nedelje je zapisnik sa decembarskog sastanka Fed-a u sredu 30. decembra, koji bi mogao da potvrdi očekivanja januarskog podizanja kamate.",
   "calendarSource": {
-    "name": "LiteFinance (ekonomski kalendar 21. do 27. decembra)",
-    "url": "https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-21122026-27122026/"
+    "name": "ActionForex (ekonomski kalendar 21. do 25. decembra)",
+    "url": "https://www.actionforex.com/economic-calendar/664649-summary-12-21-12-25-2/"
   },
   "sources": [
-    {
-      "name": "FXStreet",
-      "url": "https://www.fxstreet.com/news/gold-recovers-above-3-600-despite-soft-us-pce-inflation-data-202612232319"
-    },
-    {
-      "name": "FXStreet",
-      "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-holds-3-600-amid-thin-trading-on-christmas-eve-202612240322"
-    },
-    {
-      "name": "Kitco",
-      "url": "https://www.kitco.com/news/article/2026-12-23/precious-metals-recover-wall-street-rallies-investors-weigh-mixed-us"
-    },
-    {
-      "name": "FXStreet",
-      "url": "https://www.fxstreet.com/news/euro-steadies-in-thin-pre-holiday-trade-as-inflation-geopolitics-clash-202612240117"
-    },
-    {
-      "name": "FXStreet",
-      "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-looks-fragile-near-its-immediate-support-level-near-10660-202612240403"
-    },
-    {
-      "name": "LiteFinance",
-      "url": "https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-21122026-27122026/"
-    },
-    {
-      "name": "FinPip",
-      "url": "https://finpip.com/news/economic-calendar-dec-21-25-2026/"
-    },
-    {
-      "name": "FXStreet preko TMGM",
-      "url": "https://www.tmgm.com/en/analysis/market-news/article/forex-today-the-christmas-trading-lull-kicks-in-202612231836"
-    }
+    {"name": "The Company Chronicle", "url": "https://thecompanychronicle.com/story/gold-silver-rise-christmas-eve-down-from-year-ago-december-24-2026"},
+    {"name": "Kitco (preko Cbonds)", "url": "https://cbonds.com/news/4249865/"},
+    {"name": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/24/gold-price-forecast-xau-usd-shrugs-off-hot-pce-eyes-3702/"},
+    {"name": "Economies.com", "url": "https://www.economies.com/forex/eur-usd-news/euro-edges-higher-but-remains-close-to-annual-lows-against-dollar-51341"},
+    {"name": "FOREX.com", "url": "https://www.forex.com/ie/news-and-analysis/eur-usd-forecast-dollar-eases-as-us-data-surprises-fade-at-christmas/"},
+    {"name": "FXStreet", "url": "https://www.fxstreet.com/analysis/eur-usd-under-christmas-pressure-could-the-euro-hit-fresh-lows-before-year-end-202612240825"},
+    {"name": "ActionForex", "url": "https://www.actionforex.com/economic-calendar/664649-summary-12-21-12-25-2/"}
   ]
 }
