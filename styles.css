@@ -313,7 +313,7 @@ body.auth-open .tabbar,body.auth-open .rail{display:none}
 body.auth-open #view{max-width:none;padding:0}
 .auth{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(44px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));gap:34px;color:#F7F3EA;background:#111111}
 .ahero{display:flex;flex-direction:column;align-items:center;text-align:center}
-.alogo{width:52px;height:auto;margin-bottom:22px}
+.alogo{width:78px;height:auto;margin-bottom:-6px}
 .atitle{font:400 34px/1.15 'Playfair Display',Georgia,serif;margin:0;color:#F7F3EA}
 .atitle i{color:#FFB132}
 .asub,.apts,.afoot{display:none}
