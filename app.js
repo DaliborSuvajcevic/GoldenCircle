@@ -122,9 +122,9 @@ const CAMPAIGN = {spots: 10};
 const DM = 'https://ig.me/m/onegoldenboyy';
 const OFFERS = [
   {id: 'beta', name: 'Masterclass + mentorstvo', price: '150 €', old: '', when: 'Samo za prvih 10 kupaca, uz kod PRVIH10', tag: 'PRVIH 10', code: 'PRVIH10', url: 'https://goldenboyy.gumroad.com/l/nwidl/PRVIH10', cta: 'Kupi za 150 €',
-   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Edukacija u aplikaciji: 8 interaktivnih lekcija', 'Samo 10 mesta']},
+   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Edukacija u aplikaciji: 9 interaktivnih lekcija', 'Samo 10 mesta']},
   {id: 'main', name: 'Masterclass + mentorstvo', price: '250 €', old: '', when: 'Cena za sve kupce posle prvih 10', tag: 'REDOVNA CENA', url: 'https://goldenboyy.gumroad.com/l/nwidl', cta: 'Kupi za 250 €',
-   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Edukacija u aplikaciji: 8 interaktivnih lekcija']}
+   inc: ['Golden Masterclass, kompletna trading strategija', 'Mesec dana mentorstva, 3 puta nedeljno po 1 sat', 'Edukacija u aplikaciji: 9 interaktivnih lekcija']}
 ];
 const offerOpen = () => true;
 const campaign = () => ({spots: CAMPAIGN.spots});
@@ -221,7 +221,7 @@ const embed = (label, url, back, title) => `<div class="embed-top"><a class="rou
 const EMBEDS = Object.assign(Object.create(null), {dnevnik: 'trading', kartica: 'krug', snake: 'krug'});
 
 /* ---------- EDUKACIJA (Golden Masterclass lekcije) ----------
-   Lekcije 1 i 2 su javne (edukacija/N.html). Lekcije 3 do 8 su u bazi (edu_lessons) i baza ih daje
+   Lekcije 1 i 2 su javne (edukacija/N.html). Lekcije 3 do 9 su u bazi (edu_lessons) i baza ih daje
    samo nalogu čiji mail ima aktivan pristup (entitlements, upisuje ga Gumroad funkcija posle kupovine).
    Lekcija se prikazuje u iframe-u sa sandbox="allow-scripts", bez pristupa podacima aplikacije. */
 const EDU = [
@@ -232,7 +232,8 @@ const EDU = [
   ['Potvrda promene BOS', 'Od pada do ulaza iz zone 85%'],
   ['Order Block i likvidnost', 'Uzimanje likvidnosti i ulaz u OB'],
   ['Timeframe pravilo', 'Koliko svećica ima u kom TF-u'],
-  ['Rizik i veličina lota', 'Kalkulator rizika, lota i RR']];
+  ['Rizik i veličina lota', 'Kalkulator rizika, lota i RR'],
+  ['Potvrde pre ulaska', 'Ceo setup korak po korak, sa vežbom']];
 const EDU_FREE = 2;
 for (let i = 1; i <= EDU.length; i++) EMBEDS['l' + i] = 'trading';
 const edu = {access: null, busy: false, cache: Object.create(null)};
@@ -254,7 +255,7 @@ const eduBar = n => `<div class="dlbar"><a class="dkb" href="#edukacija">‹ Sve
   ${n > 1 ? `<a class="dkb" href="#l${n - 1}">‹ ${n - 1}. ${EDU[n - 2][0]}</a>` : ''}${n < EDU.length ? `<a class="dkb gold" href="#l${n + 1}">${n + 1}. ${EDU[n][0]} ›</a>` : ''}</div>`;
 const eduLesson = n => {
   const t = EDU[n - 1][0];
-  if (n <= EDU_FREE) return eduTop(n) + (isDesk() ? `<iframe class="embed" sandbox="allow-scripts" data-edu="${n}" title="Lekcija ${n}: ${t}"></iframe>` : `<iframe class="embed" sandbox="allow-scripts" src="edukacija/${n}.html?v=1" title="Lekcija ${n}: ${t}"></iframe>`);
+  if (n <= EDU_FREE) return eduTop(n) + (isDesk() ? `<iframe class="embed" sandbox="allow-scripts" data-edu="${n}" title="Lekcija ${n}: ${t}"></iframe>` : `<iframe class="embed" sandbox="allow-scripts" src="edukacija/${n}.html?v=3" title="Lekcija ${n}: ${t}"></iframe>`);
   eduCheck();
   if (edu.access === null) return eduTop(n) + '<div class="edu-lock"><p class="muted">Proveravam pristup…</p></div>';
   if (!edu.access) return eduTop(n) + `<div class="edu-lock">${LOCK}<h2 class="serif">${esc(t)}</h2>
@@ -284,7 +285,7 @@ const eduFill = () => {
   const n = +fr.dataset.edu;
   const put = h => { if (fr.isConnected) fr.srcdoc = eduDesk(h); };
   if (edu.cache[n]) return put(edu.cache[n]);
-  const load = n <= EDU_FREE ? fetch(`edukacija/${n}.html?v=2`).then(r => { if (!r.ok) throw 0; return r.text(); }) : GCSync.eduLesson(n);
+  const load = n <= EDU_FREE ? fetch(`edukacija/${n}.html?v=3`).then(r => { if (!r.ok) throw 0; return r.text(); }) : GCSync.eduLesson(n);
   load.then(h => { edu.cache[n] = h; put(h); })
     .catch(() => { if (fr.isConnected) fr.outerHTML = '<div class="edu-lock"><p class="muted">Lekcija trenutno ne može da se učita. Proveri internet i pokušaj ponovo.</p></div>'; });
 };
@@ -368,7 +369,7 @@ const pushSet = async (kind, on) => {
 
 const screens = {
   l1: () => eduLesson(1), l2: () => eduLesson(2), l3: () => eduLesson(3), l4: () => eduLesson(4),
-  l5: () => eduLesson(5), l6: () => eduLesson(6), l7: () => eduLesson(7), l8: () => eduLesson(8),
+  l5: () => eduLesson(5), l6: () => eduLesson(6), l7: () => eduLesson(7), l8: () => eduLesson(8), l9: () => eduLesson(9),
   pocetna() {
     const h = new Date().getHours();
     const hi = h < 12 ? 'Dobro jutro' : h < 18 ? 'Dobar dan' : 'Dobro veče';

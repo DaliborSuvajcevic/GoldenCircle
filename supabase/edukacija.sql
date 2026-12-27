@@ -1,5 +1,5 @@
 -- The Golden Circle: Edukacija (Golden Masterclass lekcije). Pokreće se jednom u Supabase SQL editoru.
--- Sadržaj lekcija 3 do 8 NIJE u ovom repou (repo je javan). Ubacuje se posebnim fajlom edukacija-lekcije.sql.
+-- Sadržaj lekcija 3 do 9 NIJE u ovom repou (repo je javan). Ubacuje se posebnim fajlom edukacija-lekcije.sql.
 
 -- 1) Pristup: ko je kupio (upisuje ga samo funkcija "gumroad" preko service role ključa)
 create table if not exists public.entitlements (
