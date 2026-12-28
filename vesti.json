@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "time": "07:30",
-  "headline": "Zlato je Badnji dan završilo na 3.635 dolara uz slabiji dolar, a EUR/USD se drži blizu 1,0680 dok su tržišta zatvorena za Božić.",
-  "summary": "Spot zlato je u četvrtak dodalo 0,3% i u 15:31 po njujorškom vremenu bilo na 3.635,80 dolara, uz dnevni vrh od 3.663,30, jer je dolar popustio a produženo je primirje u trgovini SAD i Kine. EUR/USD je u skraćenoj sesiji trgovao između 1,0672 i 1,0694, i dalje blizu godišnjih minimuma. Danas su zbog Božića zatvorena tržišta u SAD i Evropi, nema podataka za evro i dolar, a CME fjučersi ponovo počinju u ponoć između nedelje i ponedeljka po beogradskom vremenu.",
+  "headline": "Zlato je u Aziji palo blizu 3.600 dolara zbog očekivanja novih poskupljenja kredita u SAD, a EUR/USD je kod 1,0685, blizu godišnjeg dna.",
+  "summary": "Zlato je u ponedeljak ujutru u azijskoj trgovini bilo niže za skoro 1%, oko 3.600 dolara, jer tržište i dalje očekuje januarsko podizanje kamate Fed-a. EUR/USD je oko 1,0685, uz pad od 0,12%, i ostaje ispod ključnog nivoa 1,0759. Danas je London zatvoren, likvidnost je slaba, a glavni događaj nedelje je zapisnik Fed-a u sredu u 20:00 po beogradskom vremenu.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato na Badnji dan zatvorilo u plusu",
-          "text": "Spot zlato je u četvrtak u 15:31 po njujorškom vremenu (21:31 po beogradskom) bilo na 3.635,80 dolara po unci, uz rast od 10,90 dolara ili 0,3%, a dnevni vrh bio je 3.663,30 dolara. Srebro je dobilo 1,2% na 42,50 dolara. Fjučers na zlato je na 3.646,70 dolara i beleži treću uzastopnu nedelju pada, a u odnosu na isti dan prošle godine niži je za 19%.",
-          "source": "The Company Chronicle",
-          "url": "https://thecompanychronicle.com/story/gold-silver-rise-christmas-eve-down-from-year-ago-december-24-2026"
+          "title": "Zlato počinje poslednju nedelju godine u minusu",
+          "text": "FXStreet navodi da je zlato u ponedeljak u azijskoj trgovini bilo niže za skoro 1%, oko 3.600 dolara, dok dnevni grafikon pokazuje 3.594,24 dolara. Pritisak dolazi od očekivanja da će Fed nastaviti sa podizanjem kamata i u 2027, a Societe Generale januarsko povećanje od 25 baznih poena smatra osnovnim scenarijem. Otpor je 20-dnevni EMA na 3.678,57 dolara, podrška je prošlonedeljno dno na 3.568, a ispod toga novembarsko dno na 3.426,81 dolara.",
+          "source": "FXStreet",
+          "url": "https://www.fxstreet.com/news/gold-price-forecast-xau-usd-begins-year-end-trading-on-a-bearish-note-202612280304"
         },
         {
-          "title": "Kitco: slabiji dolar i trgovinsko primirje podržali metale",
-          "text": "Kitco je u jutarnjem izveštaju za četvrtak naveo da su zlato i srebro na početku američke sesije nastavili oporavak započet u sredu, a srebro je bilo jače od zlata. Razlozi su zastoj u rastu dolara, produženje primirja SAD i Kine do 10. jula 2027. i pozicioniranje investitora pred praznik. Prema CME FedWatch, šanse za januarsko podizanje kamate Fed-a od 25 baznih poena su oko 85%, a prinos na desetogodišnje obveznice SAD je blizu 5%.",
-          "source": "Kitco (preko Cbonds)",
-          "url": "https://cbonds.com/news/4249865/"
+          "title": "Visoka inflacija u SAD drži zlato pod pritiskom",
+          "text": "Spot zlato je u azijskoj sesiji skliznulo na oko 3.616 dolara, jer raniji odskok nije izdržao. Novembarski PCE indeks porastao je 3,8% na godišnjem nivou, bazni PCE je ubrzao sa 3,3% na 3,4%, a rast BDP-a u trećem kvartalu potvrđen je na 4,3%. Dolar indeks se stabilizovao blizu 106, a otpor je oko 3.660 dolara, dok je podrška na psihološkom nivou od 3.600 dolara.",
+          "source": "FXStreet (preko KuCoin)",
+          "url": "https://www.kucoin.com/news/flash/gold-price-falls-as-fed-hikes-expected-xau-usd-near-3616"
         },
         {
-          "title": "Tehnika: otpor 3.702, podrška 3.598 dolara",
-          "text": "FX Leaders je u četvrtak ujutru beležio zlato oko 3.654 dolara, uz rast od oko 0,8% u azijskoj sesiji, posle odskoka od utorkovog dna kod 3.568 dolara. Ključni otpor je 3.701,51 dolar, nivo 38,2% novembarskog pada sa oko 4.148 na 3.428 dolara, a dnevno zatvaranje iznad njega otvara put ka 3.788,95. Podrške su 3.598,38, zatim 3.497,50 i 3.428 dolara, dok je RSI na 43,94.",
-          "source": "FX Leaders",
-          "url": "https://www.fxleaders.com/news/2026/12/24/gold-price-forecast-xau-usd-shrugs-off-hot-pce-eyes-3702/"
+          "title": "Mitrade: zona 3.625 do 3.635 je prva podrška",
+          "text": "Mitrade je jutros beležio zlato oko 3.632,57 dolara, na testu podrške 3.625 do 3.635 dolara. Tržište daje 85% šanse za januarsko podizanje kamate Fed-a od 0,25 procentnih poena, a prinos na desetogodišnje obveznice SAD je oko 5,03% do 5,04%. Zatvaranje iznad 3.657 do 3.667 otvara put ka 3.700 do 3.710 dolara, dok proboj podrške vodi ka 3.600 do 3.610 dolara. Zlato je u 2026. izgubilo oko 16% do 17% od vrha blizu 5.595 dolara.",
+          "source": "Mitrade",
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-holds-support-ahead-fomc-minutes"
         }
       ]
     },
@@ -31,22 +31,22 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro blago viši, ali ostaje blizu godišnjeg dna",
-          "text": "EUR/USD je u četvrtak oko 8:22 po GMT (9:22 po beogradskom) bio na 1,0680, uz rast od 0,04%, posle dnevnog raspona od 1,0672 do 1,0694. ECB je prošle nedelje podigla depozitnu stopu za 25 baznih poena na 2,75% i povećala prognozu inflacije za 2027. na 3,1% sa 2,5%. Evro je od početka godine izgubio više od 9% prema dolaru i ide ka najgoroj godini u poslednjih 11 godina.",
-          "source": "Economies.com",
-          "url": "https://www.economies.com/forex/eur-usd-news/euro-edges-higher-but-remains-close-to-annual-lows-against-dollar-51341"
+          "title": "Evro preprodat, ali ispod pivota 1,0759",
+          "text": "FX Leaders u ponedeljak beleži EUR/USD blizu 1,0685, uz pad od 0,12% u azijskoj sesiji, posle prošlonedeljnog rasta od 0,32% na 1,0698. Nedeljni RSI je 22,36, duboko u zoni preprodatosti, ali autor ostaje medveđi dok je par ispod 1,0759, sa ciljem 1,0600. Nedeljno zatvaranje iznad 1,0759 otvorilo bi prostor ka 1,1069.",
+          "source": "FX Leaders",
+          "url": "https://www.fxleaders.com/news/2026/12/28/eur-usd-weekly-forecast-euro-oversold-below-1-0759-ahead-of-fed-minutes/"
         },
         {
-          "title": "Dolar popušta jer američki podaci više ne iznenađuju",
-          "text": "Fawad Razaqzada iz FOREX.com ističe da je dolar oslabio od srede popodne, jer su bazni PCE i konačni BDP stigli u skladu sa očekivanjima. Citi indeks ekonomskih iznenađenja za SAD pao je od početka decembra sa oko 71 na 36, najniže od sredine oktobra. Par se drži iznad 1,0600, a prvi znak preokreta bio bi proboj silazne linije trenda kod oko 1,0770, dok je 21-dnevni EMA na 1,0795 do 1,0800.",
-          "source": "FOREX.com",
-          "url": "https://www.forex.com/ie/news-and-analysis/eur-usd-forecast-dollar-eases-as-us-data-surprises-fade-at-christmas/"
+          "title": "Razlika u kamatama i dalje ide u korist dolara",
+          "text": "ECB je depozitnu stopu podigla na 2,75%, a odluka važi od 23. decembra, dok je raspon Fed-a 4,00% do 4,25%, što daje razliku od 1,25 do 1,50 procentnih poena u korist dolara. Najniži dnevni nivo evra u 2026. bio je 1,0663 16. decembra, a evro je od početka godine slabiji za oko 9%. Podrške su 1,0663, 1,0625 i 1,0600, a otpori 1,0750, 1,0800 i 1,0900.",
+          "source": "Admirals",
+          "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026"
         },
         {
-          "title": "RoboForex: medveđi scenario ostaje osnovni",
-          "text": "Analitičari RoboForex-a na FXStreet-u navode da je par pao do 1,0663 i konsoliduje se iznad tog nivoa, uz moguć korektivni odskok ka 1,0690. Otpor je 1,0719, a podrška 1,0664. Probijanje podrške otvorilo bi ciljeve 1,0619 i 1,0592, a srednjoročni cilj je zona 1,0526 do 1,0539.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/analysis/eur-usd-under-christmas-pressure-could-the-euro-hit-fresh-lows-before-year-end-202612240825"
+          "title": "Praznično zatišje se nastavlja",
+          "text": "InstaForex ističe da je par u četvrtak samo zastao, bez korekcije i bez preokreta, posle četiri meseca uzastopnog pada. Za danas izdvaja nivoe 1,0585, zonu 1,0658 do 1,0669, zatim 1,0721 (Kijun-sen) i 1,0757. Probijanje zone 1,0658 do 1,0669 otvara cilj 1,0585, dok odskok od nje cilja 1,0721 i 1,0757.",
+          "source": "InstaForex",
+          "url": "https://www.instaforex.com/forex_analysis/468224"
         }
       ]
     }
@@ -54,31 +54,30 @@
   "calendar": [
     {
       "time": "ceo dan",
-      "cur": "USD",
-      "event": "SAD: Božić, berze i tržište obveznica zatvoreni",
+      "cur": "EUR",
+      "event": "London zatvoren (zamenski praznik), slaba likvidnost u Evropi",
       "impact": "nizak",
-      "note": "Nema zakazanih podataka; CME fjučersi na zlato ponovo rade od ponedeljka 28. decembra u 00:00 po beogradskom vremenu (nedelja 23:00 GMT)"
+      "note": "Nema važnih podataka iz evrozone; forex trguje normalno"
     },
     {
-      "time": "ceo dan",
-      "cur": "EUR",
-      "event": "Evrozona: Božić, većina tržišta zatvorena",
+      "time": "14:30",
+      "cur": "USD",
+      "event": "SAD: robni trgovinski bilans, novembar",
       "impact": "nizak",
-      "note": "Nema zakazanih podataka za evrozonu; očekuje se izuzetno slaba likvidnost"
+      "note": "Prethodno: -149,7 mlrd. dolara (oktobar); prognoza nije objavljena"
     }
   ],
-  "ahead": "U ponedeljak su neka tržišta zatvorena zbog Boxing Day-a, pa likvidnost ostaje slaba. Najvažniji događaj naredne nedelje je zapisnik sa decembarskog sastanka Fed-a u sredu 30. decembra, koji bi mogao da potvrdi očekivanja januarskog podizanja kamate.",
+  "ahead": "Najvažniji događaj nedelje je zapisnik sa decembarskog sastanka Fed-a u sredu 30. decembra u 20:00 po beogradskom vremenu, koji može da potvrdi očekivanja januarskog podizanja kamate. U četvrtak u 14:30 stižu nedeljni zahtevi za pomoć nezaposlenima u SAD (prethodno 181.000), a 1. januara su tržišta zatvorena.",
   "calendarSource": {
-    "name": "ActionForex (ekonomski kalendar 21. do 25. decembra)",
-    "url": "https://www.actionforex.com/economic-calendar/664649-summary-12-21-12-25-2/"
+    "name": "Admirals (kalendar 28. do 31. decembra)",
+    "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026"
   },
   "sources": [
-    {"name": "The Company Chronicle", "url": "https://thecompanychronicle.com/story/gold-silver-rise-christmas-eve-down-from-year-ago-december-24-2026"},
-    {"name": "Kitco (preko Cbonds)", "url": "https://cbonds.com/news/4249865/"},
-    {"name": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/24/gold-price-forecast-xau-usd-shrugs-off-hot-pce-eyes-3702/"},
-    {"name": "Economies.com", "url": "https://www.economies.com/forex/eur-usd-news/euro-edges-higher-but-remains-close-to-annual-lows-against-dollar-51341"},
-    {"name": "FOREX.com", "url": "https://www.forex.com/ie/news-and-analysis/eur-usd-forecast-dollar-eases-as-us-data-surprises-fade-at-christmas/"},
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/analysis/eur-usd-under-christmas-pressure-could-the-euro-hit-fresh-lows-before-year-end-202612240825"},
-    {"name": "ActionForex", "url": "https://www.actionforex.com/economic-calendar/664649-summary-12-21-12-25-2/"}
+    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/gold-price-forecast-xau-usd-begins-year-end-trading-on-a-bearish-note-202612280304"},
+    {"name": "FXStreet (preko KuCoin)", "url": "https://www.kucoin.com/news/flash/gold-price-falls-as-fed-hikes-expected-xau-usd-near-3616"},
+    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-holds-support-ahead-fomc-minutes"},
+    {"name": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/28/eur-usd-weekly-forecast-euro-oversold-below-1-0759-ahead-of-fed-minutes/"},
+    {"name": "Admirals", "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026"},
+    {"name": "InstaForex", "url": "https://www.instaforex.com/forex_analysis/468224"}
   ]
 }
