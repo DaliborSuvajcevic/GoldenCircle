@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "time": "07:30",
-  "headline": "Zlato je u Aziji palo blizu 3.600 dolara zbog očekivanja novih poskupljenja kredita u SAD, a EUR/USD je kod 1,0685, blizu godišnjeg dna.",
-  "summary": "Zlato je u ponedeljak ujutru u azijskoj trgovini bilo niže za skoro 1%, oko 3.600 dolara, jer tržište i dalje očekuje januarsko podizanje kamate Fed-a. EUR/USD je oko 1,0685, uz pad od 0,12%, i ostaje ispod ključnog nivoa 1,0759. Danas je London zatvoren, likvidnost je slaba, a glavni događaj nedelje je zapisnik Fed-a u sredu u 20:00 po beogradskom vremenu.",
+  "headline": "Zlato se u Aziji vratilo iznad 3.600 dolara posle pada od 1,3%, a EUR/USD je oko 1,0665, blizu najnižeg nivoa od marta 2025.",
+  "summary": "Zlato je u utorak ujutru dobilo oko 0,3% do 0,5% i trguje oko 3.605 do 3.611 dolara, posle pada od 1,3% u ponedeljak, kada je napad SAD na Kubu doneo traženje sigurnosti dolaru, a ne zlatu. EUR/USD je oko 1,0665, odmah iznad podrške 1,0660, dok je dolar indeks blizu 21-mesečnog maksimuma. Danas je kalendar tanak, a glavni događaj nedelje je zapisnik Fed-a u sredu u 20:00 po beogradskom vremenu.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato počinje poslednju nedelju godine u minusu",
-          "text": "FXStreet navodi da je zlato u ponedeljak u azijskoj trgovini bilo niže za skoro 1%, oko 3.600 dolara, dok dnevni grafikon pokazuje 3.594,24 dolara. Pritisak dolazi od očekivanja da će Fed nastaviti sa podizanjem kamata i u 2027, a Societe Generale januarsko povećanje od 25 baznih poena smatra osnovnim scenarijem. Otpor je 20-dnevni EMA na 3.678,57 dolara, podrška je prošlonedeljno dno na 3.568, a ispod toga novembarsko dno na 3.426,81 dolara.",
+          "title": "Kupci se javljaju ispod 3.600, ali medvedi vode",
+          "text": "Zlato je u ponedeljak probilo podršku od 3.600 dolara, a u utorak rano je bilo više za 0,5%, oko 3.611,50 dolara. Tržište sve više očekuje januarsko podizanje kamate od 25 baznih poena, a CME FedWatch daje 61,5% šanse i za novo povećanje u martu. Prvi otpor je 20-dnevni EMA na 3.671,52 dolara, a pad ispod ponedeljkovog dna od 3.581,68 otvara put ka oko 3.440 dolara.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-price-forecast-xau-usd-begins-year-end-trading-on-a-bearish-note-202612280304"
+          "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-attracts-bids-below-3-600-bears-still-in-control-202612290333"
         },
         {
-          "title": "Visoka inflacija u SAD drži zlato pod pritiskom",
-          "text": "Spot zlato je u azijskoj sesiji skliznulo na oko 3.616 dolara, jer raniji odskok nije izdržao. Novembarski PCE indeks porastao je 3,8% na godišnjem nivou, bazni PCE je ubrzao sa 3,3% na 3,4%, a rast BDP-a u trećem kvartalu potvrđen je na 4,3%. Dolar indeks se stabilizovao blizu 106, a otpor je oko 3.660 dolara, dok je podrška na psihološkom nivou od 3.600 dolara.",
-          "source": "FXStreet (preko KuCoin)",
-          "url": "https://www.kucoin.com/news/flash/gold-price-falls-as-fed-hikes-expected-xau-usd-near-3616"
+          "title": "Napad na Kubu ojačao dolar, ne zlato",
+          "text": "Prema Reutersu, koga citira FX Leaders, zlato je u ponedeljak palo 1,3% na 3.592,88 dolara, jer je posle američkih udara na Havanu sigurnost tražena u dolaru, čiji je indeks porastao 0,3%. U utorak u Aziji zlato je oko 3.605 dolara, uz rast od 0,33%, a CME FedWatch pokazuje 83% šanse za januarsko podizanje kamate. Ključni nivo je 3.597 dolara: dnevno zatvaranje ispod njega cilja 3.505 i 3.425, a iznad 3.702 otvara 3.788 dolara.",
+          "source": "FX Leaders",
+          "url": "https://www.fxleaders.com/news/2026/12/29/gold-price-forecast-xau-usd-holds-3597-as-dollar-wins-the-cuba-haven-trade/"
         },
         {
-          "title": "Mitrade: zona 3.625 do 3.635 je prva podrška",
-          "text": "Mitrade je jutros beležio zlato oko 3.632,57 dolara, na testu podrške 3.625 do 3.635 dolara. Tržište daje 85% šanse za januarsko podizanje kamate Fed-a od 0,25 procentnih poena, a prinos na desetogodišnje obveznice SAD je oko 5,03% do 5,04%. Zatvaranje iznad 3.657 do 3.667 otvara put ka 3.700 do 3.710 dolara, dok proboj podrške vodi ka 3.600 do 3.610 dolara. Zlato je u 2026. izgubilo oko 16% do 17% od vrha blizu 5.595 dolara.",
+          "title": "Prinos iznad 5% koči oporavak zlata",
+          "text": "Mitrade jutros beleži zlato oko 3.603,50 dolara, uz dolar indeks oko 106,40 i prinos na desetogodišnje obveznice SAD iznad 5,0%. Šansa za januarsko povećanje kamate Fed-a od 0,25 procentnih poena procenjuje se na oko 85%. Prvi otpor je zona 3.613 do 3.623 dolara, a podrška 3.583 do 3.590; zlato je od januarskog vrha blizu 5.600 dolara izgubilo više od 16%.",
           "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-holds-support-ahead-fomc-minutes"
+          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-3600-cuba-strikes-fomc"
         }
       ]
     },
@@ -31,53 +31,62 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro preprodat, ali ispod pivota 1,0759",
-          "text": "FX Leaders u ponedeljak beleži EUR/USD blizu 1,0685, uz pad od 0,12% u azijskoj sesiji, posle prošlonedeljnog rasta od 0,32% na 1,0698. Nedeljni RSI je 22,36, duboko u zoni preprodatosti, ali autor ostaje medveđi dok je par ispod 1,0759, sa ciljem 1,0600. Nedeljno zatvaranje iznad 1,0759 otvorilo bi prostor ka 1,1069.",
-          "source": "FX Leaders",
-          "url": "https://www.fxleaders.com/news/2026/12/28/eur-usd-weekly-forecast-euro-oversold-below-1-0759-ahead-of-fed-minutes/"
+          "title": "Evro na podršci 1,0660, medvedi čekaju proboj",
+          "text": "EUR/USD je u azijskoj sesiji oko 1,0665, blizu najnižeg nivoa od marta 2025. Dolar je blizu 21-mesečnog maksimuma zbog očekivanja daljeg podizanja kamata Fed-a u 2027. i geopolitičkih rizika, uključujući udare SAD na Kubu. Za potvrdu pada potreban je proboj podrške 1,0660, prvi otpor je 50-periodni EMA na 4-časovnom grafikonu na 1,0704, a RSI je blizu 37.",
+          "source": "FXStreet",
+          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-bears-await-break-below-trading-range-support-near-10660-202612290547"
         },
         {
-          "title": "Razlika u kamatama i dalje ide u korist dolara",
-          "text": "ECB je depozitnu stopu podigla na 2,75%, a odluka važi od 23. decembra, dok je raspon Fed-a 4,00% do 4,25%, što daje razliku od 1,25 do 1,50 procentnih poena u korist dolara. Najniži dnevni nivo evra u 2026. bio je 1,0663 16. decembra, a evro je od početka godine slabiji za oko 9%. Podrške su 1,0663, 1,0625 i 1,0600, a otpori 1,0750, 1,0800 i 1,0900.",
-          "source": "Admirals",
-          "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026"
+          "title": "Razlika u prinosima se širi u korist dolara",
+          "text": "Evro je u ponedeljak pao 0,25% prema dolaru, jer su udari SAD na vojne objekte na Kubi poslali investitore u dolar. Prinos na nemačke dvogodišnje obveznice spustio se sa 3,10% na 3,08%, dok je američki oko 4,85%. ECB je u decembru podigao depozitnu stopu na 2,75%, a član Upravnog saveta Stournaras očekuje pauzu u februaru.",
+          "source": "FreshForex (MQL5)",
+          "url": "https://www.mql5.com/en/blogs/post/787309"
         },
         {
-          "title": "Praznično zatišje se nastavlja",
-          "text": "InstaForex ističe da je par u četvrtak samo zastao, bez korekcije i bez preokreta, posle četiri meseca uzastopnog pada. Za danas izdvaja nivoe 1,0585, zonu 1,0658 do 1,0669, zatim 1,0721 (Kijun-sen) i 1,0757. Probijanje zone 1,0658 do 1,0669 otvara cilj 1,0585, dok odskok od nje cilja 1,0721 i 1,0757.",
+          "title": "Praznični bočni trend oko 1,0658 do 1,0669",
+          "text": "InstaForex ocenjuje da tržište nije reagovalo na napad na Kubu i da par stoji u prazničnom bočnom kretanju oko zone 1,0658 do 1,0669. Probijanje te zone otvara cilj 1,0585, dok odskok od nje cilja 1,0721 (Kijun-sen) i 1,0757. Za utorak nema važnih podataka iz SAD i evrozone, pa se očekuje niska volatilnost.",
           "source": "InstaForex",
-          "url": "https://www.instaforex.com/forex_analysis/468224"
+          "url": "https://www.instaforex.com/forex_analysis/468384"
         }
       ]
     }
   ],
   "calendar": [
     {
-      "time": "ceo dan",
-      "cur": "EUR",
-      "event": "London zatvoren (zamenski praznik), slaba likvidnost u Evropi",
+      "time": "15:00",
+      "cur": "USD",
+      "event": "SAD: S&P/Case-Shiller indeks cena kuća, oktobar",
       "impact": "nizak",
-      "note": "Nema važnih podataka iz evrozone; forex trguje normalno"
+      "note": "Očekuje se godišnji rast oko 2,4%; prethodna vrednost nije objavljena u izvoru"
     },
     {
-      "time": "14:30",
+      "time": "16:00",
       "cur": "USD",
-      "event": "SAD: robni trgovinski bilans, novembar",
+      "event": "SAD: poverenje potrošača Conference Board",
+      "impact": "srednji",
+      "note": "Termin prema E8 Markets; prognoza i prethodna vrednost nisu objavljene u izvoru"
+    },
+    {
+      "time": "19:00",
+      "cur": "USD",
+      "event": "SAD: aukcija sedmogodišnjih obveznica (44 mlrd. dolara)",
       "impact": "nizak",
-      "note": "Prethodno: -149,7 mlrd. dolara (oktobar); prognoza nije objavljena"
+      "note": "Važna zbog prinosa iznad 5%, koji pritiskaju zlato"
     }
   ],
-  "ahead": "Najvažniji događaj nedelje je zapisnik sa decembarskog sastanka Fed-a u sredu 30. decembra u 20:00 po beogradskom vremenu, koji može da potvrdi očekivanja januarskog podizanja kamate. U četvrtak u 14:30 stižu nedeljni zahtevi za pomoć nezaposlenima u SAD (prethodno 181.000), a 1. januara su tržišta zatvorena.",
+  "ahead": "Najvažniji događaj nedelje je zapisnik sa decembarskog sastanka Fed-a u sredu 30. decembra u 20:00 po beogradskom vremenu; istog dana stižu preliminarna inflacija u Španiji (konsenzus 3,8%) u 9:00 i Čikago PMI (konsenzus 56,0) u 15:45. U četvrtak u 14:30 objavljuju se nedeljni zahtevi za pomoć nezaposlenima u SAD, a 1. januara su tržišta u SAD zatvorena.",
   "calendarSource": {
-    "name": "Admirals (kalendar 28. do 31. decembra)",
-    "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026"
+    "name": "XTB (kalendar poslednje nedelje godine) i E8 Markets",
+    "url": "https://xtb.com/en/market-analysis/economic-calendar-what-to-watch-for-in-the-last-week-of-the-year"
   },
   "sources": [
-    {"name": "FXStreet", "url": "https://www.fxstreet.com/news/gold-price-forecast-xau-usd-begins-year-end-trading-on-a-bearish-note-202612280304"},
-    {"name": "FXStreet (preko KuCoin)", "url": "https://www.kucoin.com/news/flash/gold-price-falls-as-fed-hikes-expected-xau-usd-near-3616"},
-    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-holds-support-ahead-fomc-minutes"},
-    {"name": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/28/eur-usd-weekly-forecast-euro-oversold-below-1-0759-ahead-of-fed-minutes/"},
-    {"name": "Admirals", "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026"},
-    {"name": "InstaForex", "url": "https://www.instaforex.com/forex_analysis/468224"}
+    {"name": "FXStreet (zlato)", "url": "https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-attracts-bids-below-3-600-bears-still-in-control-202612290333"},
+    {"name": "FX Leaders", "url": "https://www.fxleaders.com/news/2026/12/29/gold-price-forecast-xau-usd-holds-3597-as-dollar-wins-the-cuba-haven-trade/"},
+    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-3600-cuba-strikes-fomc"},
+    {"name": "FXStreet (EUR/USD)", "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-bears-await-break-below-trading-range-support-near-10660-202612290547"},
+    {"name": "FreshForex (MQL5)", "url": "https://www.mql5.com/en/blogs/post/787309"},
+    {"name": "InstaForex", "url": "https://www.instaforex.com/forex_analysis/468384"},
+    {"name": "XTB", "url": "https://xtb.com/en/market-analysis/economic-calendar-what-to-watch-for-in-the-last-week-of-the-year"},
+    {"name": "E8 Markets", "url": "https://blog.e8markets.com/article/three-us-market-catalysts-to-watch-confidence-housing-and-treasuries"}
   ]
 }
