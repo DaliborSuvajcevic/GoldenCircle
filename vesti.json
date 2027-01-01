@@ -1,29 +1,35 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "time": "07:30",
-  "headline": "Jastrebovski zapisnik Fed-a oborio je zlato blizu 3.520 dolara, a EUR/USD je pao ispod 1,0600, na novo 21-mesečno dno.",
-  "summary": "Zapisnik sa decembarskog sastanka Fed-a pokazao je da gotovo svi zvaničnici vide potrebu za daljim podizanjem kamata u 2027, pa tržište daje oko 85% šanse za poskupljenje u januaru. Zlato je u četvrtak ujutru palo do oko 3.513 do 3.514 dolara, najniže u više od mesec dana, i završava godinu sa gubitkom od oko 17%. EUR/USD je skliznuo malo ispod 1,0600, dok je dolar indeks blizu 107, na 22-mesečnom maksimumu.",
+  "headline": "Zlato je poslednjeg dana 2026. odskočilo iznad 3.550 dolara, a EUR/USD je godinu završio blizu 1,0590, pod pritiskom jakog dolara.",
+  "summary": "Posle pada na najniži nivo od 25. novembra, oko 3.509 dolara, zlato se u četvrtak oporavilo za oko 1,6% do 1,9%, ali 2026. završava sa gubitkom od oko 17%, najvećim od 2013. EUR/USD je poništio jutarnje gubitke i stoji oko 1,0590, dok dolar indeks drži blizu 107, a tržište daje oko 85% šanse za podizanje kamate Fed-a u januaru. Danas su berze u SAD i većem delu Evrope zatvorene zbog Nove godine, pa se očekuje vrlo slaba likvidnost.",
   "instruments": [
     {
       "symbol": "XAU/USD",
       "items": [
         {
-          "title": "Zlato na mesečnom dnu posle zapisnika Fed-a",
-          "text": "Zlato je u ranoj azijskoj sesiji u četvrtak palo na više od mesec dana najniži nivo, blizu 3.525 dolara, i ide ka najvećem godišnjem padu od 2013. i četvrtom uzastopnom mesečnom gubitku. Prema CME FedWatch, tržište daje oko 85% šanse za podizanje kamate od 25 baznih poena u januaru i oko 63,4% za još jedno u martu. TD Securities vidi tehničku podršku ispod 3.450 dolara, a otpor je srednja Bolindžerova traka blizu 3.675 dolara.",
+          "title": "Zlato odbranilo 3.500 dolara i krenulo naviše",
+          "text": "Zlato je u četvrtak ujutru palo do oko 3.509 dolara, najniže od 25. novembra, a zatim se brzo vratilo iznad 3.550 dolara. Odskok je pojačala tanka likvidnost na kraju godine i zatvaranje kratkih pozicija, dok kupovina dolara zbog očekivanja novih poskupljenja Fed-a ograničava rast. Na četvoročasovnom grafikonu otpor je 200-periodni SMA na 3.611 dolara i gornja ivica kanala blizu 3.617, a podrška donja ivica kanala na 3.504 dolara.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/gold-falls-to-more-than-one-month-low-below-3-550-on-hawkish-fed-minutes-202612302315"
+          "url": "https://www.fxstreet.com/news/gold-rebounds-swiftly-from-monthly-low-defends-3-500-amid-thin-year-end-liquidity-202612310444"
         },
         {
-          "title": "Četvrti dan pada, test nivoa 3.500 dolara",
-          "text": "Spot zlato beleži četvrti uzastopni dnevni gubitak, uz unutardnevno dno od 3.514 dolara po unci. Ako psihološki nivo od 3.500 dolara popusti uz jak promet, sledeća zona je godišnje dno od 3.426 dolara iz 25. novembra, pa dugoročna podrška oko 3.400 dolara. Dolar indeks je oko 106,95, a prema računici Reutersa dolar je u 2026. ojačao više od 8%, najviše od 2015.",
-          "source": "TradingKey",
-          "url": "https://www.tradingkey.com/analysis/commodities/metal/262365928-gold-xau-price-usd-dollar-nfp-tradingkey"
+          "title": "Najgora godina za zlato od 2013.",
+          "text": "Zlato je 2026. izgubilo skoro 17% i beleži četvrti uzastopni mesečni pad, oko 36% ispod rekorda blizu 5.600 dolara iz januara. Fed je kamatu podizao u septembru i decembru, na raspon 4,00% do 4,25%, a prema CME FedWatch tržište daje oko 85% šanse za novo podizanje u januaru i preko 60% za još jedno u martu. Otpori su dnevni SMA21 na 3.669 i SMA50 na 3.778 dolara, a podrška zona 3.550 do 3.500 i zatim 3.426 dolara.",
+          "source": "FXStreet (preko TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/gold-gains-on-final-trading-day-of-2026-but-hawkish-fed-limits-upside-202612311034"
         },
         {
-          "title": "Zlato oko 3.520, prinosi iznad 5%",
-          "text": "Zlato se u četvrtak ujutru stabilizovalo oko 3.520 dolara, posle pada do približno 3.513 dolara. Prinos na desetogodišnje obveznice SAD je oko 5,07% do 5,09%, a pokušaj oporavka ka 3.555 do 3.570 dolara u sredu nije se održao. Podrška je zona 3.506 do 3.514 dolara, a otpor 3.547 do 3.555 dolara.",
-          "source": "Mitrade",
-          "url": "https://www.mitrade.com/insights/commodity-analysis/gold/hawkish-fomc-minutes-press-gold-lows"
+          "title": "Srebro skočilo preko 7%, zlato blizu 3.600",
+          "text": "Prema USAGOLD-u, spot zlato je poslednjeg trgovačkog dana godine bilo na 3.598,39 dolara, uz rast od 65,88 dolara ili 1,86%. Srebro je poraslo 7,26%, na 43,86 dolara, pa je odnos zlata i srebra pao sa oko 86 na oko 82. Rast je usledio posle pada blizu petonedeljnog dna izazvanog jastrebovskim zapisnikom Fed-a.",
+          "source": "USAGOLD",
+          "url": "https://www.usagold.com/daily-precious-metals-market-report-december-31-2026/"
+        },
+        {
+          "title": "Otpor na 3.600, podrška na 3.521",
+          "text": "Rio Times beleži rast zlata od 1,59%, na 3.577 dolara, prvi dan rasta posle 12-mesečnog dna od 3.521 dolara u sredu. Pad akcija (S&P 500 minus 0,90%) i skok VIX-a podržali su potražnju za sigurnim utočištem, ali dolar indeks je porastao 0,42%, na 107,45, a prinos na desetogodišnje obveznice SAD 12 baznih poena, na 5,21%. Bliski otpor je okrugli nivo 3.600 dolara, a zatvaranje ispod 3.521 potvrdilo bi silazni trend.",
+          "source": "The Rio Times",
+          "url": "https://www.riotimesonline.com/gold-silver-precious-metals-thursday-december-31-2026/"
         }
       ]
     },
@@ -31,55 +37,90 @@
       "symbol": "EUR/USD",
       "items": [
         {
-          "title": "Evro ispod 1,0600, sledeća meta 1,0360",
-          "text": "EUR/USD je u azijskoj sesiji pao malo ispod 1,0600, na novo 21-mesečno dno, i trguje oko 1,0593. Neposredna podrška je 78,6% Fibonačijevog povlačenja na 1,0591, a ključna je dno od 28. februara 2025. na 1,0360. Nedeljni RSI je 20,2, u zoni preprodatosti, dok je dolar indeks blizu 107,07.",
+          "title": "Evro nadoknadio jutarnje gubitke, oko 1,0590",
+          "text": "EUR/USD je u četvrtak nadoknadio rane gubitke i trgovao gotovo bez promene oko 1,0590, jer je dolar indeks posle novog 21-mesečnog maksimuma od 107,30 skliznuo do oko 107,00. Na nedeljnom grafikonu otpor je EMA5 na 1,0720 i probijena trend linija blizu 1,0733, a meta na dole je dno od 28. februara 2025. na 1,0360. Nedeljni RSI je oko 20, duboko u preprodatoj zoni.",
           "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/10360-likely-next-support-for-eur-usd-after-sliding-below-10600-202612310453"
+          "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-recovers-early-losses-as-us-dollar-retreats-202612311140"
         },
         {
-          "title": "Zapisnik Fed-a: napredak ka 2% je stao",
-          "text": "Prema zapisniku, svi članovi su glasali za podizanje od 25 baznih poena, a nekoliko zvaničnika je želelo i veći korak. Većina je ocenila da je napredak ka cilju inflacije od 2% zastao. EUR/USD je u sredu izgubio 0,21%, do oko 1,0600; ispod tog nivoa otvaraju se 1,0500, 1,0450 i martovsko dno 1,0376, a kupcima treba povratak iznad 1,0700.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-tests-10600-as-fed-minutes-signal-more-hikes-ahead-202612301913"
+          "title": "Tanka novogodišnja likvidnost, oprez sa pozicijama",
+          "text": "EUR/USD se uglavnom drži ispod 1,0620, a u sredu je dotakao oko 1,05985. Za kratak rok otpor je 1,0625, podrška 1,0605, a mete 1,0640 i 1,0591. Autor upozorava da su promet i likvidnost vrlo slabi, da se razlike u ceni mogu proširiti i savetuje da se ne otvaraju pozicije koje se ne mogu zatvoriti tokom praznika.",
+          "source": "DailyForex",
+          "url": "https://www.dailyforex.com/forex-technical-analysis/2026/12/eurusd-forecast-31-december-2026/253358"
         },
         {
-          "title": "ECB na 2,75%, MUFG očekuje podizanje u martu",
-          "text": "ECB je ove godine treći put podigla kamatu, pa je depozitna stopa 2,75%, i upozorava da se inflacija verovatno neće vratiti na 2% pre 2029. MUFG očekuje novo podizanje ECB u martu, a rast evrozone procenjuje na 1,1% do 1,2%. Tehnički, otpor je na 1,0725, a podrška na donjoj Bolindžerovoj traci 1,0560.",
-          "source": "FXStreet",
-          "url": "https://www.fxstreet.com/news/euro-steadies-near-10600-as-fed-minutes-boost-rate-hike-expectations-202612310042"
+          "title": "Zahtevi za naknadu 188 hiljada, tržište mirno",
+          "text": "Broj novih zahteva za naknadu za nezaposlene u SAD porastao je na 188 hiljada u nedelji do 26. decembra, sa revidiranih 182 hiljade. Četvoronedeljni prosek je 186.250, a kontinuirani zahtevi su pali na 1,637 miliona. Tržište je jedva reagovalo zbog praznika, a dolar indeks je bio blizu 107,32.",
+          "source": "FXStreet (preko TMGM)",
+          "url": "https://www.tmgm.com/en/analysis/market-news/article/united-states-initial-jobless-claims-rose-to-188k-last-week-202612311445"
         }
       ]
     }
   ],
   "calendar": [
     {
-      "time": "14:30",
+      "time": "ceo dan",
       "cur": "USD",
-      "event": "SAD: nedeljni zahtevi za naknadu za nezaposlene",
-      "impact": "srednji",
-      "note": "Prognoza 188 hiljada, prethodno 181 hiljada; poslednji podatak iz SAD u 2026."
+      "event": "SAD: praznik, berze zatvorene (Nova godina)",
+      "impact": "nizak",
+      "note": "Praznik i u Nemačkoj, Francuskoj i Italiji; očekuje se vrlo slaba likvidnost"
     },
     {
-      "time": "14:30",
-      "cur": "USD",
-      "event": "SAD: kontinuirani zahtevi za naknadu",
+      "time": "10:00",
+      "cur": "EUR",
+      "event": "Italija: mesečna stopa nezaposlenosti",
       "impact": "nizak",
-      "note": "Prethodno 1,652 miliona; prognoza nije data"
+      "note": "Prognoza i prethodna vrednost nisu objavljene u izvoru"
+    },
+    {
+      "time": "11:00",
+      "cur": "EUR",
+      "event": "Italija: preliminarni CPI, mesečno",
+      "impact": "nizak",
+      "note": "Prognoza i prethodna vrednost nisu objavljene u izvoru"
     }
   ],
-  "ahead": "Tržišta u SAD i Velikoj Britaniji su zatvorena 1. januara zbog Nove godine, pa se očekuje slaba likvidnost i šire razlike u ceni. Početkom januara pažnja prelazi na američke podatke o zaposlenosti (NFP) i inflaciji, pred sastanak Fed-a 27. januara.",
+  "ahead": "Trgovina se normalizuje u ponedeljak 4. januara, a glavni događaji nedelje su ISM indeks prerađivačke industrije SAD u utorak u 16:00, preliminarna inflacija evrozone u sredu u 11:00 i izveštaj o zaposlenosti u SAD (NFP) u petak 8. januara u 14:30. Sledi inflacija u SAD 13. januara i odluka Fed-a 27. januara.",
   "calendarSource": {
-    "name": "Investing.com",
-    "url": "https://uk.investing.com/news/stock-market-news/initial-jobless-claims-headline-thursdays-economic-calendar-on-new-years-eve-93CH-5055356"
+    "name": "Equals Money",
+    "url": "https://equalsmoney.com/economic-calendar/january"
   },
   "sources": [
-    {"name": "FXStreet (zlato, Srijandorn)", "url": "https://www.fxstreet.com/news/gold-falls-to-more-than-one-month-low-below-3-550-on-hawkish-fed-minutes-202612302315"},
-    {"name": "TradingKey", "url": "https://www.tradingkey.com/analysis/commodities/metal/262365928-gold-xau-price-usd-dollar-nfp-tradingkey"},
-    {"name": "Mitrade", "url": "https://www.mitrade.com/insights/commodity-analysis/gold/hawkish-fomc-minutes-press-gold-lows"},
-    {"name": "FXStreet (EUR/USD, Dua)", "url": "https://www.fxstreet.com/news/10360-likely-next-support-for-eur-usd-after-sliding-below-10600-202612310453"},
-    {"name": "FXStreet (EUR/USD, Borjon Valencia)", "url": "https://www.fxstreet.com/news/euro-tests-10600-as-fed-minutes-signal-more-hikes-ahead-202612301913"},
-    {"name": "FXStreet (EUR/USD, Srijandorn)", "url": "https://www.fxstreet.com/news/euro-steadies-near-10600-as-fed-minutes-boost-rate-hike-expectations-202612310042"},
-    {"name": "Investing.com (kalendar)", "url": "https://uk.investing.com/news/stock-market-news/initial-jobless-claims-headline-thursdays-economic-calendar-on-new-years-eve-93CH-5055356"},
-    {"name": "TraderFactor (praznično radno vreme)", "url": "https://traderfactor.com/forex-market-2026-ends-with-hawkish-fomc-minutes/"}
+    {
+      "name": "FXStreet (zlato)",
+      "url": "https://www.fxstreet.com/news/gold-rebounds-swiftly-from-monthly-low-defends-3-500-amid-thin-year-end-liquidity-202612310444"
+    },
+    {
+      "name": "FXStreet preko TMGM (zlato, Čaturvedi)",
+      "url": "https://www.tmgm.com/en/analysis/market-news/article/gold-gains-on-final-trading-day-of-2026-but-hawkish-fed-limits-upside-202612311034"
+    },
+    {
+      "name": "USAGOLD",
+      "url": "https://www.usagold.com/daily-precious-metals-market-report-december-31-2026/"
+    },
+    {
+      "name": "The Rio Times",
+      "url": "https://www.riotimesonline.com/gold-silver-precious-metals-thursday-december-31-2026/"
+    },
+    {
+      "name": "FXStreet (EUR/USD)",
+      "url": "https://www.fxstreet.com/news/eur-usd-price-forecast-recovers-early-losses-as-us-dollar-retreats-202612311140"
+    },
+    {
+      "name": "DailyForex",
+      "url": "https://www.dailyforex.com/forex-technical-analysis/2026/12/eurusd-forecast-31-december-2026/253358"
+    },
+    {
+      "name": "FXStreet preko TMGM (zahtevi za naknadu)",
+      "url": "https://www.tmgm.com/en/analysis/market-news/article/united-states-initial-jobless-claims-rose-to-188k-last-week-202612311445"
+    },
+    {
+      "name": "Admiral Markets (ključni datumi januara)",
+      "url": "https://admiralmarkets.com/analytics/traders-blog/gold-price-forecast-january-2027"
+    },
+    {
+      "name": "Equals Money (kalendar)",
+      "url": "https://equalsmoney.com/economic-calendar/january"
+    }
   ]
 }
